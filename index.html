@@ -133,20 +133,19 @@
     }
     .card-title { font-size: 0.96rem; font-weight: 800; margin: 0; display: flex; align-items: center; gap: 6px; }
 
-    .form-grid-2 {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px;
-    }
-    .form-grid-3 {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px;
-    }
-    .form-row-btn {
-      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center;
-    }
-    .metrics-grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px;
-    }
-    .field-label {
-      font-size: 0.74rem; color: var(--text-muted); font-weight: 700; margin-bottom: 3px;
+    .form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+    .form-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+    .form-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+    .form-row-btn { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+    .metrics-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .field-label { font-size: 0.74rem; color: var(--text-muted); font-weight: 700; margin-bottom: 3px; }
+
+    .macro-preview-box {
+      background: var(--surface-2);
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin: 10px 0;
     }
 
     .schedule-row {
@@ -179,9 +178,7 @@
       display: flex; align-items: center; justify-content: space-between;
       gap: 8px; flex-wrap: wrap; margin-bottom: 8px;
     }
-    .guide-steps {
-      margin: 0; padding-left: 18px; color: var(--text);
-    }
+    .guide-steps { margin: 0; padding-left: 18px; color: var(--text); }
     .guide-steps li { margin-bottom: 5px; }
     .guide-steps li:last-child { margin-bottom: 0; }
     .ext-link-btn {
@@ -232,29 +229,20 @@
       display: flex; align-items: center; flex-wrap: wrap; gap: 7px;
       margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--border);
     }
-    .set-bubbles-label {
-      font-size: 0.72rem; font-weight: 800; color: var(--text-muted); margin-right: 2px;
-    }
+    .set-bubbles-label { font-size: 0.72rem; font-weight: 800; color: var(--text-muted); margin-right: 2px; }
     .set-bubble {
       width: 32px; height: 32px; border-radius: 50%;
       border: 2px solid var(--accent); background: var(--surface); color: var(--accent);
       font-size: 0.78rem; font-weight: 900; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center;
-      transition: transform 0.1s ease, background 0.15s ease, color 0.15s ease;
     }
-    .set-bubble:active { transform: scale(0.92); }
-    .set-bubble.done {
-      background: var(--accent); color: var(--accent-text);
-      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.25);
-    }
+    .set-bubble.done { background: var(--accent); color: var(--accent-text); }
     .set-status-pill {
       margin-left: auto; font-size: 0.72rem; font-weight: 800;
       padding: 3px 8px; border-radius: 999px;
       background: var(--surface); color: var(--text-muted); border: 1px solid var(--border);
     }
-    .set-status-pill.all-done {
-      background: var(--green-soft); color: var(--green); border-color: rgba(34, 197, 94, 0.4);
-    }
+    .set-status-pill.all-done { background: var(--green-soft); color: var(--green); border-color: rgba(34, 197, 94, 0.4); }
 
     .code-tag {
       background: var(--accent); color: var(--accent-text);
@@ -276,7 +264,6 @@
       margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);
       display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
     }
-
     .stepper-group {
       display: inline-flex; align-items: center; background: var(--surface);
       border: 1px solid var(--border); border-radius: 9px; overflow: hidden;
@@ -317,9 +304,7 @@
       background: var(--surface-2); border: 1px solid var(--border);
       border-radius: 10px; padding: 8px 10px; margin-top: 8px;
     }
-    .img-preview-thumb {
-      width: 48px; height: 48px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border);
-    }
+    .img-preview-thumb { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border); }
 
     .rings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
     @media (min-width: 560px) { .rings-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -338,19 +323,15 @@
       background: var(--surface-2); border: 1px solid var(--border);
       border-radius: 999px; overflow: hidden;
     }
-    .food-chip-wrap.custom {
-      border-color: rgba(250, 204, 21, 0.45);
-    }
+    .food-chip-wrap.custom { border-color: rgba(250, 204, 21, 0.45); }
     .food-chip {
       background: transparent; border: none; color: var(--text);
       padding: 6px 10px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
     }
-    .food-chip:active { color: var(--accent); }
     .food-chip-del {
       background: transparent; border: none; border-left: 1px solid var(--border);
       color: var(--text-muted); padding: 6px 8px; font-size: 0.72rem; font-weight: 900; cursor: pointer;
     }
-    .food-chip-del:hover { color: var(--rose); }
 
     .meal-item {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -394,12 +375,8 @@
       border: 1px solid rgba(56, 189, 248, 0.5);
       border-radius: 12px;
       padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 0.82rem;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; font-size: 0.82rem;
     }
 
     .modal-backdrop {
@@ -410,7 +387,7 @@
     .modal-box {
       background: var(--surface); border: 1px solid var(--border);
       border-top: 3px solid var(--accent);
-      border-radius: var(--radius); width: 100%; max-width: 540px;
+      border-radius: var(--radius); width: 100%; max-width: 560px;
       max-height: 92vh; overflow-y: auto; padding: 18px;
       box-shadow: var(--shadow);
     }
@@ -429,7 +406,7 @@
   <div id="onboardingModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <h2 class="card-title" style="font-size:1.12rem;margin-bottom:4px;">👋 打造你的專屬訓練與飲食日誌</h2>
-      <div class="item-meta" style="margin-bottom:12px;">系統會依照你的「目標」與「每週排程」自動調整每日營養素與訓練建議（體脂率不知道可留白）。</div>
+      <div class="item-meta" style="margin-bottom:12px;">輸入基本身體數據與目標，系統會以 Mifflin-St Jeor 公式精算你的每日熱量與三大營養素（也可直接手動改數字）。</div>
 
       <div class="form-grid-2">
         <div>
@@ -437,8 +414,8 @@
           <input id="obName" type="text" placeholder="例如：Alex / 訓練者" value="訓練者" />
         </div>
         <div>
-          <div class="field-label">核心訓練目標（會改變建議內容）</div>
-          <select id="obGoal" style="width:100%;" onchange="onObGoalChange()">
+          <div class="field-label">核心訓練目標</div>
+          <select id="obGoal" style="width:100%;" onchange="onObInputChanged(true)">
             <option value="cut">🔥 減脂塑形（熱量赤字・高蛋白保肌）</option>
             <option value="bulk">💪 增肌增重（熱量盈餘・漸進超負荷）</option>
             <option value="athletic">⚡ 運動表現（球類專項・彈跳爆發力）</option>
@@ -447,22 +424,73 @@
         </div>
       </div>
 
+      <div class="form-grid-3">
+        <div>
+          <div class="field-label">生理性別</div>
+          <select id="obGender" style="width:100%;" onchange="onObInputChanged(false)">
+            <option value="male">男性</option>
+            <option value="female">女性</option>
+          </select>
+        </div>
+        <div>
+          <div class="field-label">年齡 (歲)</div>
+          <input id="obAge" type="number" min="12" max="99" value="25" oninput="onObInputChanged(false)" />
+        </div>
+        <div>
+          <div class="field-label">身高 (cm)</div>
+          <input id="obHeight" type="number" step="0.5" min="120" max="230" value="175" oninput="onObInputChanged(false)" />
+        </div>
+      </div>
+
       <div class="form-grid-2">
         <div>
           <div class="field-label">目前體重 (kg)</div>
-          <input id="obWeight" type="number" step="0.1" value="68.0" onchange="onObGoalChange()" />
+          <input id="obWeight" type="number" step="0.1" value="68.0" oninput="onObInputChanged(true)" />
         </div>
         <div>
           <div class="field-label">目標體重 (kg)</div>
           <input id="obTargetWeight" type="number" step="0.1" value="64.0" />
         </div>
         <div>
-          <div class="field-label">目前體脂 %（選填，不知道可留白）</div>
-          <input id="obBf" type="number" step="0.1" placeholder="選填，例如 18.0" />
+          <div class="field-label">目前體脂 %（選填，可留白）</div>
+          <input id="obBf" type="number" step="0.1" placeholder="選填" />
         </div>
         <div>
-          <div class="field-label">目標體脂 %（選填，不知道可留白）</div>
-          <input id="obTargetBf" type="number" step="0.1" placeholder="選填，例如 13.0" />
+          <div class="field-label">目標體脂 %（選填，可留白）</div>
+          <input id="obTargetBf" type="number" step="0.1" placeholder="選填" />
+        </div>
+      </div>
+
+      <div style="margin-bottom:6px;">
+        <div class="field-label">日常活動量（除了排程運動外的生活型態）</div>
+        <select id="obActivityLevel" style="width:100%;" onchange="onObInputChanged(false)">
+          <option value="1.35">🪑 久坐辦公 / 學生族（多數時間坐著）</option>
+          <option value="1.50" selected>🚶 輕度活動（日常步行、通勤、偶爾站立）</option>
+          <option value="1.65">🏃 中高度活動（服務業、經常走動或勞動）</option>
+        </select>
+      </div>
+
+      <!-- 即時客製化營養試算與手動微調區塊 -->
+      <div class="macro-preview-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+          <strong style="font-size:0.84rem;color:var(--accent);">🥗 專屬每日熱量與營養素（已自動精算，可直接微調）</strong>
+          <span id="obBmrTdeeInfo" class="item-meta"></span>
+        </div>
+
+        <div class="field-label" style="color:var(--accent);">🏋️ 訓練日 / 打球日目標（kcal / 蛋白g / 碳水g / 脂肪g）</div>
+        <div class="form-grid-4">
+          <input id="obTrainKcal" type="number" title="訓練日熱量" />
+          <input id="obTrainPro" type="number" title="訓練日蛋白質" />
+          <input id="obTrainCarb" type="number" title="訓練日碳水" />
+          <input id="obTrainFat" type="number" title="訓練日脂肪" />
+        </div>
+
+        <div class="field-label" style="color:var(--green);">🛋️ 休息日 / 低碳日目標（kcal / 蛋白g / 碳水g / 脂肪g）</div>
+        <div class="form-grid-4" style="margin-bottom:0;">
+          <input id="obRestKcal" type="number" title="休息日熱量" />
+          <input id="obRestPro" type="number" title="休息日蛋白質" />
+          <input id="obRestCarb" type="number" title="休息日碳水" />
+          <input id="obRestFat" type="number" title="休息日脂肪" />
         </div>
       </div>
 
@@ -473,7 +501,7 @@
       <div id="obWeekScheduleList"></div>
 
       <div style="display:flex;gap:8px;margin-top:14px;">
-        <button type="button" class="btn-primary" style="flex:1;" onclick="finishOnboarding()">🚀 完成設定並進入日誌</button>
+        <button type="button" class="btn-primary" style="flex:1;" onclick="finishOnboarding()">🚀 儲存專屬營養與排程並進入</button>
       </div>
     </div>
   </div>
@@ -676,7 +704,6 @@
             <button id="btnAnalyzeFood" class="btn-primary" onclick="analyzeFoodWithGemini()">✨ AI 分析</button>
           </div>
 
-          <!-- 未設定 API Key 時自動顯示的快速教學提示卡片 -->
           <div id="aiNoKeyGuideBox" class="guide-card">
             <div class="guide-card-header">
               <strong style="color:var(--accent);">📖 測試版提示：30 秒免費取得 AI 辨識金鑰（無需綁卡）</strong>
@@ -710,7 +737,10 @@
       <div class="card">
         <div class="card-header">
           <h2 id="nutritionTargetTitle" class="card-title">今日營養剩餘額度</h2>
-          <button id="cycleTypeToggleBtn" class="mini-btn" onclick="toggleTodayDayType()">切換：活動日 / 休息日</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="mini-btn" onclick="switchTab('settings')">🎯 調整營養目標</button>
+            <button id="cycleTypeToggleBtn" class="mini-btn" onclick="toggleTodayDayType()">切換：活動日 / 休息日</button>
+          </div>
         </div>
         <div id="ringsGrid" class="rings-grid"></div>
         <div id="supplyAdviceBox" class="banner ok" style="margin-top:11px;margin-bottom:10px;"></div>
@@ -812,7 +842,6 @@
 
     <!-- TAB 4: PERSONALIZATION & CLOUD SETTINGS -->
     <section id="view-settings" class="hidden">
-      <!-- 把 API Key 設定與申請教學放在設定頁最上方，方便測試者一步到位 -->
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">🔑 免費 AI 食物辨識設定（Gemini API Key）</h2>
@@ -840,7 +869,7 @@
 
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">👤 個人檔案與訓練目標自訂</h2>
+          <h2 class="card-title">👤 個人身體數據與訓練目標</h2>
           <button class="mini-btn" onclick="openOnboarding()">🪄 重新開啟設定精靈</button>
         </div>
 
@@ -858,8 +887,29 @@
               <option value="recomp">⚖️ 體態重組 / 維持健康</option>
             </select>
           </div>
+        </div>
+
+        <div class="form-grid-3">
           <div>
-            <div class="field-label">起始體重 (kg)</div>
+            <div class="field-label">生理性別</div>
+            <select id="setGender" style="width:100%;">
+              <option value="male">男性</option>
+              <option value="female">女性</option>
+            </select>
+          </div>
+          <div>
+            <div class="field-label">年齡 (歲)</div>
+            <input id="setAge" type="number" min="12" max="99" />
+          </div>
+          <div>
+            <div class="field-label">身高 (cm)</div>
+            <input id="setHeight" type="number" step="0.5" min="120" max="230" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <div class="field-label">目前/起始體重 (kg)</div>
             <input id="setStartWeight" type="number" step="0.1" />
           </div>
           <div>
@@ -875,15 +925,50 @@
             <input id="setTargetBf" type="number" step="0.1" placeholder="選填" />
           </div>
           <div>
+            <div class="field-label">日常活動量係數</div>
+            <select id="setActivityLevel" style="width:100%;">
+              <option value="1.35">🪑 久坐辦公 / 學生族 (1.35)</option>
+              <option value="1.50">🚶 輕度活動 / 日常步行 (1.50)</option>
+              <option value="1.65">🏃 中高度活動 / 經常走動 (1.65)</option>
+            </select>
+          </div>
+          <div>
             <div class="field-label">每日飲水目標 (ml)</div>
             <input id="setWaterTarget" type="number" step="100" />
           </div>
-          <div>
-            <div class="field-label">每日補給勾選項目名稱</div>
-            <input id="setSuppName" type="text" placeholder="例如：每日肌酸 5g 已補充" />
-          </div>
         </div>
-        <button class="btn-primary" style="width:100%;" onclick="savePersonalProfile()">💾 儲存個人檔案設定</button>
+
+        <div style="margin-bottom:8px;">
+          <div class="field-label">每日補給勾選項目名稱</div>
+          <input id="setSuppName" type="text" placeholder="例如：每日肌酸 5g 已補充" />
+        </div>
+        <button class="btn-primary" style="width:100%;" onclick="savePersonalProfile()">💾 儲存個人身體數據</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🥗 每日熱量與三大營養素客製化</h2>
+          <button class="mini-btn" onclick="autoCalcMacrosFromProfile()">🧮 依身高體重年齡精算</button>
+        </div>
+        <div id="settingsBmrTdeeHint" class="item-meta" style="margin-bottom:8px;"></div>
+
+        <div class="field-label" style="color:var(--accent);margin-top:4px;">🏋️ 訓練日 / 打球有氧日目標</div>
+        <div class="form-grid-2">
+          <div><div class="field-label">熱量 (kcal)</div><input id="setTrainKcal" type="number" /></div>
+          <div><div class="field-label">蛋白質 (g)</div><input id="setTrainPro" type="number" /></div>
+          <div><div class="field-label">碳水化合物 (g)</div><input id="setTrainCarb" type="number" /></div>
+          <div><div class="field-label">脂肪 (g)</div><input id="setTrainFat" type="number" /></div>
+        </div>
+
+        <div class="field-label" style="color:var(--green);margin-top:8px;">🛋️ 休息日 / 低碳日目標</div>
+        <div class="form-grid-2">
+          <div><div class="field-label">熱量 (kcal)</div><input id="setRestKcal" type="number" /></div>
+          <div><div class="field-label">蛋白質 (g)</div><input id="setRestPro" type="number" /></div>
+          <div><div class="field-label">碳水化合物 (g)</div><input id="setRestCarb" type="number" /></div>
+          <div><div class="field-label">脂肪 (g)</div><input id="setRestFat" type="number" /></div>
+        </div>
+
+        <button class="btn-primary" style="width:100%;" onclick="saveMacroTargets()">💾 儲存營養目標</button>
       </div>
 
       <div class="card">
@@ -893,55 +978,6 @@
         <div class="item-meta" style="margin-bottom:10px;">設定每一天的預設活動類型，系統會自動帶入對應課表與飲食熱量標準（單日仍可在頂部隨時臨時切換）。</div>
         <div id="settingsWeekScheduleList"></div>
         <button class="btn-primary" style="width:100%;margin-top:8px;" onclick="saveWeekScheduleSettings()">💾 儲存每週排程</button>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">🥗 每日營養目標自訂（訓練／打球日 vs 休息日）</h2>
-          <button class="mini-btn" onclick="autoCalcMacrosFromProfile()">🧮 依體重與目標自動試算</button>
-        </div>
-
-        <div class="field-label" style="color:var(--accent);margin-top:4px;">🏋️ 訓練日 / 打球有氧日目標</div>
-        <div class="form-grid-2">
-          <div>
-            <div class="field-label">熱量 (kcal)</div>
-            <input id="setTrainKcal" type="number" />
-          </div>
-          <div>
-            <div class="field-label">蛋白質 (g)</div>
-            <input id="setTrainPro" type="number" />
-          </div>
-          <div>
-            <div class="field-label">碳水化合物 (g)</div>
-            <input id="setTrainCarb" type="number" />
-          </div>
-          <div>
-            <div class="field-label">脂肪 (g)</div>
-            <input id="setTrainFat" type="number" />
-          </div>
-        </div>
-
-        <div class="field-label" style="color:var(--green);margin-top:8px;">🛋️ 休息日 / 低碳日目標</div>
-        <div class="form-grid-2">
-          <div>
-            <div class="field-label">熱量 (kcal)</div>
-            <input id="setRestKcal" type="number" />
-          </div>
-          <div>
-            <div class="field-label">蛋白質 (g)</div>
-            <input id="setRestPro" type="number" />
-          </div>
-          <div>
-            <div class="field-label">碳水化合物 (g)</div>
-            <input id="setRestCarb" type="number" />
-          </div>
-          <div>
-            <div class="field-label">脂肪 (g)</div>
-            <input id="setRestFat" type="number" />
-          </div>
-        </div>
-
-        <button class="btn-primary" style="width:100%;" onclick="saveMacroTargets()">💾 儲存營養目標</button>
       </div>
 
       <div class="card">
@@ -1012,17 +1048,13 @@ function doGet(e) {
   </div>
 
   <script>
-    const STORAGE_KEY = "fitflow_custom_journal_v2";
-
+    const STORAGE_KEY = "fitflow_custom_journal_v4";
     const WEEK_ORDER = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
-    const WEEK_LABELS = {
-      mon: "週一", tue: "週二", wed: "週三", thu: "週四", fri: "週五", sat: "週六", sun: "週日"
-    };
+    const WEEK_LABELS = { mon: "週一", tue: "週二", wed: "週三", thu: "週四", fri: "週五", sat: "週六", sun: "週日" };
 
     const ACTIVITY_CATALOG = {
       lift_push: {
-        name: "🏋️ 重訓｜推力（胸・肩・三頭）",
-        isRestDay: false,
+        name: "🏋️ 重訓｜推力（胸・肩・三頭）", isRestDay: false,
         note: "專注上肢推力肌群，循序漸進增加重量或次數。",
         warmup: [
           { id: "w_sh", name: "肩關節繞環與胸椎伸展", meta: "每側 10 下（2 組）", sets: 2, sec: 40, cue: "打開胸椎與肩袖活動度，避免推舉時肩膀前側代償。" },
@@ -1040,8 +1072,7 @@ function doGet(e) {
         ]
       },
       lift_pull: {
-        name: "🏋️ 重訓｜拉力（背・後肩・二頭）",
-        isRestDay: false,
+        name: "🏋️ 重訓｜拉力（背・後肩・二頭）", isRestDay: false,
         note: "強化背部寬度與厚度，平衡前後側肌力。",
         warmup: [
           { id: "w_th", name: "四足跪姿穿針引線（胸椎旋轉）", meta: "每側 8 次（2 組）", sets: 2, sec: 40, cue: "活動上背胸椎，讓下拉與划船行程更完整。" },
@@ -1059,8 +1090,7 @@ function doGet(e) {
         ]
       },
       lift_legs: {
-        name: "🏋️ 重訓｜下肢肌力與核心",
-        isRestDay: false,
+        name: "🏋️ 重訓｜下肢肌力與核心", isRestDay: false,
         note: "強化股四頭、臀部、腿後鏈與核心抗伸展穩定。",
         warmup: [
           { id: "w_ak", name: "腳踝活動度前推 ＋ 世界最偉大伸展", meta: "每側 8 下（2 組）", sets: 2, sec: 45, cue: "解鎖腳踝背屈與髖關節活動度，讓深蹲更深更穩。" },
@@ -1078,42 +1108,31 @@ function doGet(e) {
         ]
       },
       lift_upper: {
-        name: "🏋️ 重訓｜上半身綜合訓練",
-        isRestDay: false,
+        name: "🏋️ 重訓｜上半身綜合訓練", isRestDay: false,
         note: "胸、背、肩、手臂均衡刺激，適合一週 3-4 練安排。",
-        warmup: [
-          { id: "w_u1", name: "肩關節繞環 ＋ 胸椎伸展", meta: "每側 10 下（2 組）", sets: 2, sec: 40, cue: "充分活動上肢關節。" }
-        ],
+        warmup: [{ id: "w_u1", name: "肩關節繞環 ＋ 胸椎伸展", meta: "每側 10 下（2 組）", sets: 2, sec: 40, cue: "充分活動上肢關節。" }],
         main: [
           { id: "u1", code: "U1", name: "啞鈴 / 槓鈴臥推", sets: 4, reps: 8, weight: 30, bodyweight: false, restSec: 120, cue: "穩定控制下放與推起節奏。" },
           { id: "u2", code: "U2", name: "坐姿划船 / 單臂啞鈴划船", sets: 4, reps: 10, weight: 25, bodyweight: false, restSec: 90, cue: "沉肩夾背，感受背肌發力。" },
           { id: "u3", code: "U3", name: "啞鈴肩推 ＋ 側平舉", sets: 3, reps: 10, weight: 10, bodyweight: false, restSec: 75, cue: "核心收緊，肩部完整發力。" },
           { id: "u4", code: "U4", name: "二頭彎舉 ＋ 三頭下壓超級組", sets: 3, reps: 12, weight: 10, bodyweight: false, restSec: 60, cue: "兩動作連續完成後再休息。" }
         ],
-        cooldown: [
-          { id: "c_u1", name: "胸背與手臂綜合伸展", meta: "每側 35 秒（2 組）", sets: 2, sec: 35, cue: "深呼吸放鬆上半身肌群。" }
-        ]
+        cooldown: [{ id: "c_u1", name: "胸背與手臂綜合伸展", meta: "每側 35 秒（2 組）", sets: 2, sec: 35, cue: "深呼吸放鬆上半身肌群。" }]
       },
       lift_full: {
-        name: "🏋️ 重訓｜全身高效循環",
-        isRestDay: false,
+        name: "🏋️ 重訓｜全身高效循環", isRestDay: false,
         note: "一次涵蓋推、拉、蹲與核心，適合忙碌日或一週 2-3 練。",
-        warmup: [
-          { id: "w_f1", name: "世界最偉大伸展 ＋ 徒手深蹲", meta: "10 下（2 組）", sets: 2, sec: 45, cue: "快速提升全身體溫與關節活動度。" }
-        ],
+        warmup: [{ id: "w_f1", name: "世界最偉大伸展 ＋ 徒手深蹲", meta: "10 下（2 組）", sets: 2, sec: 45, cue: "快速提升全身體溫與關節活動度。" }],
         main: [
           { id: "f1", code: "F1", name: "槓鈴 / 啞鈴高腳杯深蹲", sets: 4, reps: 10, weight: 24, bodyweight: false, restSec: 90, cue: "挺胸收腹，蹲至大腿平行地面。" },
           { id: "f2", code: "F2", name: "啞鈴臥推 / 伏地挺身", sets: 4, reps: 10, weight: 20, bodyweight: false, restSec: 90, cue: "胸肌主導推起。" },
           { id: "f3", code: "F3", name: "高位下拉 / 啞鈴划船", sets: 4, reps: 10, weight: 30, bodyweight: false, restSec: 90, cue: "背部發力帶動手肘。" },
           { id: "f4", code: "F4", name: "平板支撐 / 死蟲式核心", sets: 3, reps: 12, weight: 0, bodyweight: true, sec: 45, restSec: 60, cue: "維持核心緊繃不塌腰。" }
         ],
-        cooldown: [
-          { id: "c_f1", name: "全身前後側靜態伸展", meta: "每側 35 秒（2 組）", sets: 2, sec: 35, cue: "放鬆全身主要肌群。" }
-        ]
+        cooldown: [{ id: "c_f1", name: "全身前後側靜態伸展", meta: "每側 35 秒（2 組）", sets: 2, sec: 35, cue: "放鬆全身主要肌群。" }]
       },
       sport_ball: {
-        name: "🏐 打球日｜球類實戰 / 專項運動",
-        isRestDay: false,
+        name: "🏐 打球日｜球類實戰 / 專項運動", isRestDay: false,
         note: "賽前做好腳踝、髖關節與肩膀動態啟動；運動中留意補充水分與電解質。",
         warmup: [
           { id: "w_b1", name: "腳踝彈性小跳 ＋ 動態弓箭步轉體", meta: "每側 10 下（2 組）", sets: 2, sec: 40, cue: "喚醒跟腱彈性與下肢煞車減震神經。" },
@@ -1129,30 +1148,18 @@ function doGet(e) {
         ]
       },
       cardio: {
-        name: "🏃 有氧日｜心肺耐力 / 燃脂訓練",
-        isRestDay: false,
+        name: "🏃 有氧日｜心肺耐力 / 燃脂訓練", isRestDay: false,
         note: "可選擇慢跑、飛輪、游泳、快走或間歇訓練，提升心肺功能與熱量消耗。",
-        warmup: [
-          { id: "w_cd1", name: "關節活動度暖身（腳踝・膝蓋・髖）", meta: "40 秒（2 組）", sets: 2, sec: 40, cue: "循序漸進拉高心率。" }
-        ],
-        main: [
-          { id: "cd1", code: "CD1", name: "中低強度穩態有氧（跑步 / 單車 / 快走）", sets: 1, reps: 1, weight: 0, bodyweight: true, sec: 1800, restSec: 60, cue: "維持微喘但仍可完整說話的節奏 30-45 分鐘。" }
-        ],
-        cooldown: [
-          { id: "c_cd1", name: "下肢肌群靜態伸展", meta: "每側 40 秒（2 組）", sets: 2, sec: 40, cue: "讓心率平穩下降。" }
-        ]
+        warmup: [{ id: "w_cd1", name: "關節活動度暖身（腳踝・膝蓋・髖）", meta: "40 秒（2 組）", sets: 2, sec: 40, cue: "循序漸進拉高心率。" }],
+        main: [{ id: "cd1", code: "CD1", name: "中低強度穩態有氧（跑步 / 單車 / 快走）", sets: 1, reps: 1, weight: 0, bodyweight: true, sec: 1800, restSec: 60, cue: "維持微喘但仍可完整說話的節奏 30-45 分鐘。" }],
+        cooldown: [{ id: "c_cd1", name: "下肢肌群靜態伸展", meta: "每側 40 秒（2 組）", sets: 2, sec: 40, cue: "讓心率平穩下降。" }]
       },
       rest: {
-        name: "🛋️ 休息日｜完全恢復 / 活動度保養",
-        isRestDay: true,
+        name: "🛋️ 休息日｜完全恢復 / 活動度保養", isRestDay: true,
         note: "肌肉在休息時才會修復與成長！今日碳水適度降低、蛋白質維持達標，睡飽就是最好的訓練。",
         warmup: [],
-        main: [
-          { id: "rs1", code: "REST", name: "輕度散步或全身伸展放鬆（選做）", sets: 1, reps: 1, weight: 0, bodyweight: true, sec: 900, restSec: 60, cue: "完全放鬆身心，不追求運動疲勞。" }
-        ],
-        cooldown: [
-          { id: "c_rs1", name: "胸椎開書式 ＋ 髖關節舒緩伸展", meta: "每側 35 秒（2 組）", sets: 2, sec: 35, cue: "改善久坐緊繃，提升睡眠品質。" }
-        ]
+        main: [{ id: "rs1", code: "REST", name: "輕度散步或全身伸展放鬆（選做）", sets: 1, reps: 1, weight: 0, bodyweight: true, sec: 900, restSec: 60, cue: "完全放鬆身心，不追求運動疲勞。" }],
+        cooldown: [{ id: "c_rs1", name: "胸椎開書式 ＋ 髖關節舒緩伸展", meta: "每側 35 秒（2 組）", sets: 2, sec: 35, cue: "改善久坐緊繃，提升睡眠品質。" }]
       }
     };
 
@@ -1161,37 +1168,25 @@ function doGet(e) {
         badge: "🔥 減脂塑形模式",
         workoutTip: "<strong>減脂期課表策略：</strong>維持重訓強度保住肌肉量，組間休息控制在 60–90 秒維持代謝率；飲食保持熱量赤字與高蛋白。",
         aiRole: "減脂塑形（熱量赤字、高蛋白保肌、控制精緻糖與油脂）",
-        kcalTrainMult: 0.90,
-        kcalRestMult: 0.76,
-        proPerKg: 2.1,
-        fatPerKg: 0.85
+        kcalTrainDelta: -300, kcalRestDelta: -500, proPerKg: 2.1, fatPerKg: 0.8
       },
       bulk: {
         badge: "💪 增肌增重模式",
         workoutTip: "<strong>增肌期課表策略：</strong>聚焦複合動作漸進超負荷（每週嘗試多 1 下或微幅加重），訓練前後補充足夠碳水推動訓練表現。",
         aiRole: "增肌增重（熱量盈餘、充足碳水與蛋白質促進肌肉合成）",
-        kcalTrainMult: 1.14,
-        kcalRestMult: 1.04,
-        proPerKg: 1.9,
-        fatPerKg: 0.95
+        kcalTrainDelta: +350, kcalRestDelta: +150, proPerKg: 1.9, fatPerKg: 0.95
       },
       athletic: {
         badge: "⚡ 運動表現模式",
         workoutTip: "<strong>運動表現策略：</strong>打球前 24 小時避免力竭練腿；重訓注重向心爆發加速與單腳落地穩定度。",
         aiRole: "提升運動表現與球類實戰體能（充足肝醣儲備與抗發炎修復）",
-        kcalTrainMult: 1.05,
-        kcalRestMult: 0.90,
-        proPerKg: 2.0,
-        fatPerKg: 0.90
+        kcalTrainDelta: +150, kcalRestDelta: -150, proPerKg: 2.0, fatPerKg: 0.9
       },
       recomp: {
         badge: "⚖️ 體態重組 / 健康維持",
         workoutTip: "<strong>體態重組策略：</strong>穩定累積每週訓練總容量，訓練日多吃碳水支持表現、休息日低碳水控制體脂。",
         aiRole: "體態重組與健康維持（均衡營養素與原型食物為主）",
-        kcalTrainMult: 1.00,
-        kcalRestMult: 0.88,
-        proPerKg: 1.9,
-        fatPerKg: 0.90
+        kcalTrainDelta: +50, kcalRestDelta: -200, proPerKg: 1.9, fatPerKg: 0.9
       }
     };
 
@@ -1207,13 +1202,13 @@ function doGet(e) {
 
     function getTodayISO() {
       const now = new Date();
-      return now.getFullYear() + "-" +
-        String(now.getMonth() + 1).padStart(2, "0") + "-" +
-        String(now.getDate()).padStart(2, "0");
+      return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
     }
 
     function getWeekdayKeyFromISO(isoStr) {
+      if (!isoStr || typeof isoStr !== "string" || isoStr.indexOf("-") === -1) return "mon";
       const parts = isoStr.split("-").map(Number);
+      if (parts.length < 3 || isNaN(parts[0])) return "mon";
       const dt = new Date(parts[0], parts[1] - 1, parts[2]);
       const map = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
       return map[dt.getDay()] || "mon";
@@ -1221,30 +1216,15 @@ function doGet(e) {
 
     function copyTextSafe(text, successMsg) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function() {
-          showToast(successMsg);
-        }).catch(function() {
-          fallbackCopy(text, successMsg);
-        });
-      } else {
-        fallbackCopy(text, successMsg);
-      }
+        navigator.clipboard.writeText(text).then(function() { showToast(successMsg); }).catch(function() { fallbackCopy(text, successMsg); });
+      } else { fallbackCopy(text, successMsg); }
     }
 
     function fallbackCopy(text, successMsg) {
       const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      try {
-        document.execCommand("copy");
-        showToast(successMsg);
-      } catch (e) {
-        showToast("請手動長按全選複製");
-      }
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      try { document.execCommand("copy"); showToast(successMsg); } catch (e) { showToast("請手動長按全選複製"); }
       document.body.removeChild(ta);
     }
 
@@ -1256,43 +1236,38 @@ function doGet(e) {
     }
 
     function getDefaultScheduleForGoal(goal) {
-      if (goal === "athletic") {
-        return {
-          mon: "sport_ball", tue: "lift_legs", wed: "lift_upper",
-          thu: "sport_ball", fri: "lift_full", sat: "rest", sun: "sport_ball"
-        };
-      }
-      if (goal === "bulk") {
-        return {
-          mon: "lift_push", tue: "lift_pull", wed: "lift_legs",
-          thu: "rest", fri: "lift_upper", sat: "lift_legs", sun: "rest"
-        };
-      }
-      if (goal === "cut") {
-        return {
-          mon: "lift_push", tue: "lift_pull", wed: "cardio",
-          thu: "lift_legs", fri: "lift_full", sat: "sport_ball", sun: "rest"
-        };
-      }
-      return {
-        mon: "lift_upper", tue: "lift_legs", wed: "rest",
-        thu: "lift_full", fri: "cardio", sat: "rest", sun: "rest"
-      };
+      if (goal === "athletic") return { mon: "sport_ball", tue: "lift_legs", wed: "lift_upper", thu: "sport_ball", fri: "lift_full", sat: "rest", sun: "sport_ball" };
+      if (goal === "bulk") return { mon: "lift_push", tue: "lift_pull", wed: "lift_legs", thu: "rest", fri: "lift_upper", sat: "lift_legs", sun: "rest" };
+      if (goal === "cut") return { mon: "lift_push", tue: "lift_pull", wed: "cardio", thu: "lift_legs", fri: "lift_full", sat: "sport_ball", sun: "rest" };
+      return { mon: "lift_upper", tue: "lift_legs", wed: "rest", thu: "lift_full", fri: "cardio", sat: "rest", sun: "rest" };
     }
 
-    function computeMacrosByWeightAndGoal(weight, goal) {
-      const w = Math.max(35, Math.min(200, weight || 65));
+    /* ===== Mifflin-St Jeor 科學熱量與三大營養素客製化公式 ===== */
+    function computeScientificMacros(opts) {
+      const w = Math.max(35, Math.min(220, parseFloat(opts.weight) || 68));
+      const h = Math.max(120, Math.min(230, parseFloat(opts.height) || 175));
+      const age = Math.max(12, Math.min(99, parseInt(opts.age, 10) || 25));
+      const gender = opts.gender === "female" ? "female" : "male";
+      const actMult = parseFloat(opts.activityLevel) || 1.50;
+      const goal = opts.goalType || "cut";
       const gp = GOAL_PROFILES[goal] || GOAL_PROFILES.recomp;
-      const baseTdee = Math.round(w * 32);
 
-      const trainKcal = Math.round(baseTdee * gp.kcalTrainMult);
-      const restKcal = Math.round(baseTdee * gp.kcalRestMult);
+      // Mifflin-St Jeor BMR
+      const bmr = Math.round(10 * w + 6.25 * h - 5 * age + (gender === "female" ? -161 : 5));
+      const baseTdee = Math.round(bmr * actMult);
+
+      const minSafeKcal = gender === "female" ? 1200 : 1450;
+      const trainKcal = Math.max(minSafeKcal, Math.round((baseTdee + gp.kcalTrainDelta) / 10) * 10);
+      const restKcal = Math.max(minSafeKcal, Math.round((baseTdee + gp.kcalRestDelta) / 10) * 10);
+
       const pro = Math.round(w * gp.proPerKg);
       const fat = Math.round(w * gp.fatPerKg);
       const trainCarb = Math.max(50, Math.round((trainKcal - pro * 4 - fat * 9) / 4));
       const restCarb = Math.max(35, Math.round((restKcal - pro * 4 - fat * 9) / 4));
 
       return {
+        bmr: bmr,
+        tdee: baseTdee,
         train: { kcal: trainKcal, pro: pro, carb: trainCarb, fat: fat },
         rest:  { kcal: restKcal,  pro: pro, carb: restCarb,  fat: fat }
       };
@@ -1301,47 +1276,27 @@ function doGet(e) {
     function createDefaultState() {
       const today = getTodayISO();
       const dayKey = getWeekdayKeyFromISO(today);
-
+      const calc = computeScientificMacros({ weight: 68, height: 175, age: 25, gender: "male", activityLevel: 1.50, goalType: "cut" });
       const st = {
-        onboarded: false,
-        activeTab: "workout",
-        selectedDate: today,
-        lightMode: false,
-        homeMode: false,
-        poorSleep: false,
-        xp: 0,
+        onboarded: false, activeTab: "workout", selectedDate: today,
+        lightMode: false, homeMode: false, poorSleep: false, xp: 0,
         profile: {
-          userName: "FitFlow",
-          goalType: "cut",
-          startWeight: 68.0,
-          bodyWeight: 68.0,
-          targetWeight: 64.0,
-          startBf: null,
-          bodyFat: null,
-          targetBf: null,
-          waterTarget: 2500,
-          suppName: "每日營養補給（如肌酸/維他命）已補充"
+          userName: "FitFlow", goalType: "cut", gender: "male", age: 25, height: 175, activityLevel: 1.50,
+          startWeight: 68.0, bodyWeight: 68.0, targetWeight: 64.0,
+          startBf: null, bodyFat: null, targetBf: null, waterTarget: 2400, suppName: "每日營養補給（如肌酸/維他命）已補充"
         },
-        macros: {
-          train: { kcal: 2150, pro: 145, carb: 230, fat: 58 },
-          rest:  { kcal: 1800, pro: 145, carb: 145, fat: 58 }
-        },
+        macros: { train: calc.train, rest: calc.rest },
         weekSchedule: getDefaultScheduleForGoal("cut"),
-        customActivityTemplates: {},
-        apiKey: "",
-        gasUrl: "",
+        customActivityTemplates: {}, apiKey: "", gasUrl: "",
         quickFoods: JSON.parse(JSON.stringify(DEFAULT_QUICK_FOODS)),
-        baselines: {},
-        recordsByDate: {}
+        baselines: {}, recordsByDate: {}
       };
       ensureDateRecord(st, today, dayKey);
       return st;
     }
 
     function getActivityTemplate(st, actKey) {
-      if (st.customActivityTemplates && st.customActivityTemplates[actKey]) {
-        return st.customActivityTemplates[actKey];
-      }
+      if (st.customActivityTemplates && st.customActivityTemplates[actKey]) return st.customActivityTemplates[actKey];
       return ACTIVITY_CATALOG[actKey] || ACTIVITY_CATALOG.lift_full;
     }
 
@@ -1355,34 +1310,36 @@ function doGet(e) {
     }
 
     function ensureDateRecord(st, dateStr, forcedDayKey) {
-      if (!st.recordsByDate[dateStr]) {
-        const dKey = forcedDayKey || getWeekdayKeyFromISO(dateStr);
+      const safeDate = (dateStr && /^\d{4}-\d{2}-\d{2}$/.test(dateStr)) ? dateStr : getTodayISO();
+      if (!st.recordsByDate || typeof st.recordsByDate !== "object") st.recordsByDate = {};
+      if (!st.recordsByDate[safeDate] || typeof st.recordsByDate[safeDate] !== "object") {
+        const dKey = forcedDayKey || getWeekdayKeyFromISO(safeDate);
         const actKey = (st.weekSchedule && st.weekSchedule[dKey]) || "lift_full";
         const tpl = getActivityTemplate(st, actKey);
-        st.recordsByDate[dateStr] = {
-          dayKey: dKey,
-          activityKey: actKey,
+        st.recordsByDate[safeDate] = {
+          dayKey: dKey, activityKey: actKey,
           customTitle: WEEK_LABELS[dKey] + "｜" + tpl.name.replace(/^[^\s]+\s/, ""),
-          customNote: tpl.note,
-          isRestDay: !!tpl.isRestDay,
+          customNote: tpl.note, isRestDay: !!tpl.isRestDay,
           plan: clonePlanFromActivity(st, actKey),
-          checks: {},
-          setLogs: {},
-          meals: [],
-          water: 0,
-          creatine: false
+          checks: {}, setLogs: {}, meals: [], water: 0, creatine: false
         };
       }
-      const rec = st.recordsByDate[dateStr];
+      const rec = st.recordsByDate[safeDate];
+      if (!rec.plan || typeof rec.plan !== "object") rec.plan = clonePlanFromActivity(st, rec.activityKey || "lift_full");
+      if (!Array.isArray(rec.plan.warmup)) rec.plan.warmup = [];
+      if (!Array.isArray(rec.plan.main)) rec.plan.main = [];
+      if (!Array.isArray(rec.plan.cooldown)) rec.plan.cooldown = [];
+      if (!Array.isArray(rec.meals)) rec.meals = [];
+      if (!rec.dayKey) rec.dayKey = getWeekdayKeyFromISO(safeDate);
       if (!rec.activityKey) rec.activityKey = (st.weekSchedule && st.weekSchedule[rec.dayKey]) || "lift_full";
       if (!rec.setLogs) rec.setLogs = {};
       if (!rec.checks) rec.checks = {};
+
       ["warmup", "main", "cooldown"].forEach(function(stage) {
-        (rec.plan[stage] || []).forEach(function(item) {
+        rec.plan[stage].forEach(function(item) {
           const totalSets = Math.max(1, item.sets || 1);
           if (!Array.isArray(rec.setLogs[item.id])) {
-            const wasDone = !!rec.checks[item.id];
-            rec.setLogs[item.id] = Array(totalSets).fill(wasDone);
+            rec.setLogs[item.id] = Array(totalSets).fill(!!rec.checks[item.id]);
           } else if (rec.setLogs[item.id].length !== totalSets) {
             const oldArr = rec.setLogs[item.id];
             const nextArr = [];
@@ -1394,91 +1351,139 @@ function doGet(e) {
       return rec;
     }
 
-    let state = loadState();
-
     function loadState() {
+      const def = createDefaultState();
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("fitflow_custom_journal_v1");
-        if (!raw) return createDefaultState();
-        const parsed = Object.assign(createDefaultState(), JSON.parse(raw));
-        if (!parsed.weekSchedule) parsed.weekSchedule = getDefaultScheduleForGoal(parsed.profile.goalType || "cut");
-        if (!Array.isArray(parsed.quickFoods) || !parsed.quickFoods.length) {
-          parsed.quickFoods = JSON.parse(JSON.stringify(DEFAULT_QUICK_FOODS));
-        }
-        Object.keys(parsed.recordsByDate || {}).forEach(function(dt) {
-          ensureDateRecord(parsed, dt);
-        });
-        ensureDateRecord(parsed, parsed.selectedDate);
-        return parsed;
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("fitflow_custom_journal_v3") || localStorage.getItem("fitflow_custom_journal_v2");
+        if (!raw) return def;
+        const p = JSON.parse(raw);
+        if (!p || typeof p !== "object") return def;
+        const merged = Object.assign(def, p);
+        merged.profile = Object.assign(def.profile, p.profile || {});
+        merged.macros = {
+          train: Object.assign(def.macros.train, (p.macros && p.macros.train) || {}),
+          rest: Object.assign(def.macros.rest, (p.macros && p.macros.rest) || {})
+        };
+        if (!merged.selectedDate || !/^\d{4}-\d{2}-\d{2}$/.test(merged.selectedDate)) merged.selectedDate = getTodayISO();
+        if (!merged.weekSchedule || typeof merged.weekSchedule !== "object") merged.weekSchedule = getDefaultScheduleForGoal(merged.profile.goalType || "cut");
+        if (!Array.isArray(merged.quickFoods) || !merged.quickFoods.length) merged.quickFoods = JSON.parse(JSON.stringify(DEFAULT_QUICK_FOODS));
+        if (!merged.baselines || typeof merged.baselines !== "object") merged.baselines = {};
+        if (!merged.recordsByDate || typeof merged.recordsByDate !== "object") merged.recordsByDate = {};
+        Object.keys(merged.recordsByDate).forEach(function(dt) { ensureDateRecord(merged, dt); });
+        ensureDateRecord(merged, merged.selectedDate);
+        return merged;
       } catch (e) {
-        return createDefaultState();
+        try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+        return def;
       }
     }
+
+    let state = loadState();
 
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
-    function getCurrentRecord() {
-      return ensureDateRecord(state, state.selectedDate);
-    }
+    function getCurrentRecord() { return ensureDateRecord(state, state.selectedDate); }
 
     function showToast(msg) {
       const el = document.getElementById("toast");
+      if (!el) return;
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window.__toastTimer);
       window.__toastTimer = setTimeout(function() { el.classList.remove("show"); }, 2500);
     }
 
-    /* ===== 初次設定精靈 ===== */
+    /* ===== 初次設定精靈（即時試算熱量與營養素） ===== */
     function renderObScheduleRows(scheduleObj) {
       document.getElementById("obWeekScheduleList").innerHTML = WEEK_ORDER.map(function(dKey) {
         return '<div class="schedule-row">' +
           '<div class="schedule-day-pill">' + WEEK_LABELS[dKey] + '</div>' +
-          '<select id="ob_sched_' + dKey + '" style="width:100%;">' +
-            buildActivitySelectOptionsHtml(scheduleObj[dKey] || "rest") +
-          '</select>' +
+          '<select id="ob_sched_' + dKey + '" style="width:100%;">' + buildActivitySelectOptionsHtml(scheduleObj[dKey] || "rest") + '</select>' +
         '</div>';
       }).join("");
+    }
+
+    function onObInputChanged(updateTargetWeight) {
+      const goal = document.getElementById("obGoal").value || "cut";
+      const gender = document.getElementById("obGender").value || "male";
+      const age = parseInt(document.getElementById("obAge").value, 10) || 25;
+      const height = parseFloat(document.getElementById("obHeight").value) || 175;
+      const weight = parseFloat(document.getElementById("obWeight").value) || 68.0;
+      const activityLevel = parseFloat(document.getElementById("obActivityLevel").value) || 1.50;
+
+      if (updateTargetWeight) {
+        if (goal === "cut") document.getElementById("obTargetWeight").value = Number((weight - 3.5).toFixed(1));
+        else if (goal === "bulk") document.getElementById("obTargetWeight").value = Number((weight + 3.5).toFixed(1));
+        else document.getElementById("obTargetWeight").value = weight;
+      }
+
+      const calc = computeScientificMacros({
+        weight: weight, height: height, age: age, gender: gender, activityLevel: activityLevel, goalType: goal
+      });
+
+      document.getElementById("obBmrTdeeInfo").textContent = "基礎代謝 BMR " + calc.bmr + "｜日常消耗 TDEE " + calc.tdee + " kcal";
+      document.getElementById("obTrainKcal").value = calc.train.kcal;
+      document.getElementById("obTrainPro").value = calc.train.pro;
+      document.getElementById("obTrainCarb").value = calc.train.carb;
+      document.getElementById("obTrainFat").value = calc.train.fat;
+
+      document.getElementById("obRestKcal").value = calc.rest.kcal;
+      document.getElementById("obRestPro").value = calc.rest.pro;
+      document.getElementById("obRestCarb").value = calc.rest.carb;
+      document.getElementById("obRestFat").value = calc.rest.fat;
     }
 
     function openOnboarding() {
       const p = state.profile;
       document.getElementById("obName").value = p.userName || "";
       document.getElementById("obGoal").value = p.goalType || "cut";
+      document.getElementById("obGender").value = p.gender || "male";
+      document.getElementById("obAge").value = p.age || 25;
+      document.getElementById("obHeight").value = p.height || 175;
       document.getElementById("obWeight").value = p.bodyWeight || 68.0;
       document.getElementById("obTargetWeight").value = p.targetWeight || 64.0;
       document.getElementById("obBf").value = (p.bodyFat !== null && p.bodyFat !== undefined) ? p.bodyFat : "";
       document.getElementById("obTargetBf").value = (p.targetBf !== null && p.targetBf !== undefined) ? p.targetBf : "";
+      document.getElementById("obActivityLevel").value = String(p.activityLevel || 1.50);
+
+      if (state.onboarded && state.macros && state.macros.train) {
+        const calc = computeScientificMacros(p);
+        document.getElementById("obBmrTdeeInfo").textContent = "基礎代謝 BMR " + calc.bmr + "｜日常消耗 TDEE " + calc.tdee + " kcal";
+        document.getElementById("obTrainKcal").value = state.macros.train.kcal;
+        document.getElementById("obTrainPro").value = state.macros.train.pro;
+        document.getElementById("obTrainCarb").value = state.macros.train.carb;
+        document.getElementById("obTrainFat").value = state.macros.train.fat;
+        document.getElementById("obRestKcal").value = state.macros.rest.kcal;
+        document.getElementById("obRestPro").value = state.macros.rest.pro;
+        document.getElementById("obRestCarb").value = state.macros.rest.carb;
+        document.getElementById("obRestFat").value = state.macros.rest.fat;
+      } else {
+        onObInputChanged(false);
+      }
+
       renderObScheduleRows(state.weekSchedule || getDefaultScheduleForGoal(p.goalType));
       document.getElementById("onboardingModal").classList.remove("hidden");
-    }
-
-    function onObGoalChange() {
-      const g = document.getElementById("obGoal").value;
-      const w = parseFloat(document.getElementById("obWeight").value) || 68.0;
-      if (g === "cut") document.getElementById("obTargetWeight").value = Number((w - 3.5).toFixed(1));
-      else if (g === "bulk") document.getElementById("obTargetWeight").value = Number((w + 3.5).toFixed(1));
-      else document.getElementById("obTargetWeight").value = w;
     }
 
     function applyQuickWeekPresetToOb() {
       const g = document.getElementById("obGoal").value || "cut";
       renderObScheduleRows(getDefaultScheduleForGoal(g));
-      showToast("已依目標填入推薦一週排程（仍可自由微調）");
+      showToast("已依目標填入推薦一週排程");
     }
 
     function finishOnboarding() {
       const name = (document.getElementById("obName").value || "").trim() || "FitFlow";
       const goal = document.getElementById("obGoal").value || "cut";
+      const gender = document.getElementById("obGender").value || "male";
+      const age = parseInt(document.getElementById("obAge").value, 10) || 25;
+      const height = parseFloat(document.getElementById("obHeight").value) || 175;
       const w = parseFloat(document.getElementById("obWeight").value) || 68.0;
       const tw = parseFloat(document.getElementById("obTargetWeight").value) || w;
-
+      const actLvl = parseFloat(document.getElementById("obActivityLevel").value) || 1.50;
       const rawBf = (document.getElementById("obBf").value || "").trim();
       const rawTBf = (document.getElementById("obTargetBf").value || "").trim();
-      const bf = rawBf !== "" ? parseFloat(rawBf) : null;
-      const tBf = rawTBf !== "" ? parseFloat(rawTBf) : null;
 
       const nextSched = {};
       WEEK_ORDER.forEach(function(dKey) {
@@ -1489,16 +1494,33 @@ function doGet(e) {
       state.onboarded = true;
       state.profile.userName = name;
       state.profile.goalType = goal;
+      state.profile.gender = gender;
+      state.profile.age = age;
+      state.profile.height = height;
+      state.profile.activityLevel = actLvl;
       state.profile.startWeight = w;
       state.profile.bodyWeight = w;
       state.profile.targetWeight = tw;
-      state.profile.startBf = bf;
-      state.profile.bodyFat = bf;
-      state.profile.targetBf = tBf;
+      state.profile.startBf = rawBf !== "" ? parseFloat(rawBf) : null;
+      state.profile.bodyFat = rawBf !== "" ? parseFloat(rawBf) : null;
+      state.profile.targetBf = rawTBf !== "" ? parseFloat(rawTBf) : null;
       state.profile.waterTarget = Math.round((w * 35) / 100) * 100;
-
       state.weekSchedule = nextSched;
-      state.macros = computeMacrosByWeightAndGoal(w, goal);
+
+      state.macros = {
+        train: {
+          kcal: parseInt(document.getElementById("obTrainKcal").value, 10) || 2100,
+          pro: parseInt(document.getElementById("obTrainPro").value, 10) || 140,
+          carb: parseInt(document.getElementById("obTrainCarb").value, 10) || 220,
+          fat: parseInt(document.getElementById("obTrainFat").value, 10) || 55
+        },
+        rest: {
+          kcal: parseInt(document.getElementById("obRestKcal").value, 10) || 1750,
+          pro: parseInt(document.getElementById("obRestPro").value, 10) || 140,
+          carb: parseInt(document.getElementById("obRestCarb").value, 10) || 140,
+          fat: parseInt(document.getElementById("obRestFat").value, 10) || 55
+        }
+      };
 
       const dKey = getWeekdayKeyFromISO(state.selectedDate);
       delete state.recordsByDate[state.selectedDate];
@@ -1507,7 +1529,7 @@ function doGet(e) {
       document.getElementById("onboardingModal").classList.add("hidden");
       saveState();
       renderAll();
-      showToast("已依你的目標與排程建立專屬日誌！");
+      showToast("已儲存專屬營養目標與排程！");
     }
 
     /* ===== Wake Lock 與提示音 ===== */
@@ -1528,14 +1550,11 @@ function doGet(e) {
         const ctx = new Ctx();
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.value = freq;
+        osc.type = "sine"; osc.frequency.value = freq;
         gain.gain.setValueAtTime(0.09, ctx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + durSec);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + durSec);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + durSec);
       } catch (e) {}
     }
 
@@ -1562,11 +1581,9 @@ function doGet(e) {
       rec.customNote = tpl.note;
       rec.isRestDay = !!tpl.isRestDay;
       rec.plan = clonePlanFromActivity(state, newActKey);
-      rec.checks = {};
-      rec.setLogs = {};
+      rec.checks = {}; rec.setLogs = {};
       ensureDateRecord(state, state.selectedDate, rec.dayKey);
-      saveState();
-      renderAll();
+      saveState(); renderAll();
       showToast("今日已切換為：" + tpl.name);
     }
 
@@ -1580,29 +1597,18 @@ function doGet(e) {
       state.homeMode = !state.homeMode;
       const rec = getCurrentRecord();
       if (state.homeMode) {
-        rec.plan.main.forEach(function(item) {
-          item._prevWeight = item.weight;
-          item._prevBw = item.bodyweight;
-          item.bodyweight = true;
-        });
-        showToast("已切換居家無器材模式（全部轉為徒手負重）");
+        rec.plan.main.forEach(function(item) { item._prevWeight = item.weight; item._prevBw = item.bodyweight; item.bodyweight = true; });
+        showToast("已切換居家無器材模式");
       } else {
-        rec.plan.main.forEach(function(item) {
-          if (item._prevBw !== undefined) {
-            item.bodyweight = item._prevBw;
-            item.weight = item._prevWeight || item.weight;
-          }
-        });
+        rec.plan.main.forEach(function(item) { if (item._prevBw !== undefined) { item.bodyweight = item._prevBw; item.weight = item._prevWeight || item.weight; } });
         showToast("已恢復標準負重設定");
       }
-      saveState();
-      renderWorkout();
+      saveState(); renderWorkout();
     }
 
     function togglePoorSleep() {
       state.poorSleep = !state.poorSleep;
-      saveState();
-      renderAll();
+      saveState(); renderAll();
       showToast(state.poorSleep ? "已開啟狀態不佳保護模式" : "已關閉保護模式");
     }
 
@@ -1627,8 +1633,7 @@ function doGet(e) {
       if (newNote === null) return;
       rec.customTitle = newTitle.trim() || rec.customTitle;
       rec.customNote = newNote.trim();
-      saveState();
-      renderWorkout();
+      saveState(); renderWorkout();
       showToast("已更新今日課表標題與備註");
     }
 
@@ -1637,15 +1642,13 @@ function doGet(e) {
       const actKey = rec.activityKey || "lift_full";
       const baseMeta = ACTIVITY_CATALOG[actKey] || ACTIVITY_CATALOG.lift_full;
       state.customActivityTemplates[actKey] = {
-        name: baseMeta.name,
-        isRestDay: !!rec.isRestDay,
-        note: rec.customNote || baseMeta.note,
+        name: baseMeta.name, isRestDay: !!rec.isRestDay, note: rec.customNote || baseMeta.note,
         warmup: JSON.parse(JSON.stringify(rec.plan.warmup || [])),
         main: JSON.parse(JSON.stringify(rec.plan.main || [])),
         cooldown: JSON.parse(JSON.stringify(rec.plan.cooldown || []))
       };
       saveState();
-      showToast("已將此課表內容設為「" + baseMeta.name + "」的預設模板！");
+      showToast("已將此課表設為「" + baseMeta.name + "」預設！");
     }
 
     function openExerciseModal(stageKey, itemId) {
@@ -1681,9 +1684,7 @@ function doGet(e) {
       document.getElementById("exerciseModal").classList.remove("hidden");
     }
 
-    function closeExerciseModal() {
-      document.getElementById("exerciseModal").classList.add("hidden");
-    }
+    function closeExerciseModal() { document.getElementById("exerciseModal").classList.add("hidden"); }
 
     function saveExerciseModal() {
       const rec = getCurrentRecord();
@@ -1703,17 +1704,9 @@ function doGet(e) {
       const cue = (document.getElementById("exCue").value || "").trim() || "專注目標肌群發力與呼吸控制。";
 
       const newObj = {
-        id: editId || ("ex_" + Date.now()),
-        code: code,
-        name: name,
-        sets: sets,
-        reps: reps,
-        weight: weightVal,
-        bodyweight: weightVal <= 0,
-        restSec: restSec,
-        sec: targetStage !== "main" ? restSec : undefined,
-        meta: meta,
-        cue: cue
+        id: editId || ("ex_" + Date.now()), code: code, name: name, sets: sets, reps: reps,
+        weight: weightVal, bodyweight: weightVal <= 0, restSec: restSec,
+        sec: targetStage !== "main" ? restSec : undefined, meta: meta, cue: cue
       };
 
       if (editId) {
@@ -1729,19 +1722,15 @@ function doGet(e) {
       }
 
       ensureDateRecord(state, state.selectedDate);
-      saveState();
-      closeExerciseModal();
-      renderWorkout();
+      saveState(); closeExerciseModal(); renderWorkout();
       showToast(editId ? "已更新動作設定" : "已新增動作至課表");
     }
 
     function deleteExercise(stageKey, itemId) {
       const rec = getCurrentRecord();
       rec.plan[stageKey] = (rec.plan[stageKey] || []).filter(function(x) { return x.id !== itemId; });
-      delete rec.setLogs[itemId];
-      delete rec.checks[itemId];
-      saveState();
-      renderWorkout();
+      delete rec.setLogs[itemId]; delete rec.checks[itemId];
+      saveState(); renderWorkout();
       showToast("已移除該訓練動作");
     }
 
@@ -1752,29 +1741,21 @@ function doGet(e) {
       requestWakeLock();
       if (activeItemTimer) { clearInterval(activeItemTimer); activeItemTimer = null; }
       let rem = seconds;
-      btnEl.classList.add("running");
-      btnEl.textContent = rem + "s";
+      btnEl.classList.add("running"); btnEl.textContent = rem + "s";
       activeItemTimer = setInterval(function() {
         rem--;
         if (rem > 0 && rem <= 3) playBeep(660, 0.1);
         if (rem <= 0) {
-          clearInterval(activeItemTimer);
-          activeItemTimer = null;
-          btnEl.classList.remove("running");
-          btnEl.textContent = "⏱️ " + seconds + "s";
-          playBeep(987, 0.25);
-          showToast(labelName + " 計時完成！");
-        } else {
-          btnEl.textContent = rem + "s";
-        }
+          clearInterval(activeItemTimer); activeItemTimer = null;
+          btnEl.classList.remove("running"); btnEl.textContent = "⏱️ " + seconds + "s";
+          playBeep(987, 0.25); showToast(labelName + " 計時完成！");
+        } else { btnEl.textContent = rem + "s"; }
       }, 1000);
     }
 
     function getSetArray(rec, item) {
       const total = Math.max(1, item.sets || 1);
-      if (!Array.isArray(rec.setLogs[item.id])) {
-        rec.setLogs[item.id] = Array(total).fill(!!rec.checks[item.id]);
-      }
+      if (!Array.isArray(rec.setLogs[item.id])) rec.setLogs[item.id] = Array(total).fill(!!rec.checks[item.id]);
       while (rec.setLogs[item.id].length < total) rec.setLogs[item.id].push(false);
       if (rec.setLogs[item.id].length > total) rec.setLogs[item.id] = rec.setLogs[item.id].slice(0, total);
       return rec.setLogs[item.id];
@@ -1787,22 +1768,14 @@ function doGet(e) {
       const arr = getSetArray(rec, item);
       const nextVal = !arr[setIdx];
       arr[setIdx] = nextVal;
-
       const doneCount = arr.filter(Boolean).length;
       rec.checks[itemId] = (doneCount === arr.length);
-
       if (nextVal) {
-        state.xp += 5;
-        playBeep(880, 0.08);
+        state.xp += 5; playBeep(880, 0.08);
         if (stageKey === "main" && restSec) openRestTimer(restSec);
-        if (doneCount === arr.length) {
-          showToast((item.code ? item.code + " " : "") + "全部 " + arr.length + " 組已完成！");
-        } else {
-          showToast((item.code ? item.code + " " : "") + "已完成第 " + (setIdx + 1) + " 組（" + doneCount + "/" + arr.length + "）");
-        }
+        showToast(doneCount === arr.length ? "全部 " + arr.length + " 組已完成！" : "已完成第 " + (setIdx + 1) + " 組");
       }
-      saveState();
-      renderWorkout();
+      saveState(); renderWorkout();
     }
 
     function toggleAllSetsOfItem(stageKey, itemId, restSec) {
@@ -1810,34 +1783,21 @@ function doGet(e) {
       const item = (rec.plan[stageKey] || []).find(function(x) { return x.id === itemId; });
       if (!item) return;
       const arr = getSetArray(rec, item);
-      const allDone = arr.every(Boolean);
-      const targetState = !allDone;
+      const targetState = !arr.every(Boolean);
       rec.setLogs[itemId] = Array(arr.length).fill(targetState);
       rec.checks[itemId] = targetState;
-      if (targetState) {
-        state.xp += 15;
-        if (stageKey === "main" && restSec) openRestTimer(restSec);
-      }
-      saveState();
-      renderWorkout();
+      if (targetState) { state.xp += 15; if (stageKey === "main" && restSec) openRestTimer(restSec); }
+      saveState(); renderWorkout();
     }
 
     function stepMain(itemId, field, delta) {
       const rec = getCurrentRecord();
       const item = rec.plan.main.find(function(x) { return x.id === itemId; });
       if (!item) return;
-      if (field === "sets") {
-        item.sets = Math.max(1, Math.min(12, item.sets + delta));
-        getSetArray(rec, item);
-        rec.checks[item.id] = rec.setLogs[item.id].every(Boolean);
-      }
+      if (field === "sets") { item.sets = Math.max(1, Math.min(12, item.sets + delta)); getSetArray(rec, item); rec.checks[item.id] = rec.setLogs[item.id].every(Boolean); }
       if (field === "reps") item.reps = Math.max(1, Math.min(100, item.reps + delta));
-      if (field === "weight") {
-        item.bodyweight = false;
-        item.weight = Math.max(0, Number((item.weight + delta).toFixed(1)));
-      }
-      saveState();
-      renderWorkout();
+      if (field === "weight") { item.bodyweight = false; item.weight = Math.max(0, Number((item.weight + delta).toFixed(1))); }
+      saveState(); renderWorkout();
     }
 
     function toggleBodyweight(itemId) {
@@ -1845,55 +1805,35 @@ function doGet(e) {
       const item = rec.plan.main.find(function(x) { return x.id === itemId; });
       if (!item) return;
       item.bodyweight = !item.bodyweight;
-      saveState();
-      renderWorkout();
+      saveState(); renderWorkout();
     }
 
     function applyDeloadToday() {
       const rec = getCurrentRecord();
       rec.plan.main.forEach(function(item) {
-        if (item.sets > 2) {
-          item.sets -= 1;
-          getSetArray(rec, item);
-          rec.checks[item.id] = rec.setLogs[item.id].every(Boolean);
-        }
-        if (!item.bodyweight && item.weight > 0) {
-          item.weight = Math.max(2.5, Math.round((item.weight * 0.9) * 2) / 2);
-        }
+        if (item.sets > 2) { item.sets -= 1; getSetArray(rec, item); rec.checks[item.id] = rec.setLogs[item.id].every(Boolean); }
+        if (!item.bodyweight && item.weight > 0) item.weight = Math.max(2.5, Math.round((item.weight * 0.9) * 2) / 2);
       });
-      saveState();
-      renderWorkout();
+      saveState(); renderWorkout();
       showToast("已套用今日降載（減 1 組・降重 10%）");
     }
 
     function renderSetBubblesHtml(stageKey, item, setArr) {
       const doneCount = setArr.filter(Boolean).length;
       const total = setArr.length;
-      const allDone = doneCount === total;
       const restVal = stageKey === "main" ? (item.restSec || 90) : 0;
-
       let bubbles = "";
       for (let i = 0; i < total; i++) {
         const isDone = !!setArr[i];
-        bubbles += '<button type="button" class="set-bubble ' + (isDone ? "done" : "") + '" ' +
-          'onclick="toggleSingleSet(\'' + stageKey + '\',\'' + item.id + '\',' + i + ',' + restVal + ')" ' +
-          'title="第 ' + (i + 1) + ' 組">' +
-          (isDone ? "✓" : (i + 1)) +
-        '</button>';
+        bubbles += '<button type="button" class="set-bubble ' + (isDone ? "done" : "") + '" onclick="toggleSingleSet(\'' + stageKey + '\',\'' + item.id + '\',' + i + ',' + restVal + ')">' + (isDone ? "✓" : (i + 1)) + '</button>';
       }
-
-      return '<div class="set-bubbles-bar">' +
-        '<span class="set-bubbles-label">逐組記號：</span>' +
-        bubbles +
-        '<span class="set-status-pill ' + (allDone ? "all-done" : "") + '">' + doneCount + ' / ' + total + ' 組</span>' +
-      '</div>';
+      return '<div class="set-bubbles-bar"><span class="set-bubbles-label">逐組記號：</span>' + bubbles + '<span class="set-status-pill ' + (doneCount === total ? "all-done" : "") + '">' + doneCount + ' / ' + total + ' 組</span></div>';
     }
 
     function renderWorkout() {
       const rec = getCurrentRecord();
       const gp = GOAL_PROFILES[state.profile.goalType] || GOAL_PROFILES.cut;
       document.getElementById("goalWorkoutFocusBanner").innerHTML = "<div>" + gp.workoutTip + "</div>";
-
       document.getElementById("workoutDayTitle").textContent = state.selectedDate + "｜" + (rec.customTitle || "今日課表");
       document.getElementById("workoutDayNote").textContent = rec.customNote || "";
       document.getElementById("warmupModeTag").textContent = state.homeMode ? "居家無器材模式" : "標準訓練模式";
@@ -1907,13 +1847,13 @@ function doGet(e) {
               const secVal = item.sec || item.restSec || 35;
               return '<div class="item-row ' + (allDone ? "done" : "") + '">' +
                 '<div class="item-top">' +
-                  '<button class="check-circle ' + (allDone ? "checked" : "") + '" onclick="toggleAllSetsOfItem(\'' + stageKey + '\',\'' + item.id + '\',0)" title="一鍵全組完成">' + (allDone ? "✓" : "") + '</button>' +
+                  '<button class="check-circle ' + (allDone ? "checked" : "") + '" onclick="toggleAllSetsOfItem(\'' + stageKey + '\',\'' + item.id + '\',0)">' + (allDone ? "✓" : "") + '</button>' +
                   '<div style="flex:1;"><div class="item-name">' + item.name + '</div><div class="item-meta">' + (item.meta || ("計時 " + secVal + " 秒")) + '</div></div>' +
                   '<div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">' +
                     '<button class="mini-btn timer-btn" onclick="startItemCountdown(this,' + secVal + ',\'' + item.name + '\')">⏱️ ' + secVal + 's</button>' +
                     '<button class="mini-btn" onclick="document.getElementById(\'cue_' + item.id + '\').classList.toggle(\'hidden\')">要領</button>' +
-                    '<button class="mini-btn" onclick="openExerciseModal(\'' + stageKey + '\',\'' + item.id + '\')" title="編輯">✏️</button>' +
-                    '<button class="mini-btn danger" onclick="deleteExercise(\'' + stageKey + '\',\'' + item.id + '\')" title="刪除">✕</button>' +
+                    '<button class="mini-btn" onclick="openExerciseModal(\'' + stageKey + '\',\'' + item.id + '\')">✏️</button>' +
+                    '<button class="mini-btn danger" onclick="deleteExercise(\'' + stageKey + '\',\'' + item.id + '\')">✕</button>' +
                   '</div>' +
                 '</div>' +
                 renderSetBubblesHtml(stageKey, item, setArr) +
@@ -1934,7 +1874,7 @@ function doGet(e) {
             const baseText = state.baselines[item.code] || "尚無基準";
             return '<div class="item-row ' + (allDone ? "done" : "") + '">' +
               '<div class="item-top">' +
-                '<button class="check-circle ' + (allDone ? "checked" : "") + '" onclick="toggleAllSetsOfItem(\'main\',\'' + item.id + '\',' + (item.restSec || 90) + ')" title="一鍵全組完成">' + (allDone ? "✓" : "") + '</button>' +
+                '<button class="check-circle ' + (allDone ? "checked" : "") + '" onclick="toggleAllSetsOfItem(\'main\',\'' + item.id + '\',' + (item.restSec || 90) + ')">' + (allDone ? "✓" : "") + '</button>' +
                 '<div style="flex:1;">' +
                   '<div class="item-name"><span class="code-tag">' + (item.code || "EX") + '</span>' + item.name + '</div>' +
                   '<div class="item-meta">設定：' + item.sets + ' 組 × ' + item.reps + ' 下｜' + wLabel + '（休 ' + (item.restSec || 90) + 's）</div>' +
@@ -1942,8 +1882,8 @@ function doGet(e) {
                 '<div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">' +
                   (item.sec ? '<button class="mini-btn timer-btn" onclick="startItemCountdown(this,' + item.sec + ',\'' + item.code + '\')">⏱️ ' + item.sec + 's</button>' : '') +
                   '<button class="mini-btn" onclick="document.getElementById(\'cue_' + item.id + '\').classList.toggle(\'hidden\')">要領</button>' +
-                  '<button class="mini-btn" onclick="openExerciseModal(\'main\',\'' + item.id + '\')" title="編輯">✏️</button>' +
-                  '<button class="mini-btn danger" onclick="deleteExercise(\'main\',\'' + item.id + '\')" title="刪除">✕</button>' +
+                  '<button class="mini-btn" onclick="openExerciseModal(\'main\',\'' + item.id + '\')">✏️</button>' +
+                  '<button class="mini-btn danger" onclick="deleteExercise(\'main\',\'' + item.id + '\')">✕</button>' +
                 '</div>' +
               '</div>' +
               renderSetBubblesHtml("main", item, setArr) +
@@ -1977,57 +1917,43 @@ function doGet(e) {
         if (!item) return;
         const sr = chunk.match(/(\d+)\s*[\*x×]\s*(\d+)/);
         if (sr) { item.sets = parseInt(sr[1], 10); item.reps = parseInt(sr[2], 10); }
-        if (chunk.indexOf("徒手") !== -1) {
-          item.bodyweight = true;
-        } else {
+        if (chunk.indexOf("徒手") !== -1) { item.bodyweight = true; }
+        else {
           const tail = chunk.replace(m[0], "").replace(/\d+\s*[\*x×]\s*\d+/, "");
           const wm = tail.match(/(\d+(?:\.\d+)?)\s*(?:kg)?/i);
           if (wm) { item.bodyweight = false; item.weight = parseFloat(wm[1]); }
         }
         rec.setLogs[item.id] = Array(Math.max(1, item.sets)).fill(true);
-        rec.checks[item.id] = true;
-        applied++;
+        rec.checks[item.id] = true; applied++;
       });
-      saveState();
-      renderWorkout();
-      showToast(applied ? ("已套用 " + applied + " 項代號並打滿所有組數") : "未辨識到符合當日課表的代號");
+      saveState(); renderWorkout();
+      showToast(applied ? ("已套用 " + applied + " 項代號") : "未辨識到符合當日課表的代號");
     }
 
     /* ===== 組間休息浮動計時 ===== */
-    let restInterval = null;
-    let restRemain = 0;
-
+    let restInterval = null, restRemain = 0;
     function openRestTimer(seconds) {
-      requestWakeLock();
-      restRemain = seconds;
-      document.getElementById("floatingRest").classList.add("show");
-      updateRestLabel();
+      requestWakeLock(); restRemain = seconds;
+      document.getElementById("floatingRest").classList.add("show"); updateRestLabel();
       if (restInterval) clearInterval(restInterval);
       restInterval = setInterval(function() {
-        restRemain--;
-        updateRestLabel();
+        restRemain--; updateRestLabel();
         if (restRemain > 0 && restRemain <= 3) playBeep(660, 0.1);
         if (restRemain <= 0) {
-          clearInterval(restInterval);
-          restInterval = null;
-          playBeep(987, 0.25);
-          showToast("組間休息結束！準備下一組");
+          clearInterval(restInterval); restInterval = null;
+          playBeep(987, 0.25); showToast("組間休息結束！準備下一組");
           setTimeout(function() { document.getElementById("floatingRest").classList.remove("show"); }, 1000);
         }
       }, 1000);
     }
-
     function adjustRest(delta) { restRemain = Math.max(5, restRemain + delta); updateRestLabel(); }
     function closeRestTimer() { if (restInterval) clearInterval(restInterval); restInterval = null; document.getElementById("floatingRest").classList.remove("show"); }
     function updateRestLabel() {
-      document.getElementById("restCountdownText").textContent =
-        String(Math.floor(restRemain / 60)).padStart(2, "0") + ":" + String(restRemain % 60).padStart(2, "0");
+      document.getElementById("restCountdownText").textContent = String(Math.floor(restRemain / 60)).padStart(2, "0") + ":" + String(restRemain % 60).padStart(2, "0");
     }
 
-    /* ===== AI 食物圖片與目標導向分析 ===== */
-    let selectedImageBase64 = null;
-    let selectedImageMime = "image/jpeg";
-    let lastAnalyzedCandidate = null;
+    /* ===== AI 食物圖片與分析 ===== */
+    let selectedImageBase64 = null, selectedImageMime = "image/jpeg", lastAnalyzedCandidate = null;
 
     function compressImageToBase64(file, callback) {
       const reader = new FileReader();
@@ -2035,18 +1961,13 @@ function doGet(e) {
         const dataUrl = String(ev.target.result || "");
         const img = new Image();
         img.onload = function() {
-          const maxDim = 640;
-          let w = img.width;
-          let h = img.height;
+          const maxDim = 640; let w = img.width, h = img.height;
           if (w > maxDim || h > maxDim) {
             if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
             else { w = Math.round((w * maxDim) / h); h = maxDim; }
           }
-          const canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
+          const canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
           callback(canvas.toDataURL("image/jpeg", 0.72));
         };
         img.onerror = function() { callback(dataUrl); };
@@ -2059,8 +1980,7 @@ function doGet(e) {
       const file = input.files && input.files[0];
       if (!file) return;
       compressImageToBase64(file, function(compressedDataUrl) {
-        selectedImageMime = "image/jpeg";
-        selectedImageBase64 = compressedDataUrl.split(",")[1] || null;
+        selectedImageMime = "image/jpeg"; selectedImageBase64 = compressedDataUrl.split(",")[1] || null;
         document.getElementById("aiImageThumb").src = compressedDataUrl;
         document.getElementById("aiImagePreviewName").textContent = file.name;
         document.getElementById("aiImagePreviewBox").classList.remove("hidden");
@@ -2070,63 +1990,33 @@ function doGet(e) {
 
     function clearFoodImage() {
       selectedImageBase64 = null;
-      selectedImageMime = "image/jpeg";
       const fileInput = document.getElementById("aiFoodFile");
       if (fileInput) fileInput.value = "";
       document.getElementById("aiImageThumb").src = "";
-      document.getElementById("aiImagePreviewName").textContent = "";
       document.getElementById("aiImagePreviewBox").classList.add("hidden");
     }
 
-    function cleanApiKey(raw) {
-      return String(raw || "").replace(/[\s\u200B-\u200D\uFEFF]/g, "").trim();
-    }
+    function cleanApiKey(raw) { return String(raw || "").replace(/[\s\u200B-\u200D\uFEFF]/g, "").trim(); }
 
     function postJsonWithFallback(url, payloadObj) {
       const bodyStr = JSON.stringify(payloadObj);
-      return fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: bodyStr
-      }).then(function(resp) {
-        return resp.text().then(function(txt) {
-          let json = null;
-          try { json = JSON.parse(txt); } catch (e) {}
-          return { ok: resp.ok, status: resp.status, data: json, raw: txt };
-        });
-      }).catch(function() {
-        return new Promise(function(resolve, reject) {
-          try {
+      return fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: bodyStr })
+        .then(function(resp) { return resp.text().then(function(txt) { let j = null; try { j = JSON.parse(txt); } catch (e) {} return { ok: resp.ok, status: resp.status, data: j }; }); })
+        .catch(function() {
+          return new Promise(function(resolve, reject) {
             const xhr = new XMLHttpRequest();
-            xhr.open("POST", url, true);
-            xhr.setRequestHeader("Content-Type", "application/json");
-            xhr.timeout = 25000;
-            xhr.onload = function() {
-              let json = null;
-              try { json = JSON.parse(xhr.responseText); } catch (e) {}
-              resolve({ ok: xhr.status >= 200 && xhr.status < 300, status: xhr.status, data: json, raw: xhr.responseText });
-            };
-            xhr.onerror = function() {
-              reject(new Error("無法連線至 Google API，請確認網路與 API Key 是否正確"));
-            };
-            xhr.ontimeout = function() {
-              reject(new Error("連線逾時（25秒），請稍後再試"));
-            };
+            xhr.open("POST", url, true); xhr.setRequestHeader("Content-Type", "application/json"); xhr.timeout = 25000;
+            xhr.onload = function() { let j = null; try { j = JSON.parse(xhr.responseText); } catch (e) {} resolve({ ok: xhr.status >= 200 && xhr.status < 300, status: xhr.status, data: j }); };
+            xhr.onerror = function() { reject(new Error("無法連線至 Google API，請確認網路與 Key")); };
+            xhr.ontimeout = function() { reject(new Error("連線逾時，請稍後再試")); };
             xhr.send(bodyStr);
-          } catch (err) {
-            reject(new Error("網路請求被阻擋：" + (err && err.message ? err.message : "Load failed")));
-          }
+          });
         });
-      });
     }
 
     async function callGeminiModels(rawKey, parts) {
       const key = cleanApiKey(rawKey);
-      const candidates = [
-        "models/gemini-2.5-flash",
-        "models/gemini-2.5-flash-lite",
-        "models/gemini-3-flash-preview"
-      ];
+      const candidates = ["models/gemini-2.5-flash", "models/gemini-2.5-flash-lite", "models/gemini-3-flash-preview"];
       const errors = [];
       for (let i = 0; i < candidates.length; i++) {
         const modelPath = candidates[i];
@@ -2135,11 +2025,7 @@ function doGet(e) {
         const data = res.data;
         if (res.ok && data && data.candidates && data.candidates[0]) {
           const outParts = (data.candidates[0].content && data.candidates[0].content.parts) || [];
-          const text = outParts.map(function(p) { return p.text || ""; }).join("\n").trim();
-          return {
-            model: modelPath.replace("models/", ""),
-            text: text
-          };
+          return { model: modelPath.replace("models/", ""), text: outParts.map(function(p) { return p.text || ""; }).join("\n").trim() };
         }
         const msg = (data && data.error && data.error.message) ? data.error.message : ("HTTP " + res.status);
         errors.push(modelPath.replace("models/", "") + ": " + msg);
@@ -2152,696 +2038,451 @@ function doGet(e) {
       const inputEl = document.getElementById("apiKeyInput");
       const key = cleanApiKey(inputEl.value || state.apiKey);
       if (!key) { showToast("請先貼上 API Key"); return; }
-      inputEl.value = key;
-      state.apiKey = key;
-      saveState();
-      updateNoKeyGuideVisibility();
-
+      inputEl.value = key; state.apiKey = key; saveState(); updateNoKeyGuideVisibility();
       const box = document.getElementById("keyTestResult");
-      box.style.color = "var(--text-muted)";
-      box.textContent = "正在測試連線至 Google Gemini API...";
+      box.style.color = "var(--text-muted)"; box.textContent = "正在測試連線至 Google Gemini API...";
       try {
         const res = await callGeminiModels(key, [{ text: "請只回覆 OK" }]);
-        box.style.color = "var(--green)";
-        box.textContent = "✅ 連線成功！配對模型：" + res.model + "｜回應：" + res.text;
+        box.style.color = "var(--green)"; box.textContent = "✅ 連線成功！配對模型：" + res.model + "｜回應：" + res.text;
         showToast("API 連線測試成功！");
       } catch (e) {
-        box.style.color = "var(--rose)";
-        box.textContent = "❌ 連線失敗：" + (e && e.message ? e.message : "未知錯誤");
+        box.style.color = "var(--rose)"; box.textContent = "❌ 連線失敗：" + (e && e.message ? e.message : "未知錯誤");
       }
     }
 
     function addLastAnalyzedToQuickFoods(btnEl) {
       if (!lastAnalyzedCandidate) return;
-      const exists = state.quickFoods.some(function(f) {
-        return f.name === lastAnalyzedCandidate.name && f.kcal === lastAnalyzedCandidate.kcal;
-      });
-      if (exists) {
-        showToast("這道食物已經在「一鍵快選」裡囉！");
-        if (btnEl) { btnEl.textContent = "✓ 已在快選中"; btnEl.disabled = true; }
-        return;
-      }
-      state.quickFoods.unshift({
-        id: "cust_" + Date.now(),
-        name: lastAnalyzedCandidate.name,
-        kcal: lastAnalyzedCandidate.kcal,
-        pro: lastAnalyzedCandidate.pro,
-        carb: lastAnalyzedCandidate.carb,
-        fat: lastAnalyzedCandidate.fat,
-        custom: true
-      });
-      saveState();
-      renderQuickChips();
+      state.quickFoods.unshift(Object.assign({ id: "cust_" + Date.now(), custom: true }, lastAnalyzedCandidate));
+      saveState(); renderQuickChips();
       if (btnEl) { btnEl.textContent = "✅ 已加入一鍵快選"; btnEl.disabled = true; }
-      showToast("已將「" + lastAnalyzedCandidate.name + "」加入一鍵快選！");
+      showToast("已加入一鍵快選！");
     }
 
     async function analyzeFoodWithGemini() {
       const key = cleanApiKey(state.apiKey);
-      if (!key) {
-        showToast("請先依下方教學取得並貼上免費 Gemini API Key");
-        switchTab("settings");
-        return;
-      }
+      if (!key) { showToast("請先依下方教學取得並貼上免費 Gemini API Key"); switchTab("settings"); return; }
       const desc = (document.getElementById("aiFoodText").value || "").trim();
-      if (!desc && !selectedImageBase64) {
-        showToast("請輸入食物描述或選擇餐點照片");
-        return;
-      }
+      if (!desc && !selectedImageBase64) { showToast("請輸入食物描述或選擇餐點照片"); return; }
 
       const btn = document.getElementById("btnAnalyzeFood");
       const box = document.getElementById("aiFoodResultBox");
-      btn.disabled = true;
-      btn.textContent = "分析中...";
-
+      btn.disabled = true; btn.textContent = "分析中...";
       const gp = GOAL_PROFILES[state.profile.goalType] || GOAL_PROFILES.cut;
-      const prompt = '你是專業運動營養師。請分析這份餐點的營養素，僅回傳純 JSON（不要 markdown 標記），格式為：{"name":"餐點名稱","kcal":數字,"pro":蛋白質克數,"carb":碳水克數,"fat":脂肪克數,"fitForGoal":true或false,"tip":"針對使用者目標「' + gp.aiRole + '」的一句具體搭配或調整建議"} 餐點描述：' + (desc || "請根據圖片辨識食物與份量");
+      const prompt = '你是專業運動營養師。請分析這份餐點的營養素，僅回傳純 JSON（不要 markdown 標記），格式為：{"name":"餐點名稱","kcal":數字,"pro":蛋白質克數,"carb":碳水克數,"fat":脂肪克數,"fitForGoal":true或false,"tip":"針對目標「' + gp.aiRole + '」的一句搭配建議"} 餐點描述：' + (desc || "請根據圖片辨識食物與份量");
       const parts = [{ text: prompt }];
-      if (selectedImageBase64) {
-        parts.push({ inline_data: { mime_type: selectedImageMime, data: selectedImageBase64 } });
-      }
+      if (selectedImageBase64) parts.push({ inline_data: { mime_type: selectedImageMime, data: selectedImageBase64 } });
 
       try {
         const res = await callGeminiModels(key, parts);
         const cleaned = res.text.replace(/```json/gi, "").replace(/```/g, "").trim();
         const jsonMatch = cleaned.match(/\{[\s\S]*\}/);
-        if (!jsonMatch) throw new Error("AI 回傳格式無法解析：" + cleaned.slice(0, 80));
+        if (!jsonMatch) throw new Error("AI 回傳格式無法解析");
         const parsed = JSON.parse(jsonMatch[0]);
-
-        const foodObj = {
-          name: parsed.name || desc || "AI 分析餐點",
-          kcal: Number(parsed.kcal) || 0,
-          pro: Number(parsed.pro) || 0,
-          carb: Number(parsed.carb) || 0,
-          fat: Number(parsed.fat) || 0
-        };
+        const foodObj = { name: parsed.name || desc || "AI 分析餐點", kcal: Number(parsed.kcal) || 0, pro: Number(parsed.pro) || 0, carb: Number(parsed.carb) || 0, fat: Number(parsed.fat) || 0 };
         lastAnalyzedCandidate = foodObj;
-
         const rec = getCurrentRecord();
-        rec.meals.push({
-          id: "ai_" + Date.now(),
-          name: foodObj.name,
-          kcal: foodObj.kcal,
-          pro: foodObj.pro,
-          carb: foodObj.carb,
-          fat: foodObj.fat
-        });
-        state.xp += 15;
-        saveState();
-
+        rec.meals.push(Object.assign({ id: "ai_" + Date.now() }, foodObj));
+        state.xp += 15; saveState();
         checkAndAsk500WaterForFood(foodObj.name);
 
-        const isFit = parsed.fitForGoal !== undefined
-          ? !!parsed.fitForGoal
-          : (foodObj.pro >= 18 && foodObj.fat <= 32);
-
-        box.className = "banner ok";
-        box.classList.remove("hidden");
-        box.innerHTML =
-          '<div style="flex:1;">' +
-            '<strong>已自動加入：' + foodObj.name + '</strong>（' + foodObj.kcal + ' kcal｜蛋白 ' + foodObj.pro + 'g｜碳水 ' + foodObj.carb + 'g｜脂肪 ' + foodObj.fat + 'g）<br/>' +
-            '<span>💡 ' + (parsed.tip || "") + '</span>' +
-          '</div>' +
-          '<button type="button" class="btn-primary" style="padding:7px 11px;font-size:0.78rem;" onclick="addLastAnalyzedToQuickFoods(this)">' +
-            (isFit ? '⭐ 適合目標！加進一鍵快選' : '📌 加進一鍵快選') +
-          '</button>';
-
-        document.getElementById("aiFoodText").value = "";
-        clearFoodImage();
-        renderNutrition();
-        showToast("AI 分析完成並已加入今日紀錄");
+        box.className = "banner ok"; box.classList.remove("hidden");
+        box.innerHTML = '<div style="flex:1;"><strong>已自動加入：' + foodObj.name + '</strong>（' + foodObj.kcal + ' kcal｜蛋白 ' + foodObj.pro + 'g｜碳水 ' + foodObj.carb + 'g｜脂肪 ' + foodObj.fat + 'g）<br/><span>💡 ' + (parsed.tip || "") + '</span></div>' +
+          '<button type="button" class="btn-primary" style="padding:7px 11px;font-size:0.78rem;" onclick="addLastAnalyzedToQuickFoods(this)">📌 加進一鍵快選</button>';
+        document.getElementById("aiFoodText").value = ""; clearFoodImage(); renderNutrition();
       } catch (err) {
-        box.className = "banner warn";
-        box.classList.remove("hidden");
-        box.innerHTML = "<div><strong>AI 分析失敗：</strong>" + (err && err.message ? err.message : "API 連線異常") + "<br/><span>請確認 API Key 是否正確，或先使用下方「一鍵快選」與手動輸入。</span></div>";
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "✨ AI 分析";
-      }
+        box.className = "banner warn"; box.classList.remove("hidden");
+        box.innerHTML = "<div><strong>AI 分析失敗：</strong>" + (err && err.message ? err.message : "連線異常") + "</div>";
+      } finally { btn.disabled = false; btn.textContent = "✨ AI 分析"; }
     }
 
     function updateNoKeyGuideVisibility() {
       const box = document.getElementById("aiNoKeyGuideBox");
-      if (!box) return;
-      const hasKey = !!cleanApiKey(state.apiKey);
-      box.classList.toggle("hidden", hasKey);
+      if (box) box.classList.toggle("hidden", !!cleanApiKey(state.apiKey));
     }
 
     function renderQuickChips() {
       document.getElementById("quickFoodChips").innerHTML = state.quickFoods.map(function(f, idx) {
         return '<div class="food-chip-wrap ' + (f.custom ? "custom" : "") + '">' +
           '<button type="button" class="food-chip" onclick="addQuickFood(' + idx + ')">+ ' + f.name + '（' + Math.round(f.kcal) + 'kcal / ' + Math.round(f.pro) + 'g蛋）</button>' +
-          '<button type="button" class="food-chip-del" onclick="removeQuickFood(' + idx + ')" title="移除快選">✕</button>' +
+          '<button type="button" class="food-chip-del" onclick="removeQuickFood(' + idx + ')">✕</button>' +
         '</div>';
       }).join("");
     }
 
-    function removeQuickFood(idx) {
-      const removed = state.quickFoods.splice(idx, 1);
-      saveState();
-      renderQuickChips();
-      if (removed && removed[0]) showToast("已從一鍵快選移除：" + removed[0].name);
-    }
-
+    function removeQuickFood(idx) { state.quickFoods.splice(idx, 1); saveState(); renderQuickChips(); }
     function checkAndAsk500WaterForFood(foodName) {
-      const nameStr = String(foodName || "");
-      if (nameStr.indexOf("乳清") !== -1 || nameStr.indexOf("肌酸") !== -1 || /whey|creatine/i.test(nameStr)) {
-        triggerWaterAsk("剛補充「" + nameStr + "」，是否順便加 500 ml 進今日喝水量？");
-      }
+      if (/乳清|肌酸|whey|creatine/i.test(String(foodName || ""))) triggerWaterAsk("剛補充「" + foodName + "」，是否順便加 500 ml 進今日喝水量？");
     }
-
     function addQuickFood(idx) {
-      const f = state.quickFoods[idx];
-      if (!f) return;
-      const rec = getCurrentRecord();
-      rec.meals.push({ id: "qf_" + Date.now() + "_" + idx, name: f.name, kcal: f.kcal, pro: f.pro, carb: f.carb, fat: f.fat });
-      state.xp += 10;
-      saveState();
-      renderNutrition();
-      showToast("已加入 " + f.name);
-      checkAndAsk500WaterForFood(f.name);
+      const f = state.quickFoods[idx]; if (!f) return;
+      getCurrentRecord().meals.push({ id: "qf_" + Date.now(), name: f.name, kcal: f.kcal, pro: f.pro, carb: f.carb, fat: f.fat });
+      state.xp += 10; saveState(); renderNutrition(); showToast("已加入 " + f.name); checkAndAsk500WaterForFood(f.name);
     }
 
     function parseQuickPasteMeal() {
       const raw = (document.getElementById("quickPasteLine").value || "").trim();
-      if (!raw) { showToast("請先貼上餐點數值行"); return; }
       const parts = raw.split(/[|｜,，]/).map(function(s) { return s.trim(); });
       if (parts.length < 2) { showToast("格式範例：御飯糰 | 230 | 6 | 38 | 5"); return; }
-      const name = parts[0] || "快速匯入餐點";
-      const kcal = parseFloat(parts[1]) || 0;
-      const pro  = parseFloat(parts[2]) || 0;
-      const carb = parseFloat(parts[3]) || 0;
-      const fat  = parseFloat(parts[4]) || 0;
-      const rec = getCurrentRecord();
-      rec.meals.push({ id: "qp_" + Date.now(), name: name, kcal: kcal, pro: pro, carb: carb, fat: fat });
-      document.getElementById("quickPasteLine").value = "";
-      state.xp += 10;
-      saveState();
-      renderNutrition();
-      showToast("已匯入：" + name);
-      checkAndAsk500WaterForFood(name);
+      getCurrentRecord().meals.push({ id: "qp_" + Date.now(), name: parts[0], kcal: parseFloat(parts[1]) || 0, pro: parseFloat(parts[2]) || 0, carb: parseFloat(parts[3]) || 0, fat: parseFloat(parts[4]) || 0 });
+      document.getElementById("quickPasteLine").value = ""; state.xp += 10; saveState(); renderNutrition(); showToast("已匯入：" + parts[0]);
     }
 
     function addCustomMeal() {
-      const rec = getCurrentRecord();
       const name = (document.getElementById("mealName").value || "").trim() || "自訂餐點";
-      const kcal = parseFloat(document.getElementById("mealKcal").value) || 0;
-      const pro  = parseFloat(document.getElementById("mealPro").value) || 0;
-      const carb = parseFloat(document.getElementById("mealCarb").value) || 0;
-      const fat  = parseFloat(document.getElementById("mealFat").value) || 0;
-      rec.meals.push({ id: "cm_" + Date.now(), name: name, kcal: kcal, pro: pro, carb: carb, fat: fat });
+      getCurrentRecord().meals.push({
+        id: "cm_" + Date.now(), name: name,
+        kcal: parseFloat(document.getElementById("mealKcal").value) || 0,
+        pro: parseFloat(document.getElementById("mealPro").value) || 0,
+        carb: parseFloat(document.getElementById("mealCarb").value) || 0,
+        fat: parseFloat(document.getElementById("mealFat").value) || 0
+      });
       ["mealName", "mealKcal", "mealPro", "mealCarb", "mealFat"].forEach(function(id) { document.getElementById(id).value = ""; });
-      saveState();
-      renderNutrition();
-      showToast("已加入 " + name);
-      checkAndAsk500WaterForFood(name);
+      saveState(); renderNutrition(); showToast("已加入 " + name); checkAndAsk500WaterForFood(name);
     }
 
-    function deleteMeal(id) {
-      const rec = getCurrentRecord();
-      rec.meals = rec.meals.filter(function(m) { return m.id !== id; });
-      saveState();
-      renderNutrition();
-    }
-
-    function clearTodayMeals() {
-      getCurrentRecord().meals = [];
-      saveState();
-      renderNutrition();
-    }
-
+    function deleteMeal(id) { const rec = getCurrentRecord(); rec.meals = rec.meals.filter(function(m) { return m.id !== id; }); saveState(); renderNutrition(); }
+    function clearTodayMeals() { getCurrentRecord().meals = []; saveState(); renderNutrition(); }
     function addWater(ml) { getCurrentRecord().water += ml; saveState(); renderNutrition(); }
     function resetWater() { getCurrentRecord().water = 0; saveState(); renderNutrition(); }
 
-    function triggerWaterAsk(customMsg) {
-      const box = document.getElementById("waterAskBox");
-      const txt = document.getElementById("waterAskText");
-      if (!box || !txt) return;
-      txt.textContent = "💧 " + customMsg;
-      box.classList.remove("hidden");
+    function triggerWaterAsk(msg) {
+      document.getElementById("waterAskText").textContent = "💧 " + msg;
+      document.getElementById("waterAskBox").classList.remove("hidden");
     }
-
-    function confirmAdd500Water() {
-      addWater(500);
-      dismissWaterAsk();
-      showToast("已將 500 ml 加入今日喝水量！💧");
-    }
-
-    function dismissWaterAsk() {
-      const box = document.getElementById("waterAskBox");
-      if (box) box.classList.add("hidden");
-    }
-
-    function toggleCreatine(val) {
-      getCurrentRecord().creatine = val;
-      saveState();
-      if (val) {
-        triggerWaterAsk("已勾選營養補給，是否順便加 500 ml 進今日喝水量？");
-      } else {
-        dismissWaterAsk();
-      }
-    }
-
-    function toggleTodayDayType() {
-      const rec = getCurrentRecord();
-      rec.isRestDay = !rec.isRestDay;
-      saveState();
-      renderNutrition();
-      showToast(rec.isRestDay ? "今日已切換為「休息日營養目標」" : "今日已切換為「訓練／活動日營養目標」");
-    }
+    function confirmAdd500Water() { addWater(500); dismissWaterAsk(); showToast("已加入 500 ml 喝水量！💧"); }
+    function dismissWaterAsk() { document.getElementById("waterAskBox").classList.add("hidden"); }
+    function toggleCreatine(val) { getCurrentRecord().creatine = val; saveState(); if (val) triggerWaterAsk("已勾選營養補給，是否順便加 500 ml 進今日喝水量？"); else dismissWaterAsk(); }
+    function toggleTodayDayType() { const rec = getCurrentRecord(); rec.isRestDay = !rec.isRestDay; saveState(); renderNutrition(); }
 
     function makeRingSvg(pct, color) {
-      const r = 20, c = 2 * Math.PI * r;
-      const dash = (Math.max(0, Math.min(1, pct)) * c).toFixed(1);
-      return '<svg width="48" height="48" viewBox="0 0 48 48">' +
-        '<circle cx="24" cy="24" r="' + r + '" fill="none" stroke="rgba(161,161,170,0.22)" stroke-width="5"/>' +
-        '<circle cx="24" cy="24" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="5" stroke-dasharray="' + dash + ' ' + c.toFixed(1) + '" stroke-linecap="round" transform="rotate(-90 24 24)"/>' +
-      '</svg>';
+      const r = 20, c = 2 * Math.PI * r, dash = (Math.max(0, Math.min(1, pct)) * c).toFixed(1);
+      return '<svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="' + r + '" fill="none" stroke="rgba(161,161,170,0.22)" stroke-width="5"/><circle cx="24" cy="24" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="5" stroke-dasharray="' + dash + ' ' + c.toFixed(1) + '" stroke-linecap="round" transform="rotate(-90 24 24)"/></svg>';
     }
 
     function renderNutrition() {
       updateNoKeyGuideVisibility();
       const rec = getCurrentRecord();
       const targetMacro = rec.isRestDay ? state.macros.rest : state.macros.train;
-      const goalType = state.profile.goalType || "cut";
-
-      const tot = rec.meals.reduce(function(a, m) {
-        return {
-          kcal: a.kcal + (m.kcal || 0),
-          pro: a.pro + (m.pro || 0),
-          carb: a.carb + (m.carb || 0),
-          fat: a.fat + (m.fat || 0)
-        };
-      }, { kcal: 0, pro: 0, carb: 0, fat: 0 });
-
-      const remKcal = Math.round(targetMacro.kcal - tot.kcal);
-      const remPro  = Math.round(targetMacro.pro - tot.pro);
-      const remCarb = Math.round(targetMacro.carb - tot.carb);
-      const remFat  = Math.round(targetMacro.fat - tot.fat);
+      const tot = rec.meals.reduce(function(a, m) { return { kcal: a.kcal + (m.kcal || 0), pro: a.pro + (m.pro || 0), carb: a.carb + (m.carb || 0), fat: a.fat + (m.fat || 0) }; }, { kcal: 0, pro: 0, carb: 0, fat: 0 });
+      const remKcal = Math.round(targetMacro.kcal - tot.kcal), remPro = Math.round(targetMacro.pro - tot.pro), remCarb = Math.round(targetMacro.carb - tot.carb), remFat = Math.round(targetMacro.fat - tot.fat);
 
       document.getElementById("cycleTypeToggleBtn").textContent = rec.isRestDay ? "目前：休息日（點此切換）" : "目前：訓練／打球日（點此切換）";
       document.getElementById("nutritionTargetTitle").textContent = state.selectedDate + " 營養額度（目標 " + targetMacro.kcal + " kcal / " + targetMacro.pro + "g 蛋）";
 
       const cards = [
         { label: "剩餘熱量", rem: remKcal + " kcal", sub: Math.round(tot.kcal) + " / " + targetMacro.kcal, pct: tot.kcal / Math.max(1, targetMacro.kcal), color: remKcal < 0 ? "#F43F5E" : "#FACC15" },
-        { label: "剩餘蛋白", rem: Math.max(0, remPro) + " g", sub: Math.round(tot.pro) + " / " + targetMacro.pro + "g", pct: tot.pro / Math.max(1, targetMacro.pro), color: "#22C55E" },
+        { label: "剩餘蛋白質", rem: remPro + " g", sub: Math.round(tot.pro) + " / " + targetMacro.pro + "g", pct: tot.pro / Math.max(1, targetMacro.pro), color: "#22C55E" },
         { label: "剩餘碳水", rem: remCarb + " g", sub: Math.round(tot.carb) + " / " + targetMacro.carb + "g", pct: tot.carb / Math.max(1, targetMacro.carb), color: "#38BDF8" },
-        { label: "剩餘脂肪", rem: remFat + " g", sub: Math.round(tot.fat) + " / " + targetMacro.fat + "g", pct: tot.fat / Math.max(1, targetMacro.fat), color: remFat < 0 ? "#F43F5E" : "#F59E0B" }
+        { label: "剩餘脂肪", rem: remFat + " g", sub: Math.round(tot.fat) + " / " + targetMacro.fat + "g", pct: tot.fat / Math.max(1, targetMacro.fat), color: "#F59E0B" }
       ];
 
       document.getElementById("ringsGrid").innerHTML = cards.map(function(c) {
-        return '<div class="ring-card">' + makeRingSvg(c.pct, c.color) +
-          '<div><div class="ring-label">' + c.label + '</div><div class="ring-rem">' + c.rem + '</div><div class="ring-sub">' + c.sub + '</div></div>' +
-        '</div>';
+        return '<div class="ring-card">' + makeRingSvg(c.pct, c.color) + '<div><div class="ring-label">' + c.label + '</div><div class="ring-rem">' + c.rem + '</div><div class="ring-sub">' + c.sub + '</div></div></div>';
       }).join("");
 
-      const adviceBox = document.getElementById("supplyAdviceBox");
-      if (goalType === "bulk" && remKcal > 350) {
-        adviceBox.className = "banner info";
-        adviceBox.innerHTML = "<div><strong>增肌熱量提醒：</strong>今日還差 <b>" + remKcal + " kcal</b>（碳水差 " + Math.max(0, remCarb) + "g），記得吃足地瓜、白飯或乳清＋香蕉確保熱量盈餘。</div>";
-      } else if (remPro > 20 && remFat <= 12) {
-        const packs = Math.max(1, Math.ceil(remPro / 25));
-        adviceBox.className = "banner warn";
-        adviceBox.innerHTML = "<div><strong>低脂補蛋白提醒：</strong>蛋白質還差 <b>" + remPro + "g</b> 且脂肪額度有限，建議補 <b>" + packs + " 份舒肥雞胸肉或乳清蛋白</b>。</div>";
-      } else if (remPro > 20) {
-        adviceBox.className = "banner info";
-        adviceBox.innerHTML = "<div><strong>補給建議：</strong>蛋白質還差 <b>" + remPro + "g</b>，可搭配雞胸、豆漿、蛋或乳清補齊；碳水剩 <b>" + remCarb + "g</b>。</div>";
+      const advice = document.getElementById("supplyAdviceBox");
+      if (remPro > 20) {
+        advice.className = "banner info";
+        advice.innerHTML = '<div><strong>💡 營養建議：</strong>蛋白質還差 <strong>' + remPro + 'g</strong>，建議補 1 份乳清、雞胸肉或無糖豆漿。</div>';
       } else {
-        adviceBox.className = "banner ok";
-        adviceBox.innerHTML = "<div><strong>蛋白質達標：</strong>已滿足今日肌肉修復需求，剩餘 <b>" + remKcal + " kcal</b> 額度可彈性安排。</div>";
+        advice.className = "banner ok";
+        advice.innerHTML = '<div><strong>✅ 蛋白質進度良好！</strong>繼續保持穩定飲水與原型食物攝取。</div>';
       }
 
       document.getElementById("dailySuppLabel").textContent = state.profile.suppName || "每日營養補給已補充";
       document.getElementById("creatineCheck").checked = !!rec.creatine;
-      document.getElementById("waterLabel").textContent = "飲水：" + (rec.water || 0) + " / " + (state.profile.waterTarget || 2500) + " ml";
+      document.getElementById("waterLabel").textContent = "飲水：" + rec.water + " / " + (state.profile.waterTarget || 2500) + " ml";
 
+      renderQuickChips();
       document.getElementById("mealsList").innerHTML = rec.meals.length
         ? rec.meals.map(function(m) {
-            return '<div class="meal-item">' +
-              '<div><b>' + m.name + '</b><div class="item-meta">' + Math.round(m.kcal) + ' kcal｜蛋白 ' + Math.round(m.pro) + 'g｜碳水 ' + Math.round(m.carb) + 'g｜脂肪 ' + Math.round(m.fat) + 'g</div></div>' +
-              '<button class="mini-btn" onclick="deleteMeal(\'' + m.id + '\')">刪除</button>' +
-            '</div>';
+            return '<div class="meal-item"><div><strong>' + m.name + '</strong><br /><span class="item-meta">' + Math.round(m.kcal) + ' kcal｜蛋 ' + Math.round(m.pro) + 'g・碳 ' + Math.round(m.carb) + 'g・脂 ' + Math.round(m.fat) + 'g</span></div><button class="mini-btn danger" onclick="deleteMeal(\'' + m.id + '\')">刪除</button></div>';
           }).join("")
-        : '<div class="item-meta">尚無餐點紀錄，可使用上方 AI 分析、一鍵快選或手動輸入。</div>';
+        : '<div class="item-meta">尚無餐食紀錄，可使用上方 AI 分析或一鍵快選加入。</div>';
     }
 
-    /* ===== 體態進度 ===== */
+    /* ===== Progress & History ===== */
     function updateBodyMetrics() {
-      const p = state.profile;
-      const wVal = parseFloat(document.getElementById("curWeightInput").value);
-      if (!isNaN(wVal) && wVal > 0) p.bodyWeight = wVal;
-
+      const w = parseFloat(document.getElementById("curWeightInput").value);
       const rawBf = (document.getElementById("curBfInput").value || "").trim();
-      if (rawBf === "") {
-        p.bodyFat = null;
-      } else {
-        const bfVal = parseFloat(rawBf);
-        if (!isNaN(bfVal) && bfVal > 0) {
-          p.bodyFat = bfVal;
-          if (p.startBf === null || p.startBf === undefined) p.startBf = bfVal;
-        }
-      }
-      saveState();
-      renderProgress();
-      showToast("已更新最新身體數據");
-    }
-
-    function getLevelTitle(xp) {
-      const lv = Math.floor(xp / 150) + 1;
-      const titles = ["新手啟程", "規律訓練者", "自律進階者", "鋼鐵意志", "全能運動家", "巔峰大師"];
-      const t = titles[Math.min(titles.length - 1, lv - 1)];
-      return "Lv." + lv + " " + t + " · " + xp + " XP";
+      if (!isNaN(w) && w > 0) state.profile.bodyWeight = w;
+      state.profile.bodyFat = rawBf !== "" ? parseFloat(rawBf) : null;
+      saveState(); renderProgress(); renderAll(); showToast("已更新最新身體數據！");
     }
 
     function renderProgress() {
       const p = state.profile;
-      document.getElementById("xpHeaderBadge").textContent = getLevelTitle(state.xp);
+      const lv = Math.floor(state.xp / 100) + 1;
+      document.getElementById("xpHeaderBadge").textContent = "Lv." + lv + " 進階執行者 · " + state.xp + " XP";
       document.getElementById("curWeightInput").value = p.bodyWeight;
       document.getElementById("curBfInput").value = (p.bodyFat !== null && p.bodyFat !== undefined) ? p.bodyFat : "";
 
-      const hasBf = (p.startBf !== null && p.startBf !== undefined && p.bodyFat !== null && p.bodyFat !== undefined && p.targetBf !== null && p.targetBf !== undefined && p.startBf !== p.targetBf);
-      const hasWeightDiff = (p.startWeight && p.targetWeight && p.startWeight !== p.targetWeight);
-
-      let pct = 0;
+      const hasBf = (p.startBf !== null && p.bodyFat !== null && p.targetBf !== null && p.startBf !== p.targetBf);
       if (hasBf) {
-        document.getElementById("goalProgressTitle").textContent = "🎯 體脂 " + p.startBf + "% → " + p.targetBf + "% 目標進度";
-        pct = Math.max(0, Math.min(100, Math.round(((p.startBf - p.bodyFat) / (p.startBf - p.targetBf)) * 100)));
-        document.getElementById("bfProgText").textContent =
-          "目前體重 " + p.bodyWeight + " kg｜體脂 " + p.bodyFat + "%（距離 " + p.targetBf + "% 目標已完成 " + pct + "%）";
-      } else if (hasWeightDiff) {
-        document.getElementById("goalProgressTitle").textContent = "🎯 體重 " + p.startWeight + "kg → " + p.targetWeight + "kg 目標進度";
-        pct = Math.max(0, Math.min(100, Math.round(((p.bodyWeight - p.startWeight) / (p.targetWeight - p.startWeight)) * 100)));
-        const bfNote = (p.bodyFat !== null && p.bodyFat !== undefined) ? ("｜目前體脂 " + p.bodyFat + "%") : "（未填體脂，以體重追蹤）";
-        document.getElementById("bfProgText").textContent =
-          "目前體重 " + p.bodyWeight + " kg" + bfNote + "（距離目標已完成 " + pct + "%）";
+        const pct = Math.max(0, Math.min(100, Math.round(((p.startBf - p.bodyFat) / (p.startBf - p.targetBf)) * 100)));
+        document.getElementById("goalProgressTitle").textContent = "🎯 體脂率目標進度（" + p.startBf + "% → " + p.targetBf + "%）";
+        document.getElementById("bfProgFill").style.width = pct + "%";
+        document.getElementById("bfProgText").textContent = "目前體脂：" + p.bodyFat + "%（達成率 " + pct + "%）｜目前體重：" + p.bodyWeight + " kg";
       } else {
-        document.getElementById("goalProgressTitle").textContent = "🎯 規律訓練累積進度";
-        const activeDays = Object.keys(state.recordsByDate).length;
-        pct = Math.min(100, activeDays * 10);
-        document.getElementById("bfProgText").textContent =
-          "目前體重 " + p.bodyWeight + " kg｜已累積記錄 " + activeDays + " 天訓練與飲食（每 10 天達成一個階段里程碑）";
+        const diffTotal = Math.abs((p.startWeight || p.bodyWeight) - (p.targetWeight || p.bodyWeight));
+        const pctW = diffTotal > 0.1
+          ? Math.max(0, Math.min(100, Math.round((Math.abs((p.startWeight || p.bodyWeight) - p.bodyWeight) / diffTotal) * 100)))
+          : 100;
+        document.getElementById("goalProgressTitle").textContent = "🎯 體重目標進度（" + (p.startWeight || p.bodyWeight) + " kg → " + (p.targetWeight || p.bodyWeight) + " kg）";
+        document.getElementById("bfProgFill").style.width = pctW + "%";
+        document.getElementById("bfProgText").textContent = "目前體重：" + p.bodyWeight + " kg（目標 " + (p.targetWeight || p.bodyWeight) + " kg）" + (p.bodyFat !== null ? ("｜體脂：" + p.bodyFat + "%") : "");
       }
-      document.getElementById("bfProgFill").style.width = pct + "%";
 
       const dates = Object.keys(state.recordsByDate).sort().reverse();
       document.getElementById("historyDatesList").innerHTML = dates.map(function(dt) {
         const r = state.recordsByDate[dt];
         let doneSets = 0, totalSets = 0;
-        ["warmup", "main", "cooldown"].forEach(function(stKey) {
-          (r.plan[stKey] || []).forEach(function(it) {
-            const arr = getSetArray(r, it);
-            totalSets += arr.length;
-            doneSets += arr.filter(Boolean).length;
-          });
+        (r.plan.main || []).forEach(function(item) {
+          const arr = Array.isArray(r.setLogs && r.setLogs[item.id]) ? r.setLogs[item.id] : [];
+          totalSets += Math.max(1, item.sets || 1); doneSets += arr.filter(Boolean).length;
         });
-        const kcalSum = Math.round((r.meals || []).reduce(function(s, m) { return s + (m.kcal || 0); }, 0));
-        const actObj = ACTIVITY_CATALOG[r.activityKey];
-        const shortTag = actObj ? actObj.name.split("｜")[0] : (WEEK_LABELS[r.dayKey] || "");
+        const totKcal = Math.round((r.meals || []).reduce(function(s, m) { return s + (m.kcal || 0); }, 0));
         return '<div class="meal-item" style="cursor:pointer;" onclick="onDateChange(\'' + dt + '\');switchTab(\'workout\');">' +
-          '<div><b>' + dt + '</b>（' + shortTag + '）<div class="item-meta">完成 ' + doneSets + '/' + totalSets + ' 組｜攝取 ' + kcalSum + ' kcal｜飲水 ' + (r.water || 0) + ' ml</div></div>' +
-          '<span class="mini-btn">開啟</span>' +
-        '</div>';
+          '<div><strong>' + dt + '｜' + (r.customTitle || "訓練日誌") + '</strong><br />' +
+          '<span class="item-meta">主課表：' + doneSets + '/' + totalSets + ' 組｜熱量：' + totKcal + ' kcal｜飲水：' + (r.water || 0) + ' ml</span></div>' +
+          '<span class="mini-btn">' + (dt === state.selectedDate ? "檢視中" : "查看") + '</span></div>';
       }).join("");
     }
 
-    /* ===== 個人檔案、週排程與營養設定儲存 ===== */
+    /* ===== Settings & Personalization ===== */
     function renderSettingsFields() {
       const p = state.profile;
+      document.getElementById("apiKeyInput").value = state.apiKey || "";
+      document.getElementById("gasUrlInput").value = state.gasUrl || "";
+
       document.getElementById("setUserName").value = p.userName || "";
       document.getElementById("setGoalType").value = p.goalType || "cut";
-      document.getElementById("setStartWeight").value = p.startWeight;
-      document.getElementById("setTargetWeight").value = p.targetWeight;
+      document.getElementById("setGender").value = p.gender || "male";
+      document.getElementById("setAge").value = p.age || 25;
+      document.getElementById("setHeight").value = p.height || 175;
+      document.getElementById("setStartWeight").value = p.startWeight || p.bodyWeight;
+      document.getElementById("setTargetWeight").value = p.targetWeight || p.bodyWeight;
       document.getElementById("setStartBf").value = (p.startBf !== null && p.startBf !== undefined) ? p.startBf : "";
       document.getElementById("setTargetBf").value = (p.targetBf !== null && p.targetBf !== undefined) ? p.targetBf : "";
+      document.getElementById("setActivityLevel").value = String(p.activityLevel || 1.50);
       document.getElementById("setWaterTarget").value = p.waterTarget || 2500;
       document.getElementById("setSuppName").value = p.suppName || "";
 
+      const calc = computeScientificMacros(p);
+      document.getElementById("settingsBmrTdeeHint").textContent = "目前身體數據估算：基礎代謝 BMR " + calc.bmr + " kcal｜日常總消耗 TDEE " + calc.tdee + " kcal（點右上角可一鍵依此數據重算）";
+
       document.getElementById("settingsWeekScheduleList").innerHTML = WEEK_ORDER.map(function(dKey) {
-        return '<div class="schedule-row">' +
-          '<div class="schedule-day-pill">' + WEEK_LABELS[dKey] + '</div>' +
-          '<select id="set_sched_' + dKey + '" style="width:100%;">' +
-            buildActivitySelectOptionsHtml((state.weekSchedule && state.weekSchedule[dKey]) || "rest") +
-          '</select>' +
-        '</div>';
+        return '<div class="schedule-row"><div class="schedule-day-pill">' + WEEK_LABELS[dKey] + '</div>' +
+          '<select id="set_sched_' + dKey + '" style="width:100%;">' + buildActivitySelectOptionsHtml(state.weekSchedule[dKey] || "rest") + '</select></div>';
       }).join("");
 
       document.getElementById("setTrainKcal").value = state.macros.train.kcal;
       document.getElementById("setTrainPro").value = state.macros.train.pro;
       document.getElementById("setTrainCarb").value = state.macros.train.carb;
       document.getElementById("setTrainFat").value = state.macros.train.fat;
-
       document.getElementById("setRestKcal").value = state.macros.rest.kcal;
       document.getElementById("setRestPro").value = state.macros.rest.pro;
       document.getElementById("setRestCarb").value = state.macros.rest.carb;
       document.getElementById("setRestFat").value = state.macros.rest.fat;
-
-      document.getElementById("apiKeyInput").value = state.apiKey || "";
-      document.getElementById("gasUrlInput").value = state.gasUrl || "";
     }
 
     function savePersonalProfile() {
       const p = state.profile;
       p.userName = (document.getElementById("setUserName").value || "").trim() || "FitFlow";
       p.goalType = document.getElementById("setGoalType").value || "cut";
-      p.startWeight = parseFloat(document.getElementById("setStartWeight").value) || p.startWeight;
-      p.targetWeight = parseFloat(document.getElementById("setTargetWeight").value) || p.targetWeight;
-
-      const rawSBf = (document.getElementById("setStartBf").value || "").trim();
-      const rawTBf = (document.getElementById("setTargetBf").value || "").trim();
-      p.startBf = rawSBf !== "" ? parseFloat(rawSBf) : null;
-      p.targetBf = rawTBf !== "" ? parseFloat(rawTBf) : null;
-      if (p.startBf !== null && (p.bodyFat === null || p.bodyFat === undefined)) {
-        p.bodyFat = p.startBf;
-      }
-
-      p.waterTarget = Math.max(500, parseInt(document.getElementById("setWaterTarget").value, 10) || 2500);
+      p.gender = document.getElementById("setGender").value || "male";
+      p.age = parseInt(document.getElementById("setAge").value, 10) || 25;
+      p.height = parseFloat(document.getElementById("setHeight").value) || 175;
+      p.startWeight = parseFloat(document.getElementById("setStartWeight").value) || p.bodyWeight;
+      p.bodyWeight = p.startWeight;
+      p.targetWeight = parseFloat(document.getElementById("setTargetWeight").value) || p.bodyWeight;
+      p.activityLevel = parseFloat(document.getElementById("setActivityLevel").value) || 1.50;
+      const sBf = (document.getElementById("setStartBf").value || "").trim();
+      const tBf = (document.getElementById("setTargetBf").value || "").trim();
+      p.startBf = sBf !== "" ? parseFloat(sBf) : null;
+      p.bodyFat = p.startBf;
+      p.targetBf = tBf !== "" ? parseFloat(tBf) : null;
+      p.waterTarget = parseInt(document.getElementById("setWaterTarget").value, 10) || 2500;
       p.suppName = (document.getElementById("setSuppName").value || "").trim() || "每日營養補給已補充";
-
-      saveState();
-      renderAll();
-      showToast("已儲存個人檔案與目標參數！");
+      saveState(); renderSettingsFields(); renderAll();
+      showToast("已儲存個人身體數據設定！");
     }
 
     function saveWeekScheduleSettings() {
-      const nextSched = {};
       WEEK_ORDER.forEach(function(dKey) {
         const el = document.getElementById("set_sched_" + dKey);
-        nextSched[dKey] = el ? el.value : "rest";
+        if (el) state.weekSchedule[dKey] = el.value;
       });
-      state.weekSchedule = nextSched;
-
       const rec = getCurrentRecord();
-      const todayAct = nextSched[rec.dayKey];
-      if (todayAct && todayAct !== rec.activityKey) {
-        changeTodayActivityType(todayAct);
-      } else {
-        saveState();
-        renderAll();
-      }
-      showToast("已儲存每週重訓／打球／休息排程！");
+      const newActKey = state.weekSchedule[rec.dayKey] || "lift_full";
+      changeTodayActivityType(newActKey);
+      saveState();
+      showToast("已儲存每週排程並更新今日課表！");
     }
 
     function autoCalcMacrosFromProfile() {
-      const calc = computeMacrosByWeightAndGoal(state.profile.bodyWeight, state.profile.goalType);
-      state.macros = calc;
-      saveState();
-      renderSettingsFields();
-      renderNutrition();
-      showToast("已依體重 (" + state.profile.bodyWeight + "kg) 與目標自動試算營養素！");
+      const calc = computeScientificMacros({
+        weight: parseFloat(document.getElementById("setStartWeight").value) || state.profile.bodyWeight,
+        height: parseFloat(document.getElementById("setHeight").value) || state.profile.height,
+        age: parseInt(document.getElementById("setAge").value, 10) || state.profile.age,
+        gender: document.getElementById("setGender").value || state.profile.gender,
+        activityLevel: parseFloat(document.getElementById("setActivityLevel").value) || state.profile.activityLevel,
+        goalType: document.getElementById("setGoalType").value || state.profile.goalType
+      });
+      document.getElementById("settingsBmrTdeeHint").textContent = "已依身體數據精算：基礎代謝 BMR " + calc.bmr + " kcal｜日常總消耗 TDEE " + calc.tdee + " kcal（請點下方「儲存營養目標」生效）";
+      document.getElementById("setTrainKcal").value = calc.train.kcal;
+      document.getElementById("setTrainPro").value = calc.train.pro;
+      document.getElementById("setTrainCarb").value = calc.train.carb;
+      document.getElementById("setTrainFat").value = calc.train.fat;
+      document.getElementById("setRestKcal").value = calc.rest.kcal;
+      document.getElementById("setRestPro").value = calc.rest.pro;
+      document.getElementById("setRestCarb").value = calc.rest.carb;
+      document.getElementById("setRestFat").value = calc.rest.fat;
+      showToast("已精算最新熱量與營養素，請按「儲存營養目標」");
     }
 
     function saveMacroTargets() {
       state.macros.train = {
-        kcal: parseInt(document.getElementById("setTrainKcal").value, 10) || 2200,
-        pro:  parseInt(document.getElementById("setTrainPro").value, 10) || 140,
+        kcal: parseInt(document.getElementById("setTrainKcal").value, 10) || 2100,
+        pro: parseInt(document.getElementById("setTrainPro").value, 10) || 140,
         carb: parseInt(document.getElementById("setTrainCarb").value, 10) || 220,
-        fat:  parseInt(document.getElementById("setTrainFat").value, 10) || 60
+        fat: parseInt(document.getElementById("setTrainFat").value, 10) || 55
       };
       state.macros.rest = {
-        kcal: parseInt(document.getElementById("setRestKcal").value, 10) || 1850,
-        pro:  parseInt(document.getElementById("setRestPro").value, 10) || 140,
-        carb: parseInt(document.getElementById("setRestCarb").value, 10) || 150,
-        fat:  parseInt(document.getElementById("setRestFat").value, 10) || 60
+        kcal: parseInt(document.getElementById("setRestKcal").value, 10) || 1750,
+        pro: parseInt(document.getElementById("setRestPro").value, 10) || 140,
+        carb: parseInt(document.getElementById("setRestCarb").value, 10) || 140,
+        fat: parseInt(document.getElementById("setRestFat").value, 10) || 55
       };
-      saveState();
-      renderNutrition();
-      showToast("已儲存訓練日與休息日營養目標！");
+      saveState(); renderNutrition();
+      showToast("已儲存專屬熱量與三大營養素目標！");
     }
 
-    /* ===== API Key / Google 試算表 / 存檔備份 ===== */
     function saveApiKey() {
-      const key = cleanApiKey(document.getElementById("apiKeyInput").value);
-      document.getElementById("apiKeyInput").value = key;
-      state.apiKey = key;
-      saveState();
-      updateNoKeyGuideVisibility();
-      showToast("已儲存 Gemini API Key！現在可回到飲食 AI 拍照辨識");
+      const cleaned = cleanApiKey(document.getElementById("apiKeyInput").value);
+      document.getElementById("apiKeyInput").value = cleaned;
+      state.apiKey = cleaned; saveState(); updateNoKeyGuideVisibility();
+      showToast("已儲存 Gemini API Key！");
     }
 
-    function saveGasUrl() {
-      state.gasUrl = (document.getElementById("gasUrlInput").value || "").trim();
-      saveState();
-      showToast("已儲存 Google 試算表同步網址");
-    }
-
+    function saveGasUrl() { state.gasUrl = (document.getElementById("gasUrlInput").value || "").trim(); saveState(); showToast("已儲存雲端同步網址"); }
     function toggleGasCode() { document.getElementById("gasCodeBox").classList.toggle("hidden"); }
 
     async function syncToGoogleSheet() {
-      if (!state.gasUrl) { showToast("請先填入 Google Apps Script 網址"); return; }
+      if (!state.gasUrl) { showToast("請先輸入並儲存 Google Apps Script 網址"); return; }
       const badge = document.getElementById("syncStatusBadge");
       badge.textContent = "同步上傳中...";
       try {
-        await fetch(state.gasUrl, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ date: state.selectedDate, payload: state })
-        });
-        badge.textContent = "已送出雲端同步 ✓";
-        badge.classList.add("ok");
-        showToast("已同步至 Google 試算表");
-      } catch (e) {
-        badge.textContent = "同步失敗";
-        showToast("同步失敗，請檢查網址權限");
-      }
+        await fetch(state.gasUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ date: state.selectedDate, payload: state }) });
+        badge.textContent = "雲端已同步 ✓"; badge.classList.add("ok"); showToast("已上傳至 Google 試算表！");
+      } catch (e) { badge.textContent = "同步失敗"; showToast("雲端連線失敗"); }
     }
 
     async function pullFromGoogleSheet() {
-      if (!state.gasUrl) { showToast("請先填入 Google Apps Script 網址"); return; }
-      const badge = document.getElementById("syncStatusBadge");
-      badge.textContent = "從雲端拉取中...";
+      if (!state.gasUrl) { showToast("請先設定 Google Apps Script 網址"); return; }
       try {
-        const resp = await fetch(state.gasUrl);
-        const data = await resp.json();
-        if (data && data.ok && data.payload) {
-          const keepKey = state.apiKey;
-          const keepUrl = state.gasUrl;
-          state = Object.assign(createDefaultState(), data.payload);
-          if (!state.apiKey) state.apiKey = keepKey;
-          if (!state.gasUrl) state.gasUrl = keepUrl;
-          Object.keys(state.recordsByDate || {}).forEach(function(dt) { ensureDateRecord(state, dt); });
-          saveState();
-          renderAll();
-          badge.textContent = "已載入雲端最新 ✓";
-          badge.classList.add("ok");
-          showToast("已從 Google 試算表還原最新紀錄");
-        } else {
-          badge.textContent = "雲端尚無資料";
-        }
-      } catch (e) {
-        badge.textContent = "讀取失敗";
-        showToast("讀取失敗，請確認 Apps Script 已部署為所有人可存取");
-      }
+        const resp = await fetch(state.gasUrl); const json = await resp.json();
+        if (json && json.ok && json.payload) {
+          state = Object.assign(createDefaultState(), json.payload);
+          ensureDateRecord(state, state.selectedDate); saveState(); renderAll();
+          showToast("已從雲端拉回最新進度！");
+        } else { showToast("雲端尚無資料"); }
+      } catch (e) { showToast("拉取失敗，請確認權限設為「所有人」"); }
     }
 
     function exportBackupCode() {
       const code = JSON.stringify(state);
       document.getElementById("backupCodeBox").value = code;
-      copyTextSafe(code, "已匯出並複製完整存檔碼");
+      copyTextSafe(code, "已匯出並複製完整存檔碼！");
     }
 
     function importBackupCode() {
+      const raw = (document.getElementById("backupCodeBox").value || "").trim();
+      if (!raw) { showToast("請先貼上存檔碼"); return; }
       try {
-        const raw = (document.getElementById("backupCodeBox").value || "").trim();
         const parsed = JSON.parse(raw);
         state = Object.assign(createDefaultState(), parsed);
-        Object.keys(state.recordsByDate || {}).forEach(function(dt) { ensureDateRecord(state, dt); });
-        saveState();
-        renderAll();
-        showToast("已成功還原存檔！");
-      } catch (e) {
-        showToast("存檔碼格式不正確");
-      }
+        ensureDateRecord(state, state.selectedDate); saveState(); renderAll();
+        showToast("存檔還原成功！");
+      } catch (e) { showToast("存檔碼格式錯誤"); }
     }
 
     function resetAllDataConfirm() {
-      if (!confirm("確定要清空所有本機紀錄並重新開始嗎？（建議先匯出存檔碼備份）")) return;
+      if (!confirm("確定要清空所有個人設定與訓練紀錄，重新開始設定嗎？")) return;
       localStorage.removeItem(STORAGE_KEY);
-      state = createDefaultState();
-      renderAll();
-      openOnboarding();
+      state = createDefaultState(); saveState(); renderAll(); openOnboarding();
     }
 
+    /* ===== Bottom Bar Actions ===== */
     function saveAndSyncAll() {
       const rec = getCurrentRecord();
-      rec.plan.main.forEach(function(item) {
-        if (item.code) {
-          state.baselines[item.code] = item.sets + "×" + item.reps + " @ " + (item.bodyweight ? "徒手" : (item.weight + "kg"));
-        }
+      (rec.plan.main || []).forEach(function(item) {
+        const wLabel = item.bodyweight ? "徒手" : (item.weight + "kg");
+        state.baselines[item.code] = item.sets + "×" + item.reps + " (" + wLabel + ")";
       });
-      state.xp += 20;
-      saveState();
-      renderWorkout();
+      saveState(); renderWorkout();
       if (state.gasUrl) syncToGoogleSheet();
-      else showToast("已儲存當日紀錄並更新動作基準！");
+      else showToast("已儲存並更新動作基準！");
     }
 
     function copyFullSummary() {
       const rec = getCurrentRecord();
       const targetMacro = rec.isRestDay ? state.macros.rest : state.macros.train;
-      const tot = rec.meals.reduce(function(a, m) {
-        return {
-          kcal: a.kcal + (m.kcal || 0),
-          pro: a.pro + (m.pro || 0),
-          carb: a.carb + (m.carb || 0),
-          fat: a.fat + (m.fat || 0)
-        };
-      }, { kcal: 0, pro: 0, carb: 0, fat: 0 });
-
-      const mainLines = rec.plan.main.map(function(m) {
-        const setArr = getSetArray(rec, m);
-        const doneCount = setArr.filter(Boolean).length;
-        const statusMark = doneCount === setArr.length ? "[✓]" : ("[" + doneCount + "/" + setArr.length + "]");
-        return statusMark + " " + (m.code || "") + " " + m.name + "：" + doneCount + "/" + setArr.length + " 組 × " + m.reps + " 下 @ " + (m.bodyweight ? "徒手" : (m.weight + "kg"));
-      });
-
-      const bfStr = (state.profile.bodyFat !== null && state.profile.bodyFat !== undefined) ? (" / 體脂 " + state.profile.bodyFat + "%") : "";
+      const tot = rec.meals.reduce(function(a, m) { return { kcal: a.kcal + (m.kcal || 0), pro: a.pro + (m.pro || 0), carb: a.carb + (m.carb || 0), fat: a.fat + (m.fat || 0) }; }, { kcal: 0, pro: 0, carb: 0, fat: 0 });
       const lines = [
-        "【" + state.selectedDate + "｜" + (rec.customTitle || "今日訓練") + "】",
-        "使用者：" + state.profile.userName + "｜體重 " + state.profile.bodyWeight + "kg" + bfStr,
-        "",
-        "■ 主課表逐組紀錄"
-      ].concat(mainLines).concat([
-        "",
-        "■ 今日營養與補給",
-        "熱量：" + Math.round(tot.kcal) + " / " + targetMacro.kcal + " kcal｜蛋白：" + Math.round(tot.pro) + " / " + targetMacro.pro + "g｜碳水：" + Math.round(tot.carb) + " / " + targetMacro.carb + "g｜脂肪：" + Math.round(tot.fat) + " / " + targetMacro.fat + "g",
-        "飲水：" + (rec.water || 0) + " / " + (state.profile.waterTarget || 2500) + " ml｜補給品：" + (rec.creatine ? "已補" : "未補")
-      ]);
-
-      copyTextSafe(lines.join("\n"), "已複製今日結算！");
+        "【" + (state.profile.userName || "FitFlow") + " 訓練與營養結算｜" + state.selectedDate + "】",
+        "課表：" + (rec.customTitle || "今日訓練"),
+        "體重：" + state.profile.bodyWeight + " kg" + (state.profile.bodyFat !== null ? ("｜體脂：" + state.profile.bodyFat + "%") : ""),
+        "------------------",
+        "🏋️ 主課表執行："
+      ];
+      (rec.plan.main || []).forEach(function(item) {
+        const arr = getSetArray(rec, item);
+        const doneSets = arr.filter(Boolean).length;
+        const wLabel = item.bodyweight ? "徒手" : (item.weight + "kg");
+        lines.push((doneSets === arr.length ? "✅" : "⬜") + " [" + doneSets + "/" + arr.length + "組] " + (item.code || "") + " " + item.name + "：" + item.sets + "×" + item.reps + " (" + wLabel + ")");
+      });
+      lines.push("------------------");
+      lines.push("🥗 飲食攝取：" + Math.round(tot.kcal) + " / " + targetMacro.kcal + " kcal");
+      lines.push("蛋白質：" + Math.round(tot.pro) + "g（目標 " + targetMacro.pro + "g）｜碳水：" + Math.round(tot.carb) + "g｜脂肪：" + Math.round(tot.fat) + "g");
+      lines.push("💧 飲水：" + rec.water + " / " + (state.profile.waterTarget || 2500) + " ml");
+      copyTextSafe(lines.join("\n"), "已複製今日完整結算！");
     }
 
+    /* ===== Master Render & Boot ===== */
     function renderAll() {
+      const rec = getCurrentRecord();
+      const gp = GOAL_PROFILES[state.profile.goalType] || GOAL_PROFILES.cut;
       document.body.classList.toggle("light-mode", !!state.lightMode);
+      document.getElementById("headerUserName").textContent = state.profile.userName || "FitFlow";
+      document.getElementById("headerSubTitle").textContent = gp.badge + "｜目前 " + state.profile.bodyWeight + "kg → 目標 " + state.profile.targetWeight + "kg";
+      document.getElementById("datePicker").value = state.selectedDate;
+
+      const actSel = document.getElementById("dayActivityQuickSelect");
+      actSel.innerHTML = buildActivitySelectOptionsHtml(rec.activityKey || "lift_full");
+
       document.getElementById("btnBodyweightMode").classList.toggle("active-accent", !!state.homeMode);
       document.getElementById("btnSleepPoor").classList.toggle("active-warn", !!state.poorSleep);
       document.getElementById("poorSleepWorkoutBanner").classList.toggle("hidden", !state.poorSleep);
       document.getElementById("poorSleepDietBanner").classList.toggle("hidden", !state.poorSleep);
 
-      const p = state.profile;
-      const gp = GOAL_PROFILES[p.goalType] || GOAL_PROFILES.cut;
-      const bfSub = (p.bodyFat !== null && p.bodyFat !== undefined) ? ("・體脂 " + p.bodyFat + "%") : "";
-      document.getElementById("headerUserName").textContent = p.userName || "FitFlow";
-      document.getElementById("headerSubTitle").textContent =
-        gp.badge + "｜體重 " + p.bodyWeight + "kg" + bfSub;
-
-      const rec = getCurrentRecord();
-      document.getElementById("datePicker").value = state.selectedDate;
-      document.getElementById("dayActivityQuickSelect").innerHTML = buildActivitySelectOptionsHtml(rec.activityKey);
+      ["workout", "nutrition", "progress", "settings"].forEach(function(t) {
+        document.getElementById("tab-" + t).classList.toggle("active", t === state.activeTab);
+        document.getElementById("view-" + t).classList.toggle("hidden", t !== state.activeTab);
+      });
 
       renderWorkout();
-      renderQuickChips();
       renderNutrition();
       renderProgress();
       renderSettingsFields();
-      switchTab(state.activeTab || "workout");
+    }
 
+    (function boot() {
+      renderAll();
       if (!state.onboarded) {
         openOnboarding();
       }
-    }
-
-    renderAll();
+    })();
   </script>
 </body>
 </html>
