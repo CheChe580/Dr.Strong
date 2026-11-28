@@ -149,6 +149,16 @@
       font-size: 0.74rem; color: var(--text-muted); font-weight: 700; margin-bottom: 3px;
     }
 
+    .schedule-row {
+      display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 8px; align-items: center;
+      margin-bottom: 7px;
+    }
+    .schedule-day-pill {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 0; text-align: center;
+      font-size: 0.78rem; font-weight: 800; color: var(--accent);
+    }
+
     .banner {
       border-radius: var(--radius-sm); padding: 11px 13px; margin-bottom: 12px;
       font-size: 0.83rem; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
@@ -368,29 +378,17 @@
       font-size: 0.82rem;
     }
 
-    /* 初次設定精靈與彈窗 */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.82);
       display: flex; align-items: center; justify-content: center;
-      padding: 16px; z-index: 80;
+      padding: 14px; z-index: 80;
     }
     .modal-box {
       background: var(--surface); border: 1px solid var(--border);
       border-top: 3px solid var(--accent);
-      border-radius: var(--radius); width: 100%; max-width: 520px;
-      max-height: 90vh; overflow-y: auto; padding: 18px;
+      border-radius: var(--radius); width: 100%; max-width: 540px;
+      max-height: 92vh; overflow-y: auto; padding: 18px;
       box-shadow: var(--shadow);
-    }
-
-    .preset-grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0;
-    }
-    .preset-card {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px; text-align: left; cursor: pointer; color: var(--text);
-    }
-    .preset-card:hover, .preset-card.selected {
-      border-color: var(--accent); background: var(--accent-soft);
     }
 
     .hidden { display: none !important; }
@@ -406,8 +404,8 @@
   <!-- 初次使用快速客製化精靈 -->
   <div id="onboardingModal" class="modal-backdrop hidden">
     <div class="modal-box">
-      <h2 class="card-title" style="font-size:1.15rem;margin-bottom:4px;">👋 歡迎使用 FitFlow 客製化訓練與飲食日誌</h2>
-      <div class="item-meta" style="margin-bottom:12px;">花 30 秒設定你的基本資料，系統將自動為你計算熱量、營養素與專屬課表模板（之後隨時可在「個人設定」修改）。</div>
+      <h2 class="card-title" style="font-size:1.12rem;margin-bottom:4px;">👋 打造你的專屬訓練與飲食日誌</h2>
+      <div class="item-meta" style="margin-bottom:12px;">系統會依照你的「目標」與「每週排程」自動調整每日營養素與訓練建議（體脂率不知道可留白）。</div>
 
       <div class="form-grid-2">
         <div>
@@ -415,53 +413,43 @@
           <input id="obName" type="text" placeholder="例如：Alex / 訓練者" value="訓練者" />
         </div>
         <div>
-          <div class="field-label">主要訓練目標</div>
+          <div class="field-label">核心訓練目標（會改變建議內容）</div>
           <select id="obGoal" style="width:100%;" onchange="onObGoalChange()">
-            <option value="cut">🔥 減脂塑形（降體脂保肌肉）</option>
-            <option value="bulk">💪 增肌增重（提升圍度與力量）</option>
-            <option value="athletic">⚡ 運動表現（爆發力 / 專項體能）</option>
+            <option value="cut">🔥 減脂塑形（熱量赤字・高蛋白保肌）</option>
+            <option value="bulk">💪 增肌增重（熱量盈餘・漸進超負荷）</option>
+            <option value="athletic">⚡ 運動表現（球類專項・彈跳爆發力）</option>
             <option value="recomp">⚖️ 體態重組 / 維持健康</option>
           </select>
         </div>
       </div>
 
-      <div class="form-grid-3">
+      <div class="form-grid-2">
         <div>
           <div class="field-label">目前體重 (kg)</div>
-          <input id="obWeight" type="number" step="0.1" value="68.0" />
+          <input id="obWeight" type="number" step="0.1" value="68.0" onchange="onObGoalChange()" />
         </div>
         <div>
-          <div class="field-label">目前體脂 (%)</div>
-          <input id="obBf" type="number" step="0.1" value="18.0" />
+          <div class="field-label">目標體重 (kg)</div>
+          <input id="obTargetWeight" type="number" step="0.1" value="64.0" />
         </div>
         <div>
-          <div class="field-label">目標體脂 (%)</div>
-          <input id="obTargetBf" type="number" step="0.1" value="13.0" />
+          <div class="field-label">目前體脂 %（選填，不知道可留白）</div>
+          <input id="obBf" type="number" step="0.1" placeholder="選填，例如 18.0" />
+        </div>
+        <div>
+          <div class="field-label">目標體脂 %（選填，不知道可留白）</div>
+          <input id="obTargetBf" type="number" step="0.1" placeholder="選填，例如 13.0" />
         </div>
       </div>
 
-      <div class="field-label" style="margin-top:6px;">選擇你的週課表起步模板（所有動作皆可自由增刪修改）：</div>
-      <div class="preset-grid">
-        <button type="button" class="preset-card selected" data-preset="ppl" onclick="selectObPreset(this)">
-          <strong>🏋️ 推拉腿 3-4 練</strong>
-          <div class="item-meta">適合增肌、減脂與規律健身房訓練</div>
-        </button>
-        <button type="button" class="preset-card" data-preset="ul" onclick="selectObPreset(this)">
-          <strong>⚖️ 上下肢分化 4 練</strong>
-          <div class="item-meta">上肢推拉＋下肢肌力，恢復與頻率均衡</div>
-        </button>
-        <button type="button" class="preset-card" data-preset="athletic" onclick="selectObPreset(this)">
-          <strong>⚡ 肌力＋專項運動</strong>
-          <div class="item-meta">結合重訓、爆發力與球類/跑步專項</div>
-        </button>
-        <button type="button" class="preset-card" data-preset="home" onclick="selectObPreset(this)">
-          <strong>🏠 居家徒手 / 啞鈴</strong>
-          <div class="item-meta">免去健身房，在家也能完整訓練</div>
-        </button>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;margin-bottom:6px;">
+        <div class="field-label" style="margin:0;">📅 自由決定每週哪天重訓、打球或休息：</div>
+        <button type="button" class="mini-btn" onclick="applyQuickWeekPresetToOb()">🪄 套用推薦排程</button>
       </div>
+      <div id="obWeekScheduleList"></div>
 
       <div style="display:flex;gap:8px;margin-top:14px;">
-        <button type="button" class="btn-primary" style="flex:1;" onclick="finishOnboarding()">🚀 產生我的專屬日誌</button>
+        <button type="button" class="btn-primary" style="flex:1;" onclick="finishOnboarding()">🚀 完成設定並進入日誌</button>
       </div>
     </div>
   </div>
@@ -536,7 +524,7 @@
       <div class="topbar-row">
         <div>
           <h1 class="app-title"><span id="headerUserName">FitFlow</span> <span>全能訓練日誌</span></h1>
-          <div id="headerSubTitle" class="app-sub">客製化課表・逐組追蹤・AI 營養分析</div>
+          <div id="headerSubTitle" class="app-sub">目標導向課表・逐組追蹤・AI 營養分析</div>
         </div>
         <div class="top-actions">
           <button id="btnBodyweightMode" class="pill-btn" onclick="toggleHomeMode()">🏠 居家無器材</button>
@@ -550,7 +538,7 @@
           <button class="mini-btn" onclick="shiftDate(-1)">◀ 前一天</button>
           <input id="datePicker" type="date" onchange="onDateChange(this.value)" />
           <button class="mini-btn" onclick="shiftDate(1)">後一天 ▶</button>
-          <select id="dayTemplateSelect" onchange="changeDayTemplate(this.value)" style="padding:6px 8px;font-weight:700;"></select>
+          <select id="dayActivityQuickSelect" onchange="changeTodayActivityType(this.value)" style="padding:6px 8px;font-weight:700;"></select>
         </div>
         <span id="syncStatusBadge" class="sync-badge">本機已就緒</span>
       </div>
@@ -563,15 +551,15 @@
       </button>
       <button id="tab-nutrition" class="tab-btn" onclick="switchTab('nutrition')">
         <span>🥗 飲食 AI</span>
-        <span class="tab-sub">AI分析・快選・圓環</span>
+        <span class="tab-sub">目標營養・圓環</span>
       </button>
       <button id="tab-progress" class="tab-btn" onclick="switchTab('progress')">
         <span>📈 體態進度</span>
-        <span class="tab-sub">目標達成・歷史</span>
+        <span class="tab-sub">目標追蹤・歷史</span>
       </button>
       <button id="tab-settings" class="tab-btn" onclick="switchTab('settings')">
         <span>⚙️ 個人設定</span>
-        <span class="tab-sub">目標・課表・雲端</span>
+        <span class="tab-sub">排程・目標・雲端</span>
       </button>
     </nav>
 
@@ -584,6 +572,8 @@
         </div>
         <button class="btn-primary" onclick="applyDeloadToday()">一鍵套用今日降載</button>
       </div>
+
+      <div id="goalWorkoutFocusBanner" class="banner info"></div>
 
       <div class="card">
         <div class="card-header">
@@ -620,7 +610,7 @@
         <div class="stage-head">
           <span class="card-title">🏋️ 階段二：重訓／專項主課表</span>
           <div style="display:flex;gap:6px;align-items:center;">
-            <button class="mini-btn" onclick="saveCurrentDayAsTemplate()">💾 設為此星期預設</button>
+            <button class="mini-btn" onclick="saveCurrentPlanAsActivityDefault()">💾 設為此類型預設</button>
             <button class="mini-btn" onclick="openExerciseModal('main')">➕ 新增動作</button>
           </div>
         </div>
@@ -680,7 +670,7 @@
       <div class="card">
         <div class="card-header">
           <h2 id="nutritionTargetTitle" class="card-title">今日營養剩餘額度</h2>
-          <button id="cycleTypeToggleBtn" class="mini-btn" onclick="toggleTodayDayType()">切換：訓練日 / 休息日</button>
+          <button id="cycleTypeToggleBtn" class="mini-btn" onclick="toggleTodayDayType()">切換：活動日 / 休息日</button>
         </div>
         <div id="ringsGrid" class="rings-grid"></div>
         <div id="supplyAdviceBox" class="banner ok" style="margin-top:11px;margin-bottom:10px;"></div>
@@ -753,7 +743,7 @@
     <section id="view-progress" class="hidden">
       <div class="card">
         <div class="card-header">
-          <h2 id="goalProgressTitle" class="card-title">🎯 體態與目標進度追蹤</h2>
+          <h2 id="goalProgressTitle" class="card-title">🎯 目標進度追蹤</h2>
           <span id="xpHeaderBadge" class="stage-badge">Lv.1 新手啟程 · 0 XP</span>
         </div>
         <div class="metrics-grid">
@@ -762,11 +752,11 @@
             <input id="curWeightInput" type="number" step="0.1" />
           </div>
           <div>
-            <div class="field-label">目前體脂率 (%)</div>
-            <input id="curBfInput" type="number" step="0.1" />
+            <div class="field-label">目前體脂率 %（選填，可留白）</div>
+            <input id="curBfInput" type="number" step="0.1" placeholder="選填" />
           </div>
         </div>
-        <button class="btn-primary" style="width:100%;margin-bottom:10px;" onclick="updateBodyMetrics()">更新最新體重與體脂率</button>
+        <button class="btn-primary" style="width:100%;margin-bottom:10px;" onclick="updateBodyMetrics()">更新最新身體數據</button>
         <div class="prog-track"><div id="bfProgFill" class="prog-fill" style="width:0%;"></div></div>
         <div id="bfProgText" class="item-meta" style="margin-top:6px;"></div>
       </div>
@@ -784,7 +774,7 @@
     <section id="view-settings" class="hidden">
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">👤 個人檔案與目標參數自訂</h2>
+          <h2 class="card-title">👤 個人檔案與訓練目標自訂</h2>
           <button class="mini-btn" onclick="openOnboarding()">🪄 重新開啟設定精靈</button>
         </div>
 
@@ -796,10 +786,10 @@
           <div>
             <div class="field-label">訓練目標方向</div>
             <select id="setGoalType" style="width:100%;">
-              <option value="cut">🔥 減脂塑形</option>
-              <option value="bulk">💪 增肌增重</option>
-              <option value="athletic">⚡ 運動表現</option>
-              <option value="recomp">⚖️ 體態重組 / 維持</option>
+              <option value="cut">🔥 減脂塑形（熱量赤字・高蛋白）</option>
+              <option value="bulk">💪 增肌增重（熱量盈餘・漸進超負荷）</option>
+              <option value="athletic">⚡ 運動表現（球類專項・彈跳爆發力）</option>
+              <option value="recomp">⚖️ 體態重組 / 維持健康</option>
             </select>
           </div>
           <div>
@@ -811,12 +801,12 @@
             <input id="setTargetWeight" type="number" step="0.1" />
           </div>
           <div>
-            <div class="field-label">起始體脂 (%)</div>
-            <input id="setStartBf" type="number" step="0.1" />
+            <div class="field-label">起始體脂 %（選填，可留白）</div>
+            <input id="setStartBf" type="number" step="0.1" placeholder="選填" />
           </div>
           <div>
-            <div class="field-label">目標體脂 (%)</div>
-            <input id="setTargetBf" type="number" step="0.1" />
+            <div class="field-label">目標體脂 %（選填，可留白）</div>
+            <input id="setTargetBf" type="number" step="0.1" placeholder="選填" />
           </div>
           <div>
             <div class="field-label">每日飲水目標 (ml)</div>
@@ -832,11 +822,20 @@
 
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">🥗 每日營養目標自訂（訓練日 vs 休息日）</h2>
+          <h2 class="card-title">📅 每週排程設定（哪天重訓／打球／休息自己決定）</h2>
+        </div>
+        <div class="item-meta" style="margin-bottom:10px;">設定每一天的預設活動類型，系統會自動帶入對應課表與飲食熱量標準（單日仍可在頂部隨時臨時切換）。</div>
+        <div id="settingsWeekScheduleList"></div>
+        <button class="btn-primary" style="width:100%;margin-top:8px;" onclick="saveWeekScheduleSettings()">💾 儲存每週排程</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🥗 每日營養目標自訂（訓練／打球日 vs 休息日）</h2>
           <button class="mini-btn" onclick="autoCalcMacrosFromProfile()">🧮 依體重與目標自動試算</button>
         </div>
 
-        <div class="field-label" style="color:var(--accent);margin-top:4px;">🏋️ 訓練日 / 運動日目標</div>
+        <div class="field-label" style="color:var(--accent);margin-top:4px;">🏋️ 訓練日 / 打球有氧日目標</div>
         <div class="form-grid-2">
           <div>
             <div class="field-label">熱量 (kcal)</div>
@@ -960,7 +959,189 @@ function doGet(e) {
   </div>
 
   <script>
-    const STORAGE_KEY = "fitflow_custom_journal_v1";
+    const STORAGE_KEY = "fitflow_custom_journal_v2";
+
+    const WEEK_ORDER = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+    const WEEK_LABELS = {
+      mon: "週一", tue: "週二", wed: "週三", thu: "週四", fri: "週五", sat: "週六", sun: "週日"
+    };
+
+    /* ===== 可自由指派到任何一天的活動類型庫 ===== */
+    const ACTIVITY_CATALOG = {
+      lift_push: {
+        name: "🏋️ 重訓｜推力（胸・肩・三頭）",
+        isRestDay: false,
+        note: "專注上肢推力肌群，循序漸進增加重量或次數。",
+        warmup: [
+          { id: "w_sh", name: "肩關節繞環與胸椎伸展", meta: "每側 10 下（2 組）", sets: 2, sec: 40, cue: "打開胸椎與肩袖活動度，避免推舉時肩膀前側代償。" },
+          { id: "w_sc", name: "肩胛伏地挺身＋彈力帶外旋", meta: "12 下（2 組）", sets: 2, sec: 40, cue: "啟動前鋸肌與肩袖穩定肌群。" }
+        ],
+        main: [
+          { id: "p1", code: "P1", name: "槓鈴 / 啞鈴平板臥推", sets: 4, reps: 8, weight: 40, bodyweight: false, restSec: 120, cue: "肩胛後收下沉，穩定控制離心下放。" },
+          { id: "p2", code: "P2", name: "上斜啞鈴臥推（30度）", sets: 3, reps: 10, weight: 16, bodyweight: false, restSec: 90, cue: "手肘微內收約 45 度，強化上胸飽滿度。" },
+          { id: "p3", code: "P3", name: "啞鈴側平舉", sets: 4, reps: 15, weight: 6, bodyweight: false, restSec: 60, cue: "手肘微彎引導上抬至肩膀高度。" },
+          { id: "p4", code: "P4", name: "滑輪三頭肌下壓 / 過頂伸展", sets: 3, reps: 12, weight: 15, bodyweight: false, restSec: 60, cue: "大臂固定兩側，頂峰完全伸直手肘。" }
+        ],
+        cooldown: [
+          { id: "c_ch", name: "扶牆單臂胸肌伸展", meta: "每側 35 秒（2 組）", sets: 2, sec: 35, cue: "微轉身拉開胸大肌，預防圓肩。" },
+          { id: "c_tr", name: "過頂三頭肌伸展", meta: "每側 30 秒（2 組）", sets: 2, sec: 30, cue: "輕壓手肘後方舒緩三頭肌張力。" }
+        ]
+      },
+      lift_pull: {
+        name: "🏋️ 重訓｜拉力（背・後肩・二頭）",
+        isRestDay: false,
+        note: "強化背部寬度與厚度，平衡前後側肌力。",
+        warmup: [
+          { id: "w_th", name: "四足跪姿穿針引線（胸椎旋轉）", meta: "每側 8 次（2 組）", sets: 2, sec: 40, cue: "活動上背胸椎，讓下拉與划船行程更完整。" },
+          { id: "w_ba", name: "彈力帶面拉 / 肩胛後縮啟動", meta: "12 下（2 組）", sets: 2, sec: 40, cue: "感受中下斜方肌與菱形肌收縮。" }
+        ],
+        main: [
+          { id: "l1", code: "L1", name: "高位下拉 / 引體向上", sets: 4, reps: 10, weight: 35, bodyweight: false, restSec: 90, cue: "先沉肩再帶動手肘向下拉至鎖骨。" },
+          { id: "l2", code: "L2", name: "坐姿滑輪划船 / 胸托划船", sets: 4, reps: 10, weight: 35, bodyweight: false, restSec: 90, cue: "拉向肚臍方向，頂峰夾背停 1 秒。" },
+          { id: "l3", code: "L3", name: "臉拉（Face Pull）", sets: 3, reps: 15, weight: 12, bodyweight: false, restSec: 60, cue: "拉向眉心並外旋手腕，強化三角肌後束。" },
+          { id: "l4", code: "L4", name: "啞鈴 / 滑輪二頭彎舉", sets: 3, reps: 12, weight: 10, bodyweight: false, restSec: 60, cue: "弱側手先做，慢放 2 秒不甩腰。" }
+        ],
+        cooldown: [
+          { id: "c_la", name: "跪姿背闊肌伸展", meta: "35 秒（2 組）", sets: 2, sec: 35, cue: "雙手前伸臀部坐向腳跟，拉開背闊肌。" },
+          { id: "c_bi", name: "扶牆二頭肌伸展", meta: "每側 30 秒（2 組）", sets: 2, sec: 30, cue: "手掌貼牆身體微反向轉動。" }
+        ]
+      },
+      lift_legs: {
+        name: "🏋️ 重訓｜下肢肌力與核心",
+        isRestDay: false,
+        note: "強化股四頭、臀部、腿後鏈與核心抗伸展穩定。",
+        warmup: [
+          { id: "w_ak", name: "腳踝活動度前推 ＋ 世界最偉大伸展", meta: "每側 8 下（2 組）", sets: 2, sec: 45, cue: "解鎖腳踝背屈與髖關節活動度，讓深蹲更深更穩。" },
+          { id: "w_gl", name: "單腳臀橋喚醒", meta: "每側 10 下（2 組）", sets: 2, sec: 40, cue: "頂點夾緊臀部停 1 秒，啟動臀肌發力。" }
+        ],
+        main: [
+          { id: "g1", code: "G1", name: "槓鈴深蹲 / 腿推機", sets: 4, reps: 8, weight: 60, bodyweight: false, restSec: 120, cue: "核心吸氣繃緊，膝蓋對齊腳尖方向。" },
+          { id: "g2", code: "G2", name: "羅馬尼亞硬舉（RDL）", sets: 3, reps: 10, weight: 50, bodyweight: false, restSec: 90, cue: "髖關節往後推，感受腿後側拉緊張力。" },
+          { id: "g3", code: "G3", name: "保加利亞分腿蹲（慢下 3 秒）", sets: 3, reps: 10, weight: 12, bodyweight: false, restSec: 90, cue: "弱側腳先做，強化單腳煞車與平衡控制。" },
+          { id: "g4", code: "G4", name: "懸吊抬腿 / 健腹輪核心", sets: 3, reps: 12, weight: 0, bodyweight: true, restSec: 60, cue: "骨盆微後傾捲起腹部，下背不代償。" }
+        ],
+        cooldown: [
+          { id: "c_hp", name: "大弓箭步髖屈肌伸展", meta: "每側 35 秒（2 組）", sets: 2, sec: 35, cue: "夾緊後側臀部重心微前推。" },
+          { id: "c_cf", name: "靠牆小腿雙角度伸展", meta: "每側 30 秒（2 組）", sets: 2, sec: 30, cue: "舒緩小腿與阿基里斯腱緊繃。" }
+        ]
+      },
+      lift_upper: {
+        name: "🏋️ 重訓｜上半身綜合訓練",
+        isRestDay: false,
+        note: "胸、背、肩、手臂均衡刺激，適合一週 3-4 練安排。",
+        warmup: [
+          { id: "w_u1", name: "肩關節繞環 ＋ 胸椎伸展", meta: "每側 10 下（2 組）", sets: 2, sec: 40, cue: "充分活動上肢關節。" }
+        ],
+        main: [
+          { id: "u1", code: "U1", name: "啞鈴 / 槓鈴臥推", sets: 4, reps: 8, weight: 30, bodyweight: false, restSec: 120, cue: "穩定控制下放與推起節奏。" },
+          { id: "u2", code: "U2", name: "坐姿划船 / 單臂啞鈴划船", sets: 4, reps: 10, weight: 25, bodyweight: false, restSec: 90, cue: "沉肩夾背，感受背肌發力。" },
+          { id: "u3", code: "U3", name: "啞鈴肩推 ＋ 側平舉", sets: 3, reps: 10, weight: 10, bodyweight: false, restSec: 75, cue: "核心收緊，肩部完整發力。" },
+          { id: "u4", code: "U4", name: "二頭彎舉 ＋ 三頭下壓超級組", sets: 3, reps: 12, weight: 10, bodyweight: false, restSec: 60, cue: "兩動作連續完成後再休息。" }
+        ],
+        cooldown: [
+          { id: "c_u1", name: "胸背與手臂綜合伸展", meta: "每側 35 秒（2 組）", sets: 2, sec: 35, cue: "深呼吸放鬆上半身肌群。" }
+        ]
+      },
+      lift_full: {
+        name: "🏋️ 重訓｜全身高效循環",
+        isRestDay: false,
+        note: "一次涵蓋推、拉、蹲與核心，適合忙碌日或一週 2-3 練。",
+        warmup: [
+          { id: "w_f1", name: "世界最偉大伸展 ＋ 徒手深蹲", meta: "10 下（2 組）", sets: 2, sec: 45, cue: "快速提升全身體溫與關節活動度。" }
+        ],
+        main: [
+          { id: "f1", code: "F1", name: "槓鈴 / 啞鈴高腳杯深蹲", sets: 4, reps: 10, weight: 24, bodyweight: false, restSec: 90, cue: "挺胸收腹，蹲至大腿平行地面。" },
+          { id: "f2", code: "F2", name: "啞鈴臥推 / 伏地挺身", sets: 4, reps: 10, weight: 20, bodyweight: false, restSec: 90, cue: "胸肌主導推起。" },
+          { id: "f3", code: "F3", name: "高位下拉 / 啞鈴划船", sets: 4, reps: 10, weight: 30, bodyweight: false, restSec: 90, cue: "背部發力帶動手肘。" },
+          { id: "f4", code: "F4", name: "平板支撐 / 死蟲式核心", sets: 3, reps: 12, weight: 0, bodyweight: true, sec: 45, restSec: 60, cue: "維持核心緊繃不塌腰。" }
+        ],
+        cooldown: [
+          { id: "c_f1", name: "全身前後側靜態伸展", meta: "每側 35 秒（2 組）", sets: 2, sec: 35, cue: "放鬆全身主要肌群。" }
+        ]
+      },
+      sport_ball: {
+        name: "🏐 打球日｜球類實戰 / 專項運動",
+        isRestDay: false,
+        note: "賽前做好腳踝、髖關節與肩膀動態啟動；運動中留意補充水分與電解質。",
+        warmup: [
+          { id: "w_b1", name: "腳踝彈性小跳 ＋ 動態弓箭步轉體", meta: "每側 10 下（2 組）", sets: 2, sec: 40, cue: "喚醒跟腱彈性與下肢煞車減震神經。" },
+          { id: "w_b2", name: "肩袖繞環 ＋ 揮臂動態暖身", meta: "12 下（2 組）", sets: 2, sec: 40, cue: "保護肩膀與手肘，避免冷機急拉。" }
+        ],
+        main: [
+          { id: "b_m1", code: "SP1", name: "專項技術熱身與敏捷步伐", sets: 2, reps: 10, weight: 0, bodyweight: true, sec: 30, restSec: 60, cue: "重心放低，雙腳平衡急停與起跳。" },
+          { id: "b_m2", code: "SP2", name: "球類實戰 / 專項訓練主時段", sets: 1, reps: 1, weight: 0, bodyweight: true, sec: 3600, restSec: 90, cue: "專注動作流暢度，結束後記得收操。" }
+        ],
+        cooldown: [
+          { id: "c_b1", name: "小腿 ＋ 股四頭 ＋ 臀肌賽後伸展", meta: "每側 40 秒（2 組）", sets: 2, sec: 40, cue: "加速下肢排酸，保護膝蓋與阿基里斯腱。" },
+          { id: "c_b2", name: "胸肩與前臂緩和伸展", meta: "每側 30 秒（2 組）", sets: 2, sec: 30, cue: "放鬆慣用手肩臂張力。" }
+        ]
+      },
+      cardio: {
+        name: "🏃 有氧日｜心肺耐力 / 燃脂訓練",
+        isRestDay: false,
+        note: "可選擇慢跑、飛輪、游泳、快走或間歇訓練，提升心肺功能與熱量消耗。",
+        warmup: [
+          { id: "w_cd1", name: "關節活動度暖身（腳踝・膝蓋・髖）", meta: "40 秒（2 組）", sets: 2, sec: 40, cue: "循序漸進拉高心率。" }
+        ],
+        main: [
+          { id: "cd1", code: "CD1", name: "中低強度穩態有氧（跑步 / 單車 / 快走）", sets: 1, reps: 1, weight: 0, bodyweight: true, sec: 1800, restSec: 60, cue: "維持微喘但仍可完整說話的節奏 30-45 分鐘。" }
+        ],
+        cooldown: [
+          { id: "c_cd1", name: "下肢肌群靜態伸展", meta: "每側 40 秒（2 組）", sets: 2, sec: 40, cue: "讓心率平穩下降。" }
+        ]
+      },
+      rest: {
+        name: "🛋️ 休息日｜完全恢復 / 活動度保養",
+        isRestDay: true,
+        note: "肌肉在休息時才會修復與成長！今日碳水適度降低、蛋白質維持達標，睡飽就是最好的訓練。",
+        warmup: [],
+        main: [
+          { id: "rs1", code: "REST", name: "輕度散步或全身伸展放鬆（選做）", sets: 1, reps: 1, weight: 0, bodyweight: true, sec: 900, restSec: 60, cue: "完全放鬆身心，不追求運動疲勞。" }
+        ],
+        cooldown: [
+          { id: "c_rs1", name: "胸椎開書式 ＋ 髖關節舒緩伸展", meta: "每側 35 秒（2 組）", sets: 2, sec: 35, cue: "改善久坐緊繃，提升睡眠品質。" }
+        ]
+      }
+    };
+
+    const GOAL_PROFILES = {
+      cut: {
+        badge: "🔥 減脂塑形模式",
+        workoutTip: "<strong>減脂期課表策略：</strong>維持重訓強度保住肌肉量，組間休息控制在 60–90 秒維持代謝率；飲食保持熱量赤字與高蛋白。",
+        aiRole: "減脂塑形（熱量赤字、高蛋白保肌、控制精緻糖與油脂）",
+        kcalTrainMult: 0.90,
+        kcalRestMult: 0.76,
+        proPerKg: 2.1,
+        fatPerKg: 0.85
+      },
+      bulk: {
+        badge: "💪 增肌增重模式",
+        workoutTip: "<strong>增肌期課表策略：</strong>聚焦複合動作漸進超負荷（每週嘗試多 1 下或微幅加重），訓練前後補充足夠碳水推動訓練表現。",
+        aiRole: "增肌增重（熱量盈餘、充足碳水與蛋白質促進肌肉合成）",
+        kcalTrainMult: 1.14,
+        kcalRestMult: 1.04,
+        proPerKg: 1.9,
+        fatPerKg: 0.95
+      },
+      athletic: {
+        badge: "⚡ 運動表現模式",
+        workoutTip: "<strong>運動表現策略：</strong>打球前 24 小時避免力竭練腿；重訓注重向心爆發加速與單腳落地穩定度。",
+        aiRole: "提升運動表現與球類實戰體能（充足肝醣儲備與抗發炎修復）",
+        kcalTrainMult: 1.05,
+        kcalRestMult: 0.90,
+        proPerKg: 2.0,
+        fatPerKg: 0.90
+      },
+      recomp: {
+        badge: "⚖️ 體態重組 / 健康維持",
+        workoutTip: "<strong>體態重組策略：</strong>穩定累積每週訓練總容量，訓練日多吃碳水支持表現、休息日低碳水控制體脂。",
+        aiRole: "體態重組與健康維持（均衡營養素與原型食物為主）",
+        kcalTrainMult: 1.00,
+        kcalRestMult: 0.88,
+        proPerKg: 1.9,
+        fatPerKg: 0.90
+      }
+    };
 
     const DEFAULT_QUICK_FOODS = [
       { id: "def_1", name: "超商舒肥雞胸肉", kcal: 145, pro: 26, carb: 1, fat: 3, custom: false },
@@ -1015,302 +1196,53 @@ function doGet(e) {
       document.body.removeChild(ta);
     }
 
-    /* ===== 多種通用課表模板產生器 ===== */
-    function generatePresetWeekTemplates(presetType) {
-      const stdWarm = [
-        { id: "w_mob1", name: "關節動態活動度熱身", meta: "每側 10 下（2 組）", sets: 2, sec: 40, cue: "活動肩關節、胸椎與髖關節，提升體溫與關節滑液。" },
-        { id: "w_mob2", name: "核心與目標肌群喚醒", meta: "10-12 下（2 組）", sets: 2, sec: 40, cue: "輕重量或徒手啟動神經募集，避免代償。" }
-      ];
-      const stdCool = [
-        { id: "c_str1", name: "主訓練肌群靜態伸展", meta: "每側 35 秒（2 組）", sets: 2, sec: 35, cue: "深呼吸放鬆緊繃肌群，伸展至微緊繃不刺痛即可。" },
-        { id: "c_str2", name: "深呼吸副交感神經緩和", meta: "40 秒（2 組）", sets: 2, sec: 40, cue: "鼻吸 4 秒、嘴吐 6 秒，幫助心率下降與恢復。" }
-      ];
+    function buildActivitySelectOptionsHtml(selectedKey) {
+      return Object.keys(ACTIVITY_CATALOG).map(function(k) {
+        const item = ACTIVITY_CATALOG[k];
+        return '<option value="' + k + '" ' + (k === selectedKey ? "selected" : "") + '>' + item.name + '</option>';
+      }).join("");
+    }
 
-      if (presetType === "ul") {
+    function getDefaultScheduleForGoal(goal) {
+      if (goal === "athletic") {
         return {
-          mon: {
-            label: "週一", title: "週一｜上肢力量訓練（Upper A）", note: "專注水平推拉與垂直推拉複合動作，漸進超負荷。", isRestDay: false,
-            warmup: JSON.parse(JSON.stringify(stdWarm)),
-            main: [
-              { id: "u1", code: "U1", name: "槓鈴 / 啞鈴平板臥推", sets: 4, reps: 8, weight: 40, bodyweight: false, restSec: 120, cue: "肩胛後收下沉，穩定下放至胸線再推起。" },
-              { id: "u2", code: "U2", name: "坐姿滑輪划船 / 槓鈴划船", sets: 4, reps: 10, weight: 35, bodyweight: false, restSec: 90, cue: "手肘貼近身體向後拉，夾緊背肌。" },
-              { id: "u3", code: "U3", name: "啞鈴肩推", sets: 3, reps: 10, weight: 12, bodyweight: false, restSec: 90, cue: "核心收緊不拱腰，垂直向上推舉。" },
-              { id: "u4", code: "U4", name: "高位下拉 / 引體向上", sets: 3, reps: 10, weight: 35, bodyweight: false, restSec: 90, cue: "沉肩啟動，將橫桿拉至鎖骨位置。" }
-            ],
-            cooldown: JSON.parse(JSON.stringify(stdCool))
-          },
-          tue: {
-            label: "週二", title: "週二｜下肢與核心訓練（Lower A）", note: "強化股四頭、腿後側與臀部肌力。", isRestDay: false,
-            warmup: JSON.parse(JSON.stringify(stdWarm)),
-            main: [
-              { id: "l1", code: "L1", name: "槓鈴深蹲 / 腿推機", sets: 4, reps: 8, weight: 60, bodyweight: false, restSec: 120, cue: "膝蓋與腳尖同方向，核心繃緊發力站起。" },
-              { id: "l2", code: "L2", name: "羅馬尼亞硬舉（RDL）", sets: 3, reps: 10, weight: 50, bodyweight: false, restSec: 90, cue: "髖關節往後推，感受大腿後側拉伸張力。" },
-              { id: "l3", code: "L3", name: "保加利亞分腿蹲", sets: 3, reps: 10, weight: 10, bodyweight: false, restSec: 90, cue: "前腳重心踩穩，垂直下蹲控制離心速度。" },
-              { id: "l4", code: "L4", name: "平板支撐 / 捲腹", sets: 3, reps: 15, weight: 0, bodyweight: true, sec: 45, restSec: 60, cue: "骨盆微後傾，保持腹部持續張力。" }
-            ],
-            cooldown: JSON.parse(JSON.stringify(stdCool))
-          },
-          wed: {
-            label: "週三", title: "週三｜主動恢復 / 有氧日", note: "快走、慢跑或伸展放鬆，促進血液循環。", isRestDay: true,
-            warmup: JSON.parse(JSON.stringify(stdWarm)),
-            main: [
-              { id: "r1", code: "R1", name: "低強度有氧（快走 / 單車 / 慢跑）", sets: 1, reps: 1, weight: 0, bodyweight: true, sec: 1800, restSec: 60, cue: "維持可輕鬆對話的心率區間 20-30 分鐘。" }
-            ],
-            cooldown: JSON.parse(JSON.stringify(stdCool))
-          },
-          thu: {
-            label: "週四", title: "週四｜上肢肌肥大訓練（Upper B）", note: "多角度刺激胸背肩與二三頭肌。", isRestDay: false,
-            warmup: JSON.parse(JSON.stringify(stdWarm)),
-            main: [
-              { id: "u5", code: "U5", name: "上斜啞鈴臥推", sets: 4, reps: 10, weight: 16, bodyweight: false, restSec: 90, cue: "椅子調至 30 度，專注上胸收縮。" },
-              { id: "u6", code: "U6", name: "單臂啞鈴划船", sets: 4, reps: 10, weight: 18, bodyweight: false, restSec: 75, cue: "拉向髖部方向，避免軀幹過度旋轉。" },
-              { id: "u7", code: "U7", name: "啞鈴側平舉", sets: 4, reps: 15, weight: 6, bodyweight: false, restSec: 60, cue: "手肘微彎帶動上抬至肩膀高度。" },
-              { id: "u8", code: "U8", name: "二頭彎舉 ＋ 三頭下壓", sets: 3, reps: 12, weight: 12, bodyweight: false, restSec: 60, cue: "大臂固定不晃動，控制頂峰收縮。" }
-            ],
-            cooldown: JSON.parse(JSON.stringify(stdCool))
-          },
-          fri: {
-            label: "週五", title: "週五｜下肢與臀腿塑形（Lower B）", note: "補強單邊穩定度與腿後鏈肌群。", isRestDay: false,
-            warmup: JSON.parse(JSON.stringify(stdWarm)),
-            main: [
-              { id: "l5", code: "L5", name: "相撲硬舉 / 傳統硬舉", sets: 4, reps: 6, weight: 70, bodyweight: false, restSec: 150, cue: "背部打直，雙腳蹬地帶動槓鈴貼身拉起。" },
-              { id: "l6", code: "L6", name: "坐姿腿屈伸", sets: 3, reps: 12, weight: 30, bodyweight: false, restSec: 75, cue: "頂點停頓 1 秒，充分擠壓股四頭肌。" },
-              { id: "l7", code: "L7", name: "俯臥腿彎舉", sets: 3, reps: 12, weight: 25, bodyweight: false, restSec: 75, cue: "髖部貼緊墊子，慢速下放。" },
-              { id: "l8", code: "L8", name: "懸吊抬腿 / 死蟲式核心", sets: 3, reps: 12, weight: 0, bodyweight: true, restSec: 60, cue: "下背貼地不懸空，穩住核心。" }
-            ],
-            cooldown: JSON.parse(JSON.stringify(stdCool))
-          },
-          sat: {
-            label: "週六", title: "週六｜完全休息日", note: "充分睡眠與營養補充，讓肌肉超補償生長。", isRestDay: true,
-            warmup: [],
-            main: [
-              { id: "rest_sat", code: "REST", name: "全身伸展與散步放鬆", sets: 1, reps: 1, weight: 0, bodyweight: true, sec: 900, restSec: 60, cue: "放鬆身心，為下週訓練蓄力。" }
-            ],
-            cooldown: JSON.parse(JSON.stringify(stdCool))
-          },
-          sun: {
-            label: "週日", title: "週日｜完全休息 / 活動度日", note: "檢視本週訓練與飲食紀錄，規劃下週目標。", isRestDay: true,
-            warmup: [],
-            main: [
-              { id: "rest_sun", code: "MOB", name: "胸椎與髖關節活動度保養", sets: 2, reps: 10, weight: 0, bodyweight: true, sec: 60, restSec: 45, cue: "輕柔活動全身關節。" }
-            ],
-            cooldown: JSON.parse(JSON.stringify(stdCool))
-          }
+          mon: "sport_ball", tue: "lift_legs", wed: "lift_upper",
+          thu: "sport_ball", fri: "lift_full", sat: "rest", sun: "sport_ball"
         };
       }
-
-      if (presetType === "athletic") {
+      if (goal === "bulk") {
         return {
-          mon: {
-            label: "週一", title: "週一｜專項運動 / 球類實戰日", note: "賽前做好腳踝與髖關節動態熱身，專注場上表現。", isRestDay: false,
-            warmup: JSON.parse(JSON.stringify(stdWarm)),
-            main: [
-              { id: "sp1", code: "SP1", name: "賽前神經啟動與敏捷步伐", sets: 3, reps: 10, weight: 0, bodyweight: true, sec: 30, restSec: 60, cue: "重心放低，快速啟動與雙腳平衡煞車。" },
-              { id: "sp2", code: "SP2", name: "專項訓練 / 實戰對抗", sets: 1, reps: 1, weight: 0, bodyweight: true, sec: 3600, restSec: 90, cue: "留意起跳與落地穩定度，適時補充水分與電解質。" }
-            ],
-            cooldown: JSON.parse(JSON.stringify(stdCool))
-          },
-          tue: {
-            label: "週二", title: "週二｜下肢最大肌力 ＋ 離心煞車", note: "增強垂直彈跳力與單腳落地減震控制。", isRestDay: false,
-            warmup: JSON.parse(JSON.stringify(stdWarm)),
-            main: [
-              { id: "a1", code: "A1", name: "槓鈴深蹲 / 六角槓硬舉", sets: 4, reps: 5, weight: 70, bodyweight: false, restSec: 150, cue: "下放控制、推起爆發加速。" },
-              { id: "a2", code: "A2", name: "保加利亞分腿蹲（慢下 3 秒）", sets: 3, reps: 8, weight: 20, bodyweight: false, restSec: 90, cue: "弱側腳先做，強化單腳煞車穩定。" },
-              { id: "a3", code: "A3", name: "單腳羅馬尼亞硬舉", sets: 3, reps: 8, weight: 16, bodyweight: false, restSec: 90, cue: "保持骨盆水平，強化腿後側與腳踝穩定。" },
-              { id: "a4", code: "A4", name: "懸吊抬腿捲骨盆", sets: 3, reps: 12, weight: 0, bodyweight: true, restSec: 60, cue: "強化空中核心收腹控制。" }
-            ],
-            cooldown: JSON.parse(JSON.stringify(stdCool))
-          },
-          wed: {
-            label: "週三", title: "週三｜上肢推拉 ＋ 旋轉爆發力", note: "強化軀幹旋轉傳遞與肩背穩定保護。", isRestDay: false,
-            warmup: JSON.parse(JSON.stringify(stdWarm)),
-            main: [
-              { id: "b1", code: "B1", name: "滑輪機伐木 / 藥球旋轉拋投", sets: 4, reps: 8, weight: 15, bodyweight: false, restSec: 90, cue: "蹬地轉髖帶動軀幹爆發輸出。" },
-              { id: "b2", code: "B2", name: "上斜啞鈴臥推", sets: 4, reps: 8, weight: 18, bodyweight: false, restSec: 90, cue: "穩定推起，強化上肢推力。" },
-              { id: "b3", code: "B3", name: "坐姿划船 / 引體向上", sets: 4, reps: 10, weight: 35, bodyweight: false, restSec: 90, cue: "強化背闊肌與肩胛穩定度。" },
-              { id: "b4", code: "B4", name: "臉拉（Face Pull）＋ 手臂超級組", sets: 3, reps: 12, weight: 12, bodyweight: false, restSec: 75, cue: "保護肩袖肌群，預防揮臂不適。" }
-            ],
-            cooldown: JSON.parse(JSON.stringify(stdCool))
-          },
-          thu: {
-            label: "週四", title: "週四｜專項運動 / 技術訓練日", note: "將肌力轉化為場上爆發與協調性。", isRestDay: false,
-            warmup: JSON.parse(JSON.stringify(stdWarm)),
-            main: [
-              { id: "sp3", code: "SP3", name: "專項技術與比賽練習", sets: 1, reps: 1, weight: 0, bodyweight: true, sec: 3600, restSec: 90, cue: "專注動作流暢度與呼吸節奏。" }
-            ],
-            cooldown: JSON.parse(JSON.stringify(stdCool))
-          },
-          fri: {
-            label: "週五", title: "週五｜低衝擊增強式彈跳 ＋ 肩臂補強", note: "提升肌腱彈性，不造成過度神經疲勞。", isRestDay: false,
-            warmup: JSON.parse(JSON.stringify(stdWarm)),
-            main: [
-              { id: "c1", code: "C1", name: "原地腳踝彈性小跳（Pogo Jumps）", sets: 3, reps: 20, weight: 0, bodyweight: true, sec: 20, restSec: 60, cue: "縮短觸地時間，利用跟腱彈性彈起。" },
-              { id: "c2", code: "C2", name: "單腳跳下落地定格 3 秒", sets: 3, reps: 5, weight: 0, bodyweight: true, restSec: 75, cue: "落地瞬間膝蓋對齊腳尖，定格不晃動。" },
-              { id: "c3", code: "C3", name: "啞鈴側平舉 ＋ 肩外旋", sets: 3, reps: 12, weight: 7, bodyweight: false, restSec: 60, cue: "強化三角肌與肩關節穩定。" }
-            ],
-            cooldown: JSON.parse(JSON.stringify(stdCool))
-          },
-          sat: {
-            label: "週六", title: "週六｜完全休息與主動伸展", note: "修復中樞神經與軟組織。", isRestDay: true,
-            warmup: [],
-            main: [
-              { id: "sat_m", code: "REST", name: "全身滾筒與動態伸展", sets: 2, reps: 10, weight: 0, bodyweight: true, sec: 45, restSec: 45, cue: "放鬆小腿、股四頭、臀肌與胸椎。" }
-            ],
-            cooldown: JSON.parse(JSON.stringify(stdCool))
-          },
-          sun: {
-            label: "週日", title: "週日｜週末練球 / 戶外有氧", note: "享受運動並檢視本週身體狀態。", isRestDay: false,
-            warmup: JSON.parse(JSON.stringify(stdWarm)),
-            main: [
-              { id: "sun_m", code: "SUN1", name: "專項練球或戶外有氧運動", sets: 1, reps: 1, weight: 0, bodyweight: true, sec: 3600, restSec: 60, cue: "盡情發揮，運動後記得伸展收操。" }
-            ],
-            cooldown: JSON.parse(JSON.stringify(stdCool))
-          }
+          mon: "lift_push", tue: "lift_pull", wed: "lift_legs",
+          thu: "rest", fri: "lift_upper", sat: "lift_legs", sun: "rest"
         };
       }
-
-      if (presetType === "home") {
+      if (goal === "cut") {
         return {
-          mon: {
-            label: "週一", title: "週一｜居家全身推力與核心", note: "一張瑜珈墊即可完成，注重動作控制與頂峰收縮。", isRestDay: false,
-            warmup: JSON.parse(JSON.stringify(stdWarm)),
-            main: [
-              { id: "h1", code: "H1", name: "標準 / 跪姿伏地挺身", sets: 4, reps: 12, weight: 0, bodyweight: true, restSec: 75, cue: "身體呈直線，胸口貼近地面再推起。" },
-              { id: "h2", code: "H2", name: "派克肩推（Pike Push-up）", sets: 3, reps: 10, weight: 0, bodyweight: true, restSec: 75, cue: "臀部抬高呈倒 V 型，鍛鍊肩膀前中束。" },
-              { id: "h3", code: "H3", name: "椅子三頭肌撐體（Bench Dip）", sets: 3, reps: 12, weight: 0, bodyweight: true, restSec: 60, cue: "手肘朝後方彎曲，下放至大臂平行地面。" },
-              { id: "h4", code: "H4", name: "平板支撐（Plank）", sets: 3, reps: 1, weight: 0, bodyweight: true, sec: 45, restSec: 60, cue: "收緊腹部與臀部，不塌腰。" }
-            ],
-            cooldown: JSON.parse(JSON.stringify(stdCool))
-          },
-          tue: {
-            label: "週二", title: "週二｜居家下肢與臀腿塑形", note: "慢速離心增加肌肉張力，雕刻腿部線條。", isRestDay: false,
-            warmup: JSON.parse(JSON.stringify(stdWarm)),
-            main: [
-              { id: "h5", code: "H5", name: "徒手深蹲（下放慢數 3 秒）", sets: 4, reps: 15, weight: 0, bodyweight: true, restSec: 75, cue: "重心踩在足中，蹲至大腿平行地面。" },
-              { id: "h6", code: "H6", name: "後腳抬高分腿蹲（沙發/椅子）", sets: 3, reps: 10, weight: 0, bodyweight: true, restSec: 75, cue: "每側各做 3 組，強化單腿肌力。" },
-              { id: "h7", code: "H7", name: "單腳臀橋", sets: 3, reps: 12, weight: 0, bodyweight: true, restSec: 60, cue: "頂點夾緊臀部停頓 1 秒。" },
-              { id: "h8", code: "H8", name: "靠牆深蹲靜力（Wall Sit）", sets: 3, reps: 1, weight: 0, bodyweight: true, sec: 40, restSec: 60, cue: "膝蓋呈 90 度，強化股四頭肌耐力。" }
-            ],
-            cooldown: JSON.parse(JSON.stringify(stdCool))
-          },
-          wed: {
-            label: "週三", title: "週三｜休息與伸展放鬆日", note: "舒緩肌肉緊繃，保持良好睡眠。", isRestDay: true,
-            warmup: [],
-            main: [
-              { id: "h_rest1", code: "REST", name: "全身伸展與散步 20 分鐘", sets: 1, reps: 1, weight: 0, bodyweight: true, sec: 1200, restSec: 60, cue: "輕鬆活動，不追求疲勞。" }
-            ],
-            cooldown: JSON.parse(JSON.stringify(stdCool))
-          },
-          thu: {
-            label: "週四", title: "週四｜居家背部與核心強化", note: "強化後側鏈，改善久坐圓肩駝背。", isRestDay: false,
-            warmup: JSON.parse(JSON.stringify(stdWarm)),
-            main: [
-              { id: "h9", code: "H9", name: "俯臥超人式背伸展（Superman）", sets: 4, reps: 15, weight: 0, bodyweight: true, restSec: 60, cue: "夾緊肩胛骨與下背，頂點停 1 秒。" },
-              { id: "h10", code: "H10", name: "毛巾滑行划船 / 門框划船", sets: 4, reps: 12, weight: 0, bodyweight: true, restSec: 75, cue: "用背部發力將胸口拉向雙手。" },
-              { id: "h11", code: "H11", name: "死蟲式核心（Dead Bug）", sets: 3, reps: 12, weight: 0, bodyweight: true, restSec: 60, cue: "下背全程緊貼瑜珈墊。" },
-              { id: "h12", code: "H12", name: "俄羅斯轉體", sets: 3, reps: 20, weight: 0, bodyweight: true, restSec: 60, cue: "轉動胸椎帶動雙手觸地。" }
-            ],
-            cooldown: JSON.parse(JSON.stringify(stdCool))
-          },
-          fri: {
-            label: "週五", title: "週五｜居家燃脂 HIIT 循環", note: "提升心肺耐力與基礎代謝率。", isRestDay: false,
-            warmup: JSON.parse(JSON.stringify(stdWarm)),
-            main: [
-              { id: "h13", code: "H13", name: "開合跳（Jumping Jacks）", sets: 4, reps: 30, weight: 0, bodyweight: true, sec: 30, restSec: 30, cue: "前腳掌輕盈落地，保持節奏。" },
-              { id: "h14", code: "H14", name: "登山者式（Mountain Climbers）", sets: 4, reps: 20, weight: 0, bodyweight: true, sec: 30, restSec: 30, cue: "雙手撐穩肩膀正下方，快速交替提膝。" },
-              { id: "h15", code: "H15", name: "深蹲跳 / 快速深蹲", sets: 3, reps: 12, weight: 0, bodyweight: true, restSec: 45, cue: "落地順勢緩衝下蹲。" }
-            ],
-            cooldown: JSON.parse(JSON.stringify(stdCool))
-          },
-          sat: {
-            label: "週六", title: "週六｜完全休息日", note: "好好休息，補充蛋白質與水分。", isRestDay: true,
-            warmup: [],
-            main: [
-              { id: "h_rest2", code: "REST", name: "自由活動或輕鬆散步", sets: 1, reps: 1, weight: 0, bodyweight: true, sec: 900, restSec: 60, cue: "放鬆心情。" }
-            ],
-            cooldown: JSON.parse(JSON.stringify(stdCool))
-          },
-          sun: {
-            label: "週日", title: "週日｜週末活動度保養", note: "整理下週飲食與運動計畫。", isRestDay: true,
-            warmup: [],
-            main: [
-              { id: "h_rest3", code: "MOB", name: "瑜珈拜日式伸展循環", sets: 3, reps: 5, weight: 0, bodyweight: true, sec: 60, restSec: 45, cue: "配合深呼吸伸展全身前後側。" }
-            ],
-            cooldown: JSON.parse(JSON.stringify(stdCool))
-          }
+          mon: "lift_push", tue: "lift_pull", wed: "cardio",
+          thu: "lift_legs", fri: "lift_full", sat: "sport_ball", sun: "rest"
         };
       }
-
-      // 預設 PPL 推拉腿模板
       return {
-        mon: {
-          label: "週一", title: "週一｜推力日（胸・肩・三頭）", note: "專注胸肌厚度、前中束肩膀與三頭肌推力。", isRestDay: false,
-          warmup: JSON.parse(JSON.stringify(stdWarm)),
-          main: [
-            { id: "p1", code: "P1", name: "槓鈴 / 啞鈴平板臥推", sets: 4, reps: 8, weight: 40, bodyweight: false, restSec: 120, cue: "肩胛後收下沉，穩定控制離心下放。" },
-            { id: "p2", code: "P2", name: "上斜啞鈴臥推（30度）", sets: 3, reps: 10, weight: 16, bodyweight: false, restSec: 90, cue: "手肘微內收約 45 度，保護肩關節。" },
-            { id: "p3", code: "P3", name: "啞鈴側平舉", sets: 4, reps: 15, weight: 6, bodyweight: false, restSec: 60, cue: "手肘微彎引導上抬至水平高度。" },
-            { id: "p4", code: "P4", name: "滑輪三頭肌下壓", sets: 3, reps: 12, weight: 15, bodyweight: false, restSec: 60, cue: "大臂夾緊身體兩側，完全伸直手肘。" }
-          ],
-          cooldown: JSON.parse(JSON.stringify(stdCool))
-        },
-        tue: {
-          label: "週二", title: "週二｜拉力日（背・後肩・二頭）", note: "建立背部寬度與厚度，改善體態。", isRestDay: false,
-          warmup: JSON.parse(JSON.stringify(stdWarm)),
-          main: [
-            { id: "pl1", code: "L1", name: "高位下拉 / 引體向上", sets: 4, reps: 10, weight: 35, bodyweight: false, restSec: 90, cue: "先沉肩再拉動手肘向下，感受背闊肌發力。" },
-            { id: "pl2", code: "L2", name: "坐姿滑輪划船 / 胸托划船", sets: 4, reps: 10, weight: 35, bodyweight: false, restSec: 90, cue: "拉向肚臍方向，頂峰夾背停 1 秒。" },
-            { id: "pl3", code: "L3", name: "臉拉（Face Pull）", sets: 3, reps: 15, weight: 12, bodyweight: false, restSec: 60, cue: "拉向眉心並外旋手腕，強化三角肌後束。" },
-            { id: "pl4", code: "L4", name: "啞鈴 / 滑輪二頭彎舉", sets: 3, reps: 12, weight: 10, bodyweight: false, restSec: 60, cue: "不借力甩腰，慢放 2 秒。" }
-          ],
-          cooldown: JSON.parse(JSON.stringify(stdCool))
-        },
-        wed: {
-          label: "週三", title: "週三｜腿部與核心日（Leg Day）", note: "下肢肌群是提升代謝與運動表現的核心引擎。", isRestDay: false,
-          warmup: JSON.parse(JSON.stringify(stdWarm)),
-          main: [
-            { id: "lg1", code: "G1", name: "槓鈴深蹲 / 腿推機", sets: 4, reps: 8, weight: 60, bodyweight: false, restSec: 120, cue: "核心吸氣繃緊，膝蓋對齊腳尖方向。" },
-            { id: "lg2", code: "G2", name: "羅馬尼亞硬舉（RDL）", sets: 3, reps: 10, weight: 50, bodyweight: false, restSec: 90, cue: "髖關節往後折疊，感受腿後側拉緊。" },
-            { id: "lg3", code: "G3", name: "保加利亞分腿蹲", sets: 3, reps: 10, weight: 10, bodyweight: false, restSec: 90, cue: "前後腳保持與髖同寬，維持身體平衡。" },
-            { id: "lg4", code: "G4", name: "懸吊抬腿 / 健腹輪", sets: 3, reps: 12, weight: 0, bodyweight: true, restSec: 60, cue: "捲動骨盆，集中腹直肌發力。" }
-          ],
-          cooldown: JSON.parse(JSON.stringify(stdCool))
-        },
-        thu: {
-          label: "週四", title: "週四｜休息與主動恢復日", note: "可進行 20-30 分鐘低強度快走或伸展。", isRestDay: true,
-          warmup: [],
-          main: [
-            { id: "th1", code: "REST", name: "低強度有氧或全身放鬆伸展", sets: 1, reps: 1, weight: 0, bodyweight: true, sec: 1500, restSec: 60, cue: "促進乳酸代謝與神經恢復。" }
-          ],
-          cooldown: JSON.parse(JSON.stringify(stdCool))
-        },
-        fri: {
-          label: "週五", title: "週五｜全身補強與弱項雕刻", note: "針對個人想加強的肌群（如肩臂、核心）進行補量。", isRestDay: false,
-          warmup: JSON.parse(JSON.stringify(stdWarm)),
-          main: [
-            { id: "fr1", code: "F1", name: "啞鈴肩推", sets: 4, reps: 10, weight: 12, bodyweight: false, restSec: 90, cue: "穩定推起，避免過度聳肩。" },
-            { id: "fr2", code: "F2", name: "單臂啞鈴划船", sets: 3, reps: 10, weight: 16, bodyweight: false, restSec: 75, cue: "平衡左右背部肌力落差。" },
-            { id: "fr3", code: "F3", name: "啞鈴槌式彎舉 ＋ 過頂三頭伸展", sets: 3, reps: 12, weight: 10, bodyweight: false, restSec: 60, cue: "超級組訓練，充血感十足。" },
-            { id: "fr4", code: "F4", name: "平板支撐交替摸肩", sets: 3, reps: 16, weight: 0, bodyweight: true, restSec: 60, cue: "抗旋轉核心穩定，骨盆盡量不晃動。" }
-          ],
-          cooldown: JSON.parse(JSON.stringify(stdCool))
-        },
-        sat: {
-          label: "週六", title: "週六｜戶外運動 / 休息低碳日", note: "可安排喜歡的球類、爬山或完全休息。", isRestDay: true,
-          warmup: [],
-          main: [
-            { id: "sa1", code: "ACT", name: "戶外活動 / 休閒運動", sets: 1, reps: 1, weight: 0, bodyweight: true, sec: 1800, restSec: 60, cue: "保持活動量，享受週末。" }
-          ],
-          cooldown: JSON.parse(JSON.stringify(stdCool))
-        },
-        sun: {
-          label: "週日", title: "週日｜完全休息與下週規劃", note: "記錄本週體重與體脂變化，準備下週挑戰。", isRestDay: true,
-          warmup: [],
-          main: [
-            { id: "su1", code: "MOB", name: "全身滾筒與深層伸展", sets: 2, reps: 10, weight: 0, bodyweight: true, sec: 45, restSec: 45, cue: "放鬆緊繃筋膜。" }
-          ],
-          cooldown: JSON.parse(JSON.stringify(stdCool))
-        }
+        mon: "lift_upper", tue: "lift_legs", wed: "rest",
+        thu: "lift_full", fri: "cardio", sat: "rest", sun: "rest"
+      };
+    }
+
+    function computeMacrosByWeightAndGoal(weight, goal) {
+      const w = Math.max(35, Math.min(200, weight || 65));
+      const gp = GOAL_PROFILES[goal] || GOAL_PROFILES.recomp;
+      const baseTdee = Math.round(w * 32);
+
+      const trainKcal = Math.round(baseTdee * gp.kcalTrainMult);
+      const restKcal = Math.round(baseTdee * gp.kcalRestMult);
+      const pro = Math.round(w * gp.proPerKg);
+      const fat = Math.round(w * gp.fatPerKg);
+      const trainCarb = Math.max(50, Math.round((trainKcal - pro * 4 - fat * 9) / 4));
+      const restCarb = Math.max(35, Math.round((restKcal - pro * 4 - fat * 9) / 4));
+
+      return {
+        train: { kcal: trainKcal, pro: pro, carb: trainCarb, fat: fat },
+        rest:  { kcal: restKcal,  pro: pro, carb: restCarb,  fat: fat }
       };
     }
 
@@ -1332,20 +1264,21 @@ function doGet(e) {
           startWeight: 68.0,
           bodyWeight: 68.0,
           targetWeight: 64.0,
-          startBf: 18.0,
-          bodyFat: 18.0,
-          targetBf: 13.0,
+          startBf: null,
+          bodyFat: null,
+          targetBf: null,
           waterTarget: 2500,
           suppName: "每日營養補給（如肌酸/維他命）已補充"
         },
         macros: {
-          train: { kcal: 2200, pro: 145, carb: 240, fat: 60 },
-          rest:  { kcal: 1850, pro: 145, carb: 160, fat: 60 }
+          train: { kcal: 2150, pro: 145, carb: 230, fat: 58 },
+          rest:  { kcal: 1800, pro: 145, carb: 145, fat: 58 }
         },
+        weekSchedule: getDefaultScheduleForGoal("cut"),
+        customActivityTemplates: {},
         apiKey: "",
         gasUrl: "",
         quickFoods: JSON.parse(JSON.stringify(DEFAULT_QUICK_FOODS)),
-        weekTemplates: generatePresetWeekTemplates("ppl"),
         baselines: {},
         recordsByDate: {}
       };
@@ -1353,7 +1286,15 @@ function doGet(e) {
       return st;
     }
 
-    function clonePlanFromTemplate(tpl) {
+    function getActivityTemplate(st, actKey) {
+      if (st.customActivityTemplates && st.customActivityTemplates[actKey]) {
+        return st.customActivityTemplates[actKey];
+      }
+      return ACTIVITY_CATALOG[actKey] || ACTIVITY_CATALOG.lift_full;
+    }
+
+    function clonePlanFromActivity(st, actKey) {
+      const tpl = getActivityTemplate(st, actKey);
       return {
         warmup: JSON.parse(JSON.stringify(tpl.warmup || [])),
         main: JSON.parse(JSON.stringify(tpl.main || [])),
@@ -1364,13 +1305,15 @@ function doGet(e) {
     function ensureDateRecord(st, dateStr, forcedDayKey) {
       if (!st.recordsByDate[dateStr]) {
         const dKey = forcedDayKey || getWeekdayKeyFromISO(dateStr);
-        const tpl = st.weekTemplates[dKey] || st.weekTemplates.mon;
+        const actKey = (st.weekSchedule && st.weekSchedule[dKey]) || "lift_full";
+        const tpl = getActivityTemplate(st, actKey);
         st.recordsByDate[dateStr] = {
           dayKey: dKey,
-          customTitle: tpl.title,
+          activityKey: actKey,
+          customTitle: WEEK_LABELS[dKey] + "｜" + tpl.name.replace(/^[^\s]+\s/, ""),
           customNote: tpl.note,
           isRestDay: !!tpl.isRestDay,
-          plan: clonePlanFromTemplate(tpl),
+          plan: clonePlanFromActivity(st, actKey),
           checks: {},
           setLogs: {},
           meals: [],
@@ -1379,6 +1322,7 @@ function doGet(e) {
         };
       }
       const rec = st.recordsByDate[dateStr];
+      if (!rec.activityKey) rec.activityKey = (st.weekSchedule && st.weekSchedule[rec.dayKey]) || "lift_full";
       if (!rec.setLogs) rec.setLogs = {};
       if (!rec.checks) rec.checks = {};
       ["warmup", "main", "cooldown"].forEach(function(stage) {
@@ -1402,9 +1346,10 @@ function doGet(e) {
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("fitflow_custom_journal_v1");
         if (!raw) return createDefaultState();
         const parsed = Object.assign(createDefaultState(), JSON.parse(raw));
+        if (!parsed.weekSchedule) parsed.weekSchedule = getDefaultScheduleForGoal(parsed.profile.goalType || "cut");
         if (!Array.isArray(parsed.quickFoods) || !parsed.quickFoods.length) {
           parsed.quickFoods = JSON.parse(JSON.stringify(DEFAULT_QUICK_FOODS));
         }
@@ -1434,85 +1379,76 @@ function doGet(e) {
       window.__toastTimer = setTimeout(function() { el.classList.remove("show"); }, 2500);
     }
 
-    /* ===== 初次設定精靈邏輯 ===== */
-    let selectedObPreset = "ppl";
-
-    function openOnboarding() {
-      document.getElementById("obName").value = state.profile.userName || "";
-      document.getElementById("obGoal").value = state.profile.goalType || "cut";
-      document.getElementById("obWeight").value = state.profile.bodyWeight || 68.0;
-      document.getElementById("obBf").value = state.profile.bodyFat || 18.0;
-      document.getElementById("obTargetBf").value = state.profile.targetBf || 13.0;
-      document.getElementById("onboardingModal").classList.remove("hidden");
+    /* ===== 初次設定精靈（包含自由排程與體脂選填） ===== */
+    function renderObScheduleRows(scheduleObj) {
+      document.getElementById("obWeekScheduleList").innerHTML = WEEK_ORDER.map(function(dKey) {
+        return '<div class="schedule-row">' +
+          '<div class="schedule-day-pill">' + WEEK_LABELS[dKey] + '</div>' +
+          '<select id="ob_sched_' + dKey + '" style="width:100%;">' +
+            buildActivitySelectOptionsHtml(scheduleObj[dKey] || "rest") +
+          '</select>' +
+        '</div>';
+      }).join("");
     }
 
-    function selectObPreset(btn) {
-      document.querySelectorAll(".preset-card").forEach(function(el) { el.classList.remove("selected"); });
-      btn.classList.add("selected");
-      selectedObPreset = btn.getAttribute("data-preset") || "ppl";
+    function openOnboarding() {
+      const p = state.profile;
+      document.getElementById("obName").value = p.userName || "";
+      document.getElementById("obGoal").value = p.goalType || "cut";
+      document.getElementById("obWeight").value = p.bodyWeight || 68.0;
+      document.getElementById("obTargetWeight").value = p.targetWeight || 64.0;
+      document.getElementById("obBf").value = (p.bodyFat !== null && p.bodyFat !== undefined) ? p.bodyFat : "";
+      document.getElementById("obTargetBf").value = (p.targetBf !== null && p.targetBf !== undefined) ? p.targetBf : "";
+      renderObScheduleRows(state.weekSchedule || getDefaultScheduleForGoal(p.goalType));
+      document.getElementById("onboardingModal").classList.remove("hidden");
     }
 
     function onObGoalChange() {
       const g = document.getElementById("obGoal").value;
-      const curBf = parseFloat(document.getElementById("obBf").value) || 18;
-      if (g === "cut") document.getElementById("obTargetBf").value = Math.max(10, (curBf - 4).toFixed(1));
-      if (g === "bulk") document.getElementById("obTargetBf").value = (curBf + 1.5).toFixed(1);
+      const w = parseFloat(document.getElementById("obWeight").value) || 68.0;
+      if (g === "cut") document.getElementById("obTargetWeight").value = Number((w - 3.5).toFixed(1));
+      else if (g === "bulk") document.getElementById("obTargetWeight").value = Number((w + 3.5).toFixed(1));
+      else document.getElementById("obTargetWeight").value = w;
     }
 
-    function computeMacrosByWeightAndGoal(weight, goal) {
-      const w = Math.max(35, Math.min(200, weight || 65));
-      const baseTdee = Math.round(w * 32);
-      let trainKcal = baseTdee;
-      let restKcal = Math.round(baseTdee * 0.88);
-      let proPerKg = 2.0;
-
-      if (goal === "cut") {
-        trainKcal = Math.round(baseTdee * 0.92);
-        restKcal = Math.round(baseTdee * 0.78);
-        proPerKg = 2.1;
-      } else if (goal === "bulk") {
-        trainKcal = Math.round(baseTdee * 1.12);
-        restKcal = Math.round(baseTdee * 1.02);
-        proPerKg = 1.9;
-      } else if (goal === "athletic") {
-        trainKcal = Math.round(baseTdee * 1.05);
-        restKcal = Math.round(baseTdee * 0.90);
-        proPerKg = 2.0;
-      }
-
-      const pro = Math.round(w * proPerKg);
-      const fat = Math.round(w * 0.9);
-      const trainCarb = Math.max(60, Math.round((trainKcal - pro * 4 - fat * 9) / 4));
-      const restCarb = Math.max(40, Math.round((restKcal - pro * 4 - fat * 9) / 4));
-
-      return {
-        train: { kcal: trainKcal, pro: pro, carb: trainCarb, fat: fat },
-        rest:  { kcal: restKcal,  pro: pro, carb: restCarb,  fat: fat }
-      };
+    function applyQuickWeekPresetToOb() {
+      const g = document.getElementById("obGoal").value || "cut";
+      renderObScheduleRows(getDefaultScheduleForGoal(g));
+      showToast("已依目標填入推薦一週排程（仍可自由微調）");
     }
 
     function finishOnboarding() {
       const name = (document.getElementById("obName").value || "").trim() || "FitFlow";
       const goal = document.getElementById("obGoal").value || "cut";
       const w = parseFloat(document.getElementById("obWeight").value) || 68.0;
-      const bf = parseFloat(document.getElementById("obBf").value) || 18.0;
-      const tBf = parseFloat(document.getElementById("obTargetBf").value) || 13.0;
+      const tw = parseFloat(document.getElementById("obTargetWeight").value) || w;
+
+      const rawBf = (document.getElementById("obBf").value || "").trim();
+      const rawTBf = (document.getElementById("obTargetBf").value || "").trim();
+      const bf = rawBf !== "" ? parseFloat(rawBf) : null;
+      const tBf = rawTBf !== "" ? parseFloat(rawTBf) : null;
+
+      const nextSched = {};
+      WEEK_ORDER.forEach(function(dKey) {
+        const el = document.getElementById("ob_sched_" + dKey);
+        nextSched[dKey] = el ? el.value : "rest";
+      });
 
       state.onboarded = true;
       state.profile.userName = name;
       state.profile.goalType = goal;
       state.profile.startWeight = w;
       state.profile.bodyWeight = w;
-      state.profile.targetWeight = goal === "bulk" ? Number((w + 3).toFixed(1)) : Number((w - 3).toFixed(1));
+      state.profile.targetWeight = tw;
       state.profile.startBf = bf;
       state.profile.bodyFat = bf;
       state.profile.targetBf = tBf;
       state.profile.waterTarget = Math.round((w * 35) / 100) * 100;
 
+      state.weekSchedule = nextSched;
       state.macros = computeMacrosByWeightAndGoal(w, goal);
-      state.weekTemplates = generatePresetWeekTemplates(selectedObPreset);
 
-      // 套用模板至當日
+      // 重新建立當日課表以符合最新設定
       const dKey = getWeekdayKeyFromISO(state.selectedDate);
       delete state.recordsByDate[state.selectedDate];
       ensureDateRecord(state, state.selectedDate, dKey);
@@ -1520,7 +1456,7 @@ function doGet(e) {
       document.getElementById("onboardingModal").classList.add("hidden");
       saveState();
       renderAll();
-      showToast("專屬訓練與飲食日誌已建立完成！");
+      showToast("已依你的目標與排程建立專屬日誌！");
     }
 
     /* ===== Wake Lock 與提示音 ===== */
@@ -1567,20 +1503,20 @@ function doGet(e) {
       onDateChange(iso);
     }
 
-    function changeDayTemplate(newDayKey) {
+    function changeTodayActivityType(newActKey) {
       const rec = getCurrentRecord();
-      const tpl = state.weekTemplates[newDayKey] || state.weekTemplates.mon;
-      rec.dayKey = newDayKey;
-      rec.customTitle = tpl.title;
+      const tpl = getActivityTemplate(state, newActKey);
+      rec.activityKey = newActKey;
+      rec.customTitle = WEEK_LABELS[rec.dayKey] + "｜" + tpl.name.replace(/^[^\s]+\s/, "");
       rec.customNote = tpl.note;
       rec.isRestDay = !!tpl.isRestDay;
-      rec.plan = clonePlanFromTemplate(tpl);
+      rec.plan = clonePlanFromActivity(state, newActKey);
       rec.checks = {};
       rec.setLogs = {};
-      ensureDateRecord(state, state.selectedDate, newDayKey);
+      ensureDateRecord(state, state.selectedDate, rec.dayKey);
       saveState();
       renderAll();
-      showToast("已切換課表為：" + tpl.label);
+      showToast("今日已切換為：" + tpl.name);
     }
 
     function toggleThemeMode() {
@@ -1606,7 +1542,7 @@ function doGet(e) {
             item.weight = item._prevWeight || item.weight;
           }
         });
-        showToast("已恢復標準健身房負重設定");
+        showToast("已恢復標準負重設定");
       }
       saveState();
       renderWorkout();
@@ -1645,22 +1581,20 @@ function doGet(e) {
       showToast("已更新今日課表標題與備註");
     }
 
-    function saveCurrentDayAsTemplate() {
+    function saveCurrentPlanAsActivityDefault() {
       const rec = getCurrentRecord();
-      const dKey = rec.dayKey;
-      state.weekTemplates[dKey] = {
-        label: (state.weekTemplates[dKey] && state.weekTemplates[dKey].label) || dKey,
-        title: rec.customTitle,
-        note: rec.customNote,
+      const actKey = rec.activityKey || "lift_full";
+      const baseMeta = ACTIVITY_CATALOG[actKey] || ACTIVITY_CATALOG.lift_full;
+      state.customActivityTemplates[actKey] = {
+        name: baseMeta.name,
         isRestDay: !!rec.isRestDay,
-        plan: clonePlanFromTemplate(rec.plan),
+        note: rec.customNote || baseMeta.note,
         warmup: JSON.parse(JSON.stringify(rec.plan.warmup || [])),
         main: JSON.parse(JSON.stringify(rec.plan.main || [])),
         cooldown: JSON.parse(JSON.stringify(rec.plan.cooldown || []))
       };
       saveState();
-      renderDayTemplateOptions();
-      showToast("已將今日課表存為「" + state.weekTemplates[dKey].label + "」的預設模板！");
+      showToast("已將此課表內容設為「" + baseMeta.name + "」的預設模板！");
     }
 
     function openExerciseModal(stageKey, itemId) {
@@ -1899,910 +1833,3 @@ function doGet(e) {
 
       return '<div class="set-bubbles-bar">' +
         '<span class="set-bubbles-label">逐組記號：</span>' +
-        bubbles +
-        '<span class="set-status-pill ' + (allDone ? "all-done" : "") + '">' + doneCount + ' / ' + total + ' 組</span>' +
-      '</div>';
-    }
-
-    function renderWorkout() {
-      const rec = getCurrentRecord();
-      const tpl = state.weekTemplates[rec.dayKey] || state.weekTemplates.mon;
-      document.getElementById("workoutDayTitle").textContent = state.selectedDate + "｜" + (rec.customTitle || tpl.title);
-      document.getElementById("workoutDayNote").textContent = rec.customNote !== undefined ? rec.customNote : (tpl.note || "");
-      document.getElementById("warmupModeTag").textContent = state.homeMode ? "居家無器材模式" : "標準訓練模式";
-
-      function renderSimpleStage(stageKey, listElId) {
-        const items = rec.plan[stageKey] || [];
-        document.getElementById(listElId).innerHTML = items.length
-          ? items.map(function(item) {
-              const setArr = getSetArray(rec, item);
-              const allDone = setArr.every(Boolean);
-              const secVal = item.sec || item.restSec || 35;
-              return '<div class="item-row ' + (allDone ? "done" : "") + '">' +
-                '<div class="item-top">' +
-                  '<button class="check-circle ' + (allDone ? "checked" : "") + '" onclick="toggleAllSetsOfItem(\'' + stageKey + '\',\'' + item.id + '\',0)" title="一鍵全組完成">' + (allDone ? "✓" : "") + '</button>' +
-                  '<div style="flex:1;"><div class="item-name">' + item.name + '</div><div class="item-meta">' + (item.meta || ("計時 " + secVal + " 秒")) + '</div></div>' +
-                  '<div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">' +
-                    '<button class="mini-btn timer-btn" onclick="startItemCountdown(this,' + secVal + ',\'' + item.name + '\')">⏱️ ' + secVal + 's</button>' +
-                    '<button class="mini-btn" onclick="document.getElementById(\'cue_' + item.id + '\').classList.toggle(\'hidden\')">要領</button>' +
-                    '<button class="mini-btn" onclick="openExerciseModal(\'' + stageKey + '\',\'' + item.id + '\')" title="編輯">✏️</button>' +
-                    '<button class="mini-btn danger" onclick="deleteExercise(\'' + stageKey + '\',\'' + item.id + '\')" title="刪除">✕</button>' +
-                  '</div>' +
-                '</div>' +
-                renderSetBubblesHtml(stageKey, item, setArr) +
-                '<div id="cue_' + item.id + '" class="cue-box hidden">' + (item.cue || "") + '</div>' +
-              '</div>';
-            }).join("")
-          : '<div class="item-meta">目前此階段尚無動作，可點右上角「➕ 新增動作」建立。</div>';
-      }
-
-      renderSimpleStage("warmup", "warmupList");
-
-      const mainItems = rec.plan.main || [];
-      document.getElementById("mainList").innerHTML = mainItems.length
-        ? mainItems.map(function(item) {
-            const setArr = getSetArray(rec, item);
-            const allDone = setArr.every(Boolean);
-            const wLabel = item.bodyweight ? "徒手" : (item.weight + " kg");
-            const baseText = state.baselines[item.code] || "尚無基準";
-            return '<div class="item-row ' + (allDone ? "done" : "") + '">' +
-              '<div class="item-top">' +
-                '<button class="check-circle ' + (allDone ? "checked" : "") + '" onclick="toggleAllSetsOfItem(\'main\',\'' + item.id + '\',' + (item.restSec || 90) + ')" title="一鍵全組完成">' + (allDone ? "✓" : "") + '</button>' +
-                '<div style="flex:1;">' +
-                  '<div class="item-name"><span class="code-tag">' + (item.code || "EX") + '</span>' + item.name + '</div>' +
-                  '<div class="item-meta">設定：' + item.sets + ' 組 × ' + item.reps + ' 下｜' + wLabel + '（休 ' + (item.restSec || 90) + 's）</div>' +
-                '</div>' +
-                '<div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">' +
-                  (item.sec ? '<button class="mini-btn timer-btn" onclick="startItemCountdown(this,' + item.sec + ',\'' + item.code + '\')">⏱️ ' + item.sec + 's</button>' : '') +
-                  '<button class="mini-btn" onclick="document.getElementById(\'cue_' + item.id + '\').classList.toggle(\'hidden\')">要領</button>' +
-                  '<button class="mini-btn" onclick="openExerciseModal(\'main\',\'' + item.id + '\')" title="編輯">✏️</button>' +
-                  '<button class="mini-btn danger" onclick="deleteExercise(\'main\',\'' + item.id + '\')" title="刪除">✕</button>' +
-                '</div>' +
-              '</div>' +
-              renderSetBubblesHtml("main", item, setArr) +
-              '<div class="steppers">' +
-                '<div class="stepper-group"><button onclick="stepMain(\'' + item.id + '\',\'sets\',-1)">-</button><span class="stepper-val">' + item.sets + ' 組</span><button onclick="stepMain(\'' + item.id + '\',\'sets\',1)">+</button></div>' +
-                '<div class="stepper-group"><button onclick="stepMain(\'' + item.id + '\',\'reps\',-1)">-</button><span class="stepper-val">' + item.reps + ' 下</span><button onclick="stepMain(\'' + item.id + '\',\'reps\',1)">+</button></div>' +
-                '<div class="stepper-group"><button onclick="stepMain(\'' + item.id + '\',\'weight\',-2.5)">-</button><span class="stepper-val">' + wLabel + '</span><button onclick="stepMain(\'' + item.id + '\',\'weight\',2.5)">+</button></div>' +
-                '<button class="mini-btn" onclick="toggleBodyweight(\'' + item.id + '\')">' + (item.bodyweight ? "改負重" : "徒手") + '</button>' +
-                '<span class="last-badge">基準：' + baseText + '</span>' +
-              '</div>' +
-              '<div id="cue_' + item.id + '" class="cue-box hidden">' + (item.cue || "") + '</div>' +
-            '</div>';
-          }).join("")
-        : '<div class="item-meta">目前主課表尚無動作，請點右上角「➕ 新增動作」。</div>';
-
-      renderSimpleStage("cooldown", "cooldownList");
-    }
-
-    function toggleCodeBox() { document.getElementById("codeBox").classList.toggle("hidden"); }
-
-    function parseAndApplyCodes() {
-      const rec = getCurrentRecord();
-      const raw = document.getElementById("codeInput").value || "";
-      const chunks = raw.split(/[\/\r\n]+/).map(function(s) { return s.trim(); }).filter(Boolean);
-      let applied = 0;
-      chunks.forEach(function(chunk) {
-        const m = chunk.match(/^([A-Z0-9]+)/i);
-        if (!m) return;
-        const code = m[1].toUpperCase();
-        const item = rec.plan.main.find(function(x) { return (x.code || "").toUpperCase() === code; });
-        if (!item) return;
-        const sr = chunk.match(/(\d+)\s*[\*x×]\s*(\d+)/);
-        if (sr) { item.sets = parseInt(sr[1], 10); item.reps = parseInt(sr[2], 10); }
-        if (chunk.indexOf("徒手") !== -1) {
-          item.bodyweight = true;
-        } else {
-          const tail = chunk.replace(m[0], "").replace(/\d+\s*[\*x×]\s*\d+/, "");
-          const wm = tail.match(/(\d+(?:\.\d+)?)\s*(?:kg)?/i);
-          if (wm) { item.bodyweight = false; item.weight = parseFloat(wm[1]); }
-        }
-        rec.setLogs[item.id] = Array(Math.max(1, item.sets)).fill(true);
-        rec.checks[item.id] = true;
-        applied++;
-      });
-      saveState();
-      renderWorkout();
-      showToast(applied ? ("已套用 " + applied + " 項代號並打滿所有組數") : "未辨識到符合當日課表的代號");
-    }
-
-    /* ===== 組間休息浮動計時 ===== */
-    let restInterval = null;
-    let restRemain = 0;
-
-    function openRestTimer(seconds) {
-      requestWakeLock();
-      restRemain = seconds;
-      document.getElementById("floatingRest").classList.add("show");
-      updateRestLabel();
-      if (restInterval) clearInterval(restInterval);
-      restInterval = setInterval(function() {
-        restRemain--;
-        updateRestLabel();
-        if (restRemain > 0 && restRemain <= 3) playBeep(660, 0.1);
-        if (restRemain <= 0) {
-          clearInterval(restInterval);
-          restInterval = null;
-          playBeep(987, 0.25);
-          showToast("組間休息結束！準備下一組");
-          setTimeout(function() { document.getElementById("floatingRest").classList.remove("show"); }, 1000);
-        }
-      }, 1000);
-    }
-
-    function adjustRest(delta) { restRemain = Math.max(5, restRemain + delta); updateRestLabel(); }
-    function closeRestTimer() { if (restInterval) clearInterval(restInterval); restInterval = null; document.getElementById("floatingRest").classList.remove("show"); }
-    function updateRestLabel() {
-      document.getElementById("restCountdownText").textContent =
-        String(Math.floor(restRemain / 60)).padStart(2, "0") + ":" + String(restRemain % 60).padStart(2, "0");
-    }
-
-    /* ===== AI 食物圖片與營養分析 ===== */
-    let selectedImageBase64 = null;
-    let selectedImageMime = "image/jpeg";
-    let lastAnalyzedCandidate = null;
-
-    function compressImageToBase64(file, callback) {
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        const dataUrl = String(ev.target.result || "");
-        const img = new Image();
-        img.onload = function() {
-          const maxDim = 640;
-          let w = img.width;
-          let h = img.height;
-          if (w > maxDim || h > maxDim) {
-            if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
-            else { w = Math.round((w * maxDim) / h); h = maxDim; }
-          }
-          const canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
-          callback(canvas.toDataURL("image/jpeg", 0.72));
-        };
-        img.onerror = function() { callback(dataUrl); };
-        img.src = dataUrl;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function onFoodImageSelected(input) {
-      const file = input.files && input.files[0];
-      if (!file) return;
-      compressImageToBase64(file, function(compressedDataUrl) {
-        selectedImageMime = "image/jpeg";
-        selectedImageBase64 = compressedDataUrl.split(",")[1] || null;
-        document.getElementById("aiImageThumb").src = compressedDataUrl;
-        document.getElementById("aiImagePreviewName").textContent = file.name;
-        document.getElementById("aiImagePreviewBox").classList.remove("hidden");
-        showToast("已附加並輕量化餐點照片");
-      });
-    }
-
-    function clearFoodImage() {
-      selectedImageBase64 = null;
-      selectedImageMime = "image/jpeg";
-      const fileInput = document.getElementById("aiFoodFile");
-      if (fileInput) fileInput.value = "";
-      document.getElementById("aiImageThumb").src = "";
-      document.getElementById("aiImagePreviewName").textContent = "";
-      document.getElementById("aiImagePreviewBox").classList.add("hidden");
-    }
-
-    function cleanApiKey(raw) {
-      return String(raw || "").replace(/[\s\u200B-\u200D\uFEFF]/g, "").trim();
-    }
-
-    function postJsonWithFallback(url, payloadObj) {
-      const bodyStr = JSON.stringify(payloadObj);
-      return fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: bodyStr
-      }).then(function(resp) {
-        return resp.text().then(function(txt) {
-          let json = null;
-          try { json = JSON.parse(txt); } catch (e) {}
-          return { ok: resp.ok, status: resp.status, data: json, raw: txt };
-        });
-      }).catch(function() {
-        return new Promise(function(resolve, reject) {
-          try {
-            const xhr = new XMLHttpRequest();
-            xhr.open("POST", url, true);
-            xhr.setRequestHeader("Content-Type", "application/json");
-            xhr.timeout = 25000;
-            xhr.onload = function() {
-              let json = null;
-              try { json = JSON.parse(xhr.responseText); } catch (e) {}
-              resolve({ ok: xhr.status >= 200 && xhr.status < 300, status: xhr.status, data: json, raw: xhr.responseText });
-            };
-            xhr.onerror = function() {
-              reject(new Error("無法連線至 Google API，請確認網路與 API Key 是否正確"));
-            };
-            xhr.ontimeout = function() {
-              reject(new Error("連線逾時（25秒），請稍後再試"));
-            };
-            xhr.send(bodyStr);
-          } catch (err) {
-            reject(new Error("網路請求被阻擋：" + (err && err.message ? err.message : "Load failed")));
-          }
-        });
-      });
-    }
-
-    async function callGeminiModels(rawKey, parts) {
-      const key = cleanApiKey(rawKey);
-      const candidates = [
-        "models/gemini-2.5-flash",
-        "models/gemini-2.5-flash-lite",
-        "models/gemini-3-flash-preview"
-      ];
-      const errors = [];
-      for (let i = 0; i < candidates.length; i++) {
-        const modelPath = candidates[i];
-        const url = "https://generativelanguage.googleapis.com/v1beta/" + modelPath + ":generateContent?key=" + encodeURIComponent(key);
-        const res = await postJsonWithFallback(url, { contents: [{ parts: parts }] });
-        const data = res.data;
-        if (res.ok && data && data.candidates && data.candidates[0]) {
-          const outParts = (data.candidates[0].content && data.candidates[0].content.parts) || [];
-          const text = outParts.map(function(p) { return p.text || ""; }).join("\n").trim();
-          return {
-            model: modelPath.replace("models/", ""),
-            text: text
-          };
-        }
-        const msg = (data && data.error && data.error.message) ? data.error.message : ("HTTP " + res.status);
-        errors.push(modelPath.replace("models/", "") + ": " + msg);
-        if (msg.toLowerCase().indexOf("api key not valid") !== -1) break;
-      }
-      throw new Error(errors.slice(0, 2).join(" ｜ ") || "查無可用模型");
-    }
-
-    async function testGeminiKey() {
-      const inputEl = document.getElementById("apiKeyInput");
-      const key = cleanApiKey(inputEl.value || state.apiKey);
-      if (!key) { showToast("請先貼上 API Key"); return; }
-      inputEl.value = key;
-      state.apiKey = key;
-      saveState();
-
-      const box = document.getElementById("keyTestResult");
-      box.style.color = "var(--text-muted)";
-      box.textContent = "正在測試連線至 Google Gemini API...";
-      try {
-        const res = await callGeminiModels(key, [{ text: "請只回覆 OK" }]);
-        box.style.color = "var(--green)";
-        box.textContent = "✅ 連線成功！配對模型：" + res.model + "｜回應：" + res.text;
-        showToast("API 連線測試成功！");
-      } catch (e) {
-        box.style.color = "var(--rose)";
-        box.textContent = "❌ 連線失敗：" + (e && e.message ? e.message : "未知錯誤");
-      }
-    }
-
-    function addLastAnalyzedToQuickFoods(btnEl) {
-      if (!lastAnalyzedCandidate) return;
-      const exists = state.quickFoods.some(function(f) {
-        return f.name === lastAnalyzedCandidate.name && f.kcal === lastAnalyzedCandidate.kcal;
-      });
-      if (exists) {
-        showToast("這道食物已經在「一鍵快選」裡囉！");
-        if (btnEl) { btnEl.textContent = "✓ 已在快選中"; btnEl.disabled = true; }
-        return;
-      }
-      state.quickFoods.unshift({
-        id: "cust_" + Date.now(),
-        name: lastAnalyzedCandidate.name,
-        kcal: lastAnalyzedCandidate.kcal,
-        pro: lastAnalyzedCandidate.pro,
-        carb: lastAnalyzedCandidate.carb,
-        fat: lastAnalyzedCandidate.fat,
-        custom: true
-      });
-      saveState();
-      renderQuickChips();
-      if (btnEl) { btnEl.textContent = "✅ 已加入一鍵快選"; btnEl.disabled = true; }
-      showToast("已將「" + lastAnalyzedCandidate.name + "」加入一鍵快選！");
-    }
-
-    function getGoalTextForPrompt() {
-      const gMap = {
-        cut: "減脂塑形（目標體脂 " + state.profile.targetBf + "%）",
-        bulk: "增肌增重（目標體重 " + state.profile.targetWeight + "kg）",
-        athletic: "提升運動表現與恢復",
-        recomp: "體態重組與健康維持"
-      };
-      return gMap[state.profile.goalType] || "健康體態管理";
-    }
-
-    async function analyzeFoodWithGemini() {
-      const key = cleanApiKey(state.apiKey);
-      if (!key) {
-        showToast("請先到「⚙️ 個人設定」貼上並儲存 Gemini API Key");
-        return;
-      }
-      const desc = (document.getElementById("aiFoodText").value || "").trim();
-      if (!desc && !selectedImageBase64) {
-        showToast("請輸入食物描述或選擇餐點照片");
-        return;
-      }
-
-      const btn = document.getElementById("btnAnalyzeFood");
-      const box = document.getElementById("aiFoodResultBox");
-      btn.disabled = true;
-      btn.textContent = "分析中...";
-
-      const goalDesc = getGoalTextForPrompt();
-      const prompt = '你是專業運動營養師。請分析這份餐點的營養素，僅回傳純 JSON（不要 markdown 標記），格式為：{"name":"餐點名稱","kcal":數字,"pro":蛋白質克數,"carb":碳水克數,"fat":脂肪克數,"fitForGoal":true或false,"tip":"給目前目標為「' + goalDesc + '」的使用者一句簡短飲食搭配建議"} 餐點描述：' + (desc || "請根據圖片辨識食物與份量");
-      const parts = [{ text: prompt }];
-      if (selectedImageBase64) {
-        parts.push({ inline_data: { mime_type: selectedImageMime, data: selectedImageBase64 } });
-      }
-
-      try {
-        const res = await callGeminiModels(key, parts);
-        const cleaned = res.text.replace(/```json/gi, "").replace(/```/g, "").trim();
-        const jsonMatch = cleaned.match(/\{[\s\S]*\}/);
-        if (!jsonMatch) throw new Error("AI 回傳格式無法解析：" + cleaned.slice(0, 80));
-        const parsed = JSON.parse(jsonMatch[0]);
-
-        const foodObj = {
-          name: parsed.name || desc || "AI 分析餐點",
-          kcal: Number(parsed.kcal) || 0,
-          pro: Number(parsed.pro) || 0,
-          carb: Number(parsed.carb) || 0,
-          fat: Number(parsed.fat) || 0
-        };
-        lastAnalyzedCandidate = foodObj;
-
-        const rec = getCurrentRecord();
-        rec.meals.push({
-          id: "ai_" + Date.now(),
-          name: foodObj.name,
-          kcal: foodObj.kcal,
-          pro: foodObj.pro,
-          carb: foodObj.carb,
-          fat: foodObj.fat
-        });
-        state.xp += 15;
-        saveState();
-
-        checkAndAsk500WaterForFood(foodObj.name);
-
-        const isFit = parsed.fitForGoal !== undefined
-          ? !!parsed.fitForGoal
-          : (foodObj.pro >= 18 && foodObj.fat <= 32);
-
-        box.className = "banner ok";
-        box.classList.remove("hidden");
-        box.innerHTML =
-          '<div style="flex:1;">' +
-            '<strong>已自動加入：' + foodObj.name + '</strong>（' + foodObj.kcal + ' kcal｜蛋白 ' + foodObj.pro + 'g｜碳水 ' + foodObj.carb + 'g｜脂肪 ' + foodObj.fat + 'g）<br/>' +
-            '<span>💡 ' + (parsed.tip || "") + '</span>' +
-          '</div>' +
-          '<button type="button" class="btn-primary" style="padding:7px 11px;font-size:0.78rem;" onclick="addLastAnalyzedToQuickFoods(this)">' +
-            (isFit ? '⭐ 推薦！加進一鍵快選' : '📌 加進一鍵快選') +
-          '</button>';
-
-        document.getElementById("aiFoodText").value = "";
-        clearFoodImage();
-        renderNutrition();
-        showToast("AI 分析完成並已加入今日紀錄");
-      } catch (err) {
-        box.className = "banner warn";
-        box.classList.remove("hidden");
-        box.innerHTML = "<div><strong>AI 分析失敗：</strong>" + (err && err.message ? err.message : "API 連線異常") + "<br/><span>可直接點下方「一鍵快選」或手動輸入餐點。</span></div>";
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "✨ AI 分析";
-      }
-    }
-
-    function renderQuickChips() {
-      document.getElementById("quickFoodChips").innerHTML = state.quickFoods.map(function(f, idx) {
-        return '<div class="food-chip-wrap ' + (f.custom ? "custom" : "") + '">' +
-          '<button type="button" class="food-chip" onclick="addQuickFood(' + idx + ')">+ ' + f.name + '（' + Math.round(f.kcal) + 'kcal / ' + Math.round(f.pro) + 'g蛋）</button>' +
-          '<button type="button" class="food-chip-del" onclick="removeQuickFood(' + idx + ')" title="移除快選">✕</button>' +
-        '</div>';
-      }).join("");
-    }
-
-    function removeQuickFood(idx) {
-      const removed = state.quickFoods.splice(idx, 1);
-      saveState();
-      renderQuickChips();
-      if (removed && removed[0]) showToast("已從一鍵快選移除：" + removed[0].name);
-    }
-
-    function checkAndAsk500WaterForFood(foodName) {
-      const nameStr = String(foodName || "");
-      if (nameStr.indexOf("乳清") !== -1 || nameStr.indexOf("肌酸") !== -1 || /whey|creatine/i.test(nameStr)) {
-        triggerWaterAsk("剛補充「" + nameStr + "」，是否順便加 500 ml 進今日喝水量？");
-      }
-    }
-
-    function addQuickFood(idx) {
-      const f = state.quickFoods[idx];
-      if (!f) return;
-      const rec = getCurrentRecord();
-      rec.meals.push({ id: "qf_" + Date.now() + "_" + idx, name: f.name, kcal: f.kcal, pro: f.pro, carb: f.carb, fat: f.fat });
-      state.xp += 10;
-      saveState();
-      renderNutrition();
-      showToast("已加入 " + f.name);
-      checkAndAsk500WaterForFood(f.name);
-    }
-
-    function parseQuickPasteMeal() {
-      const raw = (document.getElementById("quickPasteLine").value || "").trim();
-      if (!raw) { showToast("請先貼上餐點數值行"); return; }
-      const parts = raw.split(/[|｜,，]/).map(function(s) { return s.trim(); });
-      if (parts.length < 2) { showToast("格式範例：御飯糰 | 230 | 6 | 38 | 5"); return; }
-      const name = parts[0] || "快速匯入餐點";
-      const kcal = parseFloat(parts[1]) || 0;
-      const pro  = parseFloat(parts[2]) || 0;
-      const carb = parseFloat(parts[3]) || 0;
-      const fat  = parseFloat(parts[4]) || 0;
-      const rec = getCurrentRecord();
-      rec.meals.push({ id: "qp_" + Date.now(), name: name, kcal: kcal, pro: pro, carb: carb, fat: fat });
-      document.getElementById("quickPasteLine").value = "";
-      state.xp += 10;
-      saveState();
-      renderNutrition();
-      showToast("已匯入：" + name);
-      checkAndAsk500WaterForFood(name);
-    }
-
-    function addCustomMeal() {
-      const rec = getCurrentRecord();
-      const name = (document.getElementById("mealName").value || "").trim() || "自訂餐點";
-      const kcal = parseFloat(document.getElementById("mealKcal").value) || 0;
-      const pro  = parseFloat(document.getElementById("mealPro").value) || 0;
-      const carb = parseFloat(document.getElementById("mealCarb").value) || 0;
-      const fat  = parseFloat(document.getElementById("mealFat").value) || 0;
-      rec.meals.push({ id: "cm_" + Date.now(), name: name, kcal: kcal, pro: pro, carb: carb, fat: fat });
-      ["mealName", "mealKcal", "mealPro", "mealCarb", "mealFat"].forEach(function(id) { document.getElementById(id).value = ""; });
-      saveState();
-      renderNutrition();
-      showToast("已加入 " + name);
-      checkAndAsk500WaterForFood(name);
-    }
-
-    function deleteMeal(id) {
-      const rec = getCurrentRecord();
-      rec.meals = rec.meals.filter(function(m) { return m.id !== id; });
-      saveState();
-      renderNutrition();
-    }
-
-    function clearTodayMeals() {
-      getCurrentRecord().meals = [];
-      saveState();
-      renderNutrition();
-    }
-
-    function addWater(ml) { getCurrentRecord().water += ml; saveState(); renderNutrition(); }
-    function resetWater() { getCurrentRecord().water = 0; saveState(); renderNutrition(); }
-
-    function triggerWaterAsk(customMsg) {
-      const box = document.getElementById("waterAskBox");
-      const txt = document.getElementById("waterAskText");
-      if (!box || !txt) return;
-      txt.textContent = "💧 " + customMsg;
-      box.classList.remove("hidden");
-    }
-
-    function confirmAdd500Water() {
-      addWater(500);
-      dismissWaterAsk();
-      showToast("已將 500 ml 加入今日喝水量！💧");
-    }
-
-    function dismissWaterAsk() {
-      const box = document.getElementById("waterAskBox");
-      if (box) box.classList.add("hidden");
-    }
-
-    function toggleCreatine(val) {
-      getCurrentRecord().creatine = val;
-      saveState();
-      if (val) {
-        triggerWaterAsk("已勾選營養補給，是否順便加 500 ml 進今日喝水量？");
-      } else {
-        dismissWaterAsk();
-      }
-    }
-
-    function toggleTodayDayType() {
-      const rec = getCurrentRecord();
-      rec.isRestDay = !rec.isRestDay;
-      saveState();
-      renderNutrition();
-      showToast(rec.isRestDay ? "今日已切換為「休息日目標」" : "今日已切換為「訓練日目標」");
-    }
-
-    function makeRingSvg(pct, color) {
-      const r = 20, c = 2 * Math.PI * r;
-      const dash = (Math.max(0, Math.min(1, pct)) * c).toFixed(1);
-      return '<svg width="48" height="48" viewBox="0 0 48 48">' +
-        '<circle cx="24" cy="24" r="' + r + '" fill="none" stroke="rgba(161,161,170,0.22)" stroke-width="5"/>' +
-        '<circle cx="24" cy="24" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="5" stroke-dasharray="' + dash + ' ' + c.toFixed(1) + '" stroke-linecap="round" transform="rotate(-90 24 24)"/>' +
-      '</svg>';
-    }
-
-    function renderNutrition() {
-      const rec = getCurrentRecord();
-      const targetMacro = rec.isRestDay ? state.macros.rest : state.macros.train;
-
-      const tot = rec.meals.reduce(function(a, m) {
-        return {
-          kcal: a.kcal + (m.kcal || 0),
-          pro: a.pro + (m.pro || 0),
-          carb: a.carb + (m.carb || 0),
-          fat: a.fat + (m.fat || 0)
-        };
-      }, { kcal: 0, pro: 0, carb: 0, fat: 0 });
-
-      const remKcal = Math.round(targetMacro.kcal - tot.kcal);
-      const remPro  = Math.round(targetMacro.pro - tot.pro);
-      const remCarb = Math.round(targetMacro.carb - tot.carb);
-      const remFat  = Math.round(targetMacro.fat - tot.fat);
-
-      document.getElementById("cycleTypeToggleBtn").textContent = rec.isRestDay ? "目前：休息日（點此切換）" : "目前：訓練日（點此切換）";
-      document.getElementById("nutritionTargetTitle").textContent = state.selectedDate + " 營養額度（目標 " + targetMacro.kcal + " kcal / " + targetMacro.pro + "g 蛋）";
-
-      const cards = [
-        { label: "剩餘熱量", rem: remKcal + " kcal", sub: Math.round(tot.kcal) + " / " + targetMacro.kcal, pct: tot.kcal / Math.max(1, targetMacro.kcal), color: remKcal < 0 ? "#F43F5E" : "#FACC15" },
-        { label: "剩餘蛋白", rem: Math.max(0, remPro) + " g", sub: Math.round(tot.pro) + " / " + targetMacro.pro + "g", pct: tot.pro / Math.max(1, targetMacro.pro), color: "#22C55E" },
-        { label: "剩餘碳水", rem: remCarb + " g", sub: Math.round(tot.carb) + " / " + targetMacro.carb + "g", pct: tot.carb / Math.max(1, targetMacro.carb), color: "#38BDF8" },
-        { label: "剩餘脂肪", rem: remFat + " g", sub: Math.round(tot.fat) + " / " + targetMacro.fat + "g", pct: tot.fat / Math.max(1, targetMacro.fat), color: remFat < 0 ? "#F43F5E" : "#F59E0B" }
-      ];
-
-      document.getElementById("ringsGrid").innerHTML = cards.map(function(c) {
-        return '<div class="ring-card">' + makeRingSvg(c.pct, c.color) +
-          '<div><div class="ring-label">' + c.label + '</div><div class="ring-rem">' + c.rem + '</div><div class="ring-sub">' + c.sub + '</div></div>' +
-        '</div>';
-      }).join("");
-
-      const adviceBox = document.getElementById("supplyAdviceBox");
-      if (remPro > 20 && remFat <= 12) {
-        const packs = Math.max(1, Math.ceil(remPro / 25));
-        adviceBox.className = "banner warn";
-        adviceBox.innerHTML = "<div><strong>低脂補蛋白提醒：</strong>蛋白質還差 <b>" + remPro + "g</b> 且脂肪額度有限，建議補 <b>" + packs + " 份舒肥雞胸肉或乳清蛋白</b>。</div>";
-      } else if (remPro > 20) {
-        adviceBox.className = "banner info";
-        adviceBox.innerHTML = "<div><strong>補給建議：</strong>蛋白質還差 <b>" + remPro + "g</b>，可搭配雞胸、豆漿、蛋或乳清補齊；碳水剩 <b>" + remCarb + "g</b>。</div>";
-      } else {
-        adviceBox.className = "banner ok";
-        adviceBox.innerHTML = "<div><strong>蛋白質達標：</strong>已滿足今日肌肉修復需求，剩餘 <b>" + remKcal + " kcal</b> 額度可彈性安排。</div>";
-      }
-
-      document.getElementById("dailySuppLabel").textContent = state.profile.suppName || "每日營養補給已補充";
-      document.getElementById("creatineCheck").checked = !!rec.creatine;
-      document.getElementById("waterLabel").textContent = "飲水：" + (rec.water || 0) + " / " + (state.profile.waterTarget || 2500) + " ml";
-
-      document.getElementById("mealsList").innerHTML = rec.meals.length
-        ? rec.meals.map(function(m) {
-            return '<div class="meal-item">' +
-              '<div><b>' + m.name + '</b><div class="item-meta">' + Math.round(m.kcal) + ' kcal｜蛋白 ' + Math.round(m.pro) + 'g｜碳水 ' + Math.round(m.carb) + 'g｜脂肪 ' + Math.round(m.fat) + 'g</div></div>' +
-              '<button class="mini-btn" onclick="deleteMeal(\'' + m.id + '\')">刪除</button>' +
-            '</div>';
-          }).join("")
-        : '<div class="item-meta">尚無餐點紀錄，可使用上方 AI 分析、一鍵快選或手動輸入。</div>';
-    }
-
-    /* ===== 體態進度與等級計算 ===== */
-    function updateBodyMetrics() {
-      state.profile.bodyWeight = parseFloat(document.getElementById("curWeightInput").value) || state.profile.bodyWeight;
-      state.profile.bodyFat = parseFloat(document.getElementById("curBfInput").value) || state.profile.bodyFat;
-      saveState();
-      renderProgress();
-      showToast("已更新最新體重與體脂率");
-    }
-
-    function getLevelTitle(xp) {
-      const lv = Math.floor(xp / 150) + 1;
-      const titles = ["新手啟程", "規律訓練者", "自律進階者", "鋼鐵意志", "全能運動家", "巔峰大師"];
-      const t = titles[Math.min(titles.length - 1, lv - 1)];
-      return "Lv." + lv + " " + t + " · " + xp + " XP";
-    }
-
-    function renderProgress() {
-      document.getElementById("xpHeaderBadge").textContent = getLevelTitle(state.xp);
-      document.getElementById("curWeightInput").value = state.profile.bodyWeight;
-      document.getElementById("curBfInput").value = state.profile.bodyFat;
-
-      const startBf = state.profile.startBf;
-      const curBf = state.profile.bodyFat;
-      const targetBf = state.profile.targetBf;
-
-      document.getElementById("goalProgressTitle").textContent =
-        "🎯 體脂 " + startBf + "% → " + targetBf + "% 目標進度追蹤";
-
-      let pct = 0;
-      if (startBf !== targetBf) {
-        pct = Math.max(0, Math.min(100, Math.round(((startBf - curBf) / (startBf - targetBf)) * 100)));
-      }
-      document.getElementById("bfProgFill").style.width = pct + "%";
-      document.getElementById("bfProgText").textContent =
-        "目前體重 " + state.profile.bodyWeight + " kg（目標 " + state.profile.targetWeight + " kg）｜體脂 " + curBf + "%（距離 " + targetBf + "% 目標已完成 " + pct + "%）";
-
-      const dates = Object.keys(state.recordsByDate).sort().reverse();
-      document.getElementById("historyDatesList").innerHTML = dates.map(function(dt) {
-        const r = state.recordsByDate[dt];
-        let doneSets = 0, totalSets = 0;
-        ["warmup", "main", "cooldown"].forEach(function(stKey) {
-          (r.plan[stKey] || []).forEach(function(it) {
-            const arr = getSetArray(r, it);
-            totalSets += arr.length;
-            doneSets += arr.filter(Boolean).length;
-          });
-        });
-        const kcalSum = Math.round((r.meals || []).reduce(function(s, m) { return s + (m.kcal || 0); }, 0));
-        const lbl = (state.weekTemplates[r.dayKey] && state.weekTemplates[r.dayKey].label) || "";
-        return '<div class="meal-item" style="cursor:pointer;" onclick="onDateChange(\'' + dt + '\');switchTab(\'workout\');">' +
-          '<div><b>' + dt + '</b>（' + lbl + '）<div class="item-meta">完成 ' + doneSets + '/' + totalSets + ' 組｜攝取 ' + kcalSum + ' kcal｜飲水 ' + (r.water || 0) + ' ml</div></div>' +
-          '<span class="mini-btn">開啟</span>' +
-        '</div>';
-      }).join("");
-    }
-
-    /* ===== 個人檔案與營養設定儲存 ===== */
-    function renderSettingsFields() {
-      const p = state.profile;
-      document.getElementById("setUserName").value = p.userName || "";
-      document.getElementById("setGoalType").value = p.goalType || "cut";
-      document.getElementById("setStartWeight").value = p.startWeight;
-      document.getElementById("setTargetWeight").value = p.targetWeight;
-      document.getElementById("setStartBf").value = p.startBf;
-      document.getElementById("setTargetBf").value = p.targetBf;
-      document.getElementById("setWaterTarget").value = p.waterTarget || 2500;
-      document.getElementById("setSuppName").value = p.suppName || "";
-
-      document.getElementById("setTrainKcal").value = state.macros.train.kcal;
-      document.getElementById("setTrainPro").value = state.macros.train.pro;
-      document.getElementById("setTrainCarb").value = state.macros.train.carb;
-      document.getElementById("setTrainFat").value = state.macros.train.fat;
-
-      document.getElementById("setRestKcal").value = state.macros.rest.kcal;
-      document.getElementById("setRestPro").value = state.macros.rest.pro;
-      document.getElementById("setRestCarb").value = state.macros.rest.carb;
-      document.getElementById("setRestFat").value = state.macros.rest.fat;
-
-      document.getElementById("apiKeyInput").value = state.apiKey || "";
-      document.getElementById("gasUrlInput").value = state.gasUrl || "";
-    }
-
-    function savePersonalProfile() {
-      const p = state.profile;
-      p.userName = (document.getElementById("setUserName").value || "").trim() || "FitFlow";
-      p.goalType = document.getElementById("setGoalType").value || "cut";
-      p.startWeight = parseFloat(document.getElementById("setStartWeight").value) || p.startWeight;
-      p.targetWeight = parseFloat(document.getElementById("setTargetWeight").value) || p.targetWeight;
-      p.startBf = parseFloat(document.getElementById("setStartBf").value) || p.startBf;
-      p.targetBf = parseFloat(document.getElementById("setTargetBf").value) || p.targetBf;
-      p.waterTarget = Math.max(500, parseInt(document.getElementById("setWaterTarget").value, 10) || 2500);
-      p.suppName = (document.getElementById("setSuppName").value || "").trim() || "每日營養補給已補充";
-
-      saveState();
-      renderAll();
-      showToast("已儲存個人檔案與目標參數！");
-    }
-
-    function autoCalcMacrosFromProfile() {
-      const calc = computeMacrosByWeightAndGoal(state.profile.bodyWeight, state.profile.goalType);
-      state.macros = calc;
-      saveState();
-      renderSettingsFields();
-      renderNutrition();
-      showToast("已依體重 (" + state.profile.bodyWeight + "kg) 與目標自動試算營養素！");
-    }
-
-    function saveMacroTargets() {
-      state.macros.train = {
-        kcal: parseInt(document.getElementById("setTrainKcal").value, 10) || 2200,
-        pro:  parseInt(document.getElementById("setTrainPro").value, 10) || 140,
-        carb: parseInt(document.getElementById("setTrainCarb").value, 10) || 220,
-        fat:  parseInt(document.getElementById("setTrainFat").value, 10) || 60
-      };
-      state.macros.rest = {
-        kcal: parseInt(document.getElementById("setRestKcal").value, 10) || 1850,
-        pro:  parseInt(document.getElementById("setRestPro").value, 10) || 140,
-        carb: parseInt(document.getElementById("setRestCarb").value, 10) || 150,
-        fat:  parseInt(document.getElementById("setRestFat").value, 10) || 60
-      };
-      saveState();
-      renderNutrition();
-      showToast("已儲存訓練日與休息日營養目標！");
-    }
-
-    /* ===== API Key / Google 試算表 / 存檔備份 ===== */
-    function saveApiKey() {
-      const key = cleanApiKey(document.getElementById("apiKeyInput").value);
-      document.getElementById("apiKeyInput").value = key;
-      state.apiKey = key;
-      saveState();
-      showToast("已儲存 Gemini API Key");
-    }
-
-    function saveGasUrl() {
-      state.gasUrl = (document.getElementById("gasUrlInput").value || "").trim();
-      saveState();
-      showToast("已儲存 Google 試算表同步網址");
-    }
-
-    function toggleGasCode() { document.getElementById("gasCodeBox").classList.toggle("hidden"); }
-
-    async function syncToGoogleSheet() {
-      if (!state.gasUrl) { showToast("請先填入 Google Apps Script 網址"); return; }
-      const badge = document.getElementById("syncStatusBadge");
-      badge.textContent = "同步上傳中...";
-      try {
-        await fetch(state.gasUrl, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ date: state.selectedDate, payload: state })
-        });
-        badge.textContent = "已送出雲端同步 ✓";
-        badge.classList.add("ok");
-        showToast("已同步至 Google 試算表");
-      } catch (e) {
-        badge.textContent = "同步失敗";
-        showToast("同步失敗，請檢查網址權限");
-      }
-    }
-
-    async function pullFromGoogleSheet() {
-      if (!state.gasUrl) { showToast("請先填入 Google Apps Script 網址"); return; }
-      const badge = document.getElementById("syncStatusBadge");
-      badge.textContent = "從雲端拉取中...";
-      try {
-        const resp = await fetch(state.gasUrl);
-        const data = await resp.json();
-        if (data && data.ok && data.payload) {
-          const keepKey = state.apiKey;
-          const keepUrl = state.gasUrl;
-          state = Object.assign(createDefaultState(), data.payload);
-          if (!state.apiKey) state.apiKey = keepKey;
-          if (!state.gasUrl) state.gasUrl = keepUrl;
-          Object.keys(state.recordsByDate || {}).forEach(function(dt) { ensureDateRecord(state, dt); });
-          saveState();
-          renderAll();
-          badge.textContent = "已載入雲端最新 ✓";
-          badge.classList.add("ok");
-          showToast("已從 Google 試算表還原最新紀錄");
-        } else {
-          badge.textContent = "雲端尚無資料";
-        }
-      } catch (e) {
-        badge.textContent = "讀取失敗";
-        showToast("讀取失敗，請確認 Apps Script 已部署為所有人可存取");
-      }
-    }
-
-    function exportBackupCode() {
-      const code = JSON.stringify(state);
-      document.getElementById("backupCodeBox").value = code;
-      copyTextSafe(code, "已匯出並複製完整存檔碼");
-    }
-
-    function importBackupCode() {
-      try {
-        const raw = (document.getElementById("backupCodeBox").value || "").trim();
-        const parsed = JSON.parse(raw);
-        state = Object.assign(createDefaultState(), parsed);
-        Object.keys(state.recordsByDate || {}).forEach(function(dt) { ensureDateRecord(state, dt); });
-        saveState();
-        renderAll();
-        showToast("已成功還原存檔！");
-      } catch (e) {
-        showToast("存檔碼格式不正確");
-      }
-    }
-
-    function resetAllDataConfirm() {
-      if (!confirm("確定要清空所有本機紀錄並重新開始嗎？（建議先匯出存檔碼備份）")) return;
-      localStorage.removeItem(STORAGE_KEY);
-      state = createDefaultState();
-      renderAll();
-      openOnboarding();
-    }
-
-    function saveAndSyncAll() {
-      const rec = getCurrentRecord();
-      rec.plan.main.forEach(function(item) {
-        if (item.code) {
-          state.baselines[item.code] = item.sets + "×" + item.reps + " @ " + (item.bodyweight ? "徒手" : (item.weight + "kg"));
-        }
-      });
-      state.xp += 20;
-      saveState();
-      renderWorkout();
-      if (state.gasUrl) syncToGoogleSheet();
-      else showToast("已儲存當日紀錄並更新動作基準！");
-    }
-
-    function copyFullSummary() {
-      const rec = getCurrentRecord();
-      const tpl = state.weekTemplates[rec.dayKey] || state.weekTemplates.mon;
-      const targetMacro = rec.isRestDay ? state.macros.rest : state.macros.train;
-      const tot = rec.meals.reduce(function(a, m) {
-        return {
-          kcal: a.kcal + (m.kcal || 0),
-          pro: a.pro + (m.pro || 0),
-          carb: a.carb + (m.carb || 0),
-          fat: a.fat + (m.fat || 0)
-        };
-      }, { kcal: 0, pro: 0, carb: 0, fat: 0 });
-
-      const mainLines = rec.plan.main.map(function(m) {
-        const setArr = getSetArray(rec, m);
-        const doneCount = setArr.filter(Boolean).length;
-        const statusMark = doneCount === setArr.length ? "[✓]" : ("[" + doneCount + "/" + setArr.length + "]");
-        return statusMark + " " + (m.code || "") + " " + m.name + "：" + doneCount + "/" + setArr.length + " 組 × " + m.reps + " 下 @ " + (m.bodyweight ? "徒手" : (m.weight + "kg"));
-      });
-
-      const lines = [
-        "【" + state.selectedDate + "｜" + (rec.customTitle || tpl.title) + "】",
-        "使用者：" + state.profile.userName + "｜體重 " + state.profile.bodyWeight + "kg / 體脂 " + state.profile.bodyFat + "%",
-        "",
-        "■ 主課表逐組紀錄"
-      ].concat(mainLines).concat([
-        "",
-        "■ 今日營養與補給",
-        "熱量：" + Math.round(tot.kcal) + " / " + targetMacro.kcal + " kcal｜蛋白：" + Math.round(tot.pro) + " / " + targetMacro.pro + "g｜碳水：" + Math.round(tot.carb) + " / " + targetMacro.carb + "g｜脂肪：" + Math.round(tot.fat) + " / " + targetMacro.fat + "g",
-        "飲水：" + (rec.water || 0) + " / " + (state.profile.waterTarget || 2500) + " ml｜補給品：" + (rec.creatine ? "已補" : "未補")
-      ]);
-
-      copyTextSafe(lines.join("\n"), "已複製今日結算！");
-    }
-
-    function renderDayTemplateOptions() {
-      const sel = document.getElementById("dayTemplateSelect");
-      const order = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
-      sel.innerHTML = order.map(function(k) {
-        const t = state.weekTemplates[k];
-        if (!t) return "";
-        const shortTitle = t.title.indexOf("｜") !== -1 ? t.title : (t.label + "｜" + t.title);
-        return '<option value="' + k + '">' + shortTitle + '</option>';
-      }).join("");
-    }
-
-    function renderAll() {
-      document.body.classList.toggle("light-mode", !!state.lightMode);
-      document.getElementById("btnBodyweightMode").classList.toggle("active-accent", !!state.homeMode);
-      document.getElementById("btnSleepPoor").classList.toggle("active-warn", !!state.poorSleep);
-      document.getElementById("poorSleepWorkoutBanner").classList.toggle("hidden", !state.poorSleep);
-      document.getElementById("poorSleepDietBanner").classList.toggle("hidden", !state.poorSleep);
-
-      const p = state.profile;
-      document.getElementById("headerUserName").textContent = p.userName || "FitFlow";
-      document.getElementById("headerSubTitle").textContent =
-        "目標：" + getGoalTextForPrompt() + "｜體重 " + p.bodyWeight + "kg・體脂 " + p.bodyFat + "%";
-
-      renderDayTemplateOptions();
-
-      const rec = getCurrentRecord();
-      document.getElementById("datePicker").value = state.selectedDate;
-      document.getElementById("dayTemplateSelect").value = rec.dayKey;
-
-      renderWorkout();
-      renderQuickChips();
-      renderNutrition();
-      renderProgress();
-      renderSettingsFields();
-      switchTab(state.activeTab || "workout");
-
-      if (!state.onboarded) {
-        openOnboarding();
-      }
-    }
-
-    renderAll();
-  </script>
-</body>
-</html>
